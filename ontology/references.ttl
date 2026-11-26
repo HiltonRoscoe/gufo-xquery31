@@ -1,0 +1,96 @@
+@prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation records. This module imports the citation vocabulary.
+# The spine does not. Where cit:citedEdition differs from cit:modeledEdition,
+# no audited file imports that ontology.
+# This module does not import the spine IRI.
+
+<https://hiltonroscoe.com/ns/gufo/xquery#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO XQuery 3.1 citation records"@en ;
+    rdfs:comment "References of XQuery 3.1, 21 March 2017. XDM and XPath 3.1 are the imports. The other rows are citation or alignment."@en .
+
+xquery31:pinnedRecommendation a markup:Recommendation ;
+    rdfs:label "XQuery 3.1: An XML Query Language, 21 March 2017"@en ;
+    rdfs:comment "The pinned recommendation. No corrigendum is in force for this pin."@en .
+
+xquery31:xdm31 a markup:ReferencedPublication ;
+    rdfs:label "XQuery and XPath Data Model 3.1, 21 March 2017"@en ;
+    cit:citedEdition "XQuery and XPath Data Model 3.1, 21 March 2017" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xdm#> ;
+    rdfs:comment "Same edition. The spine imports the owner IRI. A sequence is xdm:Sequence. A node is xdm:Node. Neither class is redeclared."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#> cit:modeledEdition "XQuery and XPath Data Model 3.1, 21 March 2017" .
+
+xquery31:xpath31 a markup:ReferencedPublication ;
+    rdfs:label "XML Path Language (XPath) 3.1, 21 March 2017"@en ;
+    cit:citedEdition "XML Path Language (XPath) 3.1, 21 March 2017" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xpath31#> ;
+    rdfs:comment "Same edition. The introduction says XQuery 3.1 is an extension of XPath 3.1 of this date. The spine imports the owner IRI. Expressions and both contexts stay there."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#> cit:modeledEdition "XML Path Language (XPath) 3.1, 21 March 2017" .
+
+xquery31:xml a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0 or XML 1.1, edition implementation-defined"@en ;
+    cit:citedEdition "XML 1.0 no earlier than the Third Edition, edition implementation-defined, or XML 1.1" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "E.1 leaves the XML edition implementation-defined. That is not the Fifth Edition of 26 November 2008. A query is not an element. Not imported."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+
+xquery31:namespaces a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML, or Namespaces in XML 1.1"@en ;
+    cit:citedEdition "Namespaces in XML, or Namespaces in XML 1.1; the pair with XML 1.0 or XML 1.1 is implementation-defined" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "E.1 leaves the Namespaces edition implementation-defined. That is not the Third Edition of 8 December 2009. Not imported."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" .
+
+xquery31:xpath10 a markup:ReferencedPublication ;
+    rdfs:label "XPath 1.0, 16 November 1999"@en ;
+    cit:citedEdition "XPath 1.0, 16 November 1999" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xpath10#> ;
+    rdfs:comment "The non-normative E.2 entry is XML Path Language (XPath) Version 1.0, the Recommendation of 16 November 1999. The cited edition matches the modeled edition. The spine does not import the ontology because two owner axioms are false of xquery31:QueryBody, whose value is one sequence. xpath:Expression, skos:definition: evaluating an expression yields a node-set, a boolean, a number, or a string. xpath:NodeSet, skos:definition: an unordered collection of nodes with no duplicates. It is not an ordered sequence. It is owl:disjointWith xpath:OrderedSequence. An XQuery expression yields one XDM sequence."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#> cit:modeledEdition "XPath 1.0, 16 November 1999" .
+
+xquery31:xqueryx a markup:ReferencedPublication ;
+    rdfs:label "XQueryX 3.1, 21 March 2017"@en ;
+    cit:citedEdition "XQueryX 3.1, 21 March 2017" ;
+    rdfs:comment "XQueryX is the alignment of a query and a function declaration to the element that spells them. It is not a second language and not a second ontology."@en .
+
+xquery31:formalSemantics a markup:ReferencedPublication ;
+    rdfs:label "XQuery 1.0 and XPath 2.0 Formal Semantics, 14 December 2010"@en ;
+    cit:citedEdition "XQuery 1.0 and XPath 2.0 Formal Semantics, 14 December 2010" ;
+    rdfs:comment "Citation only. The inference rules are not axiomatized."@en .
+
+xquery31:functions31 a markup:ReferencedPublication ;
+    rdfs:label "XQuery and XPath Functions and Operators 3.1, 21 March 2017"@en ;
+    cit:citedEdition "XQuery and XPath Functions and Operators 3.1, 21 March 2017" ;
+    rdfs:comment "Not imported. Built-in function bodies and operator tables stay with https://hiltonroscoe.com/ns/gufo/xpath-functions#."@en .
+
+xquery31:serialization31 a markup:ReferencedPublication ;
+    rdfs:label "XSLT and XQuery Serialization 3.1, 21 March 2017"@en ;
+    cit:citedEdition "XSLT and XQuery Serialization 3.1, 21 March 2017" ;
+    rdfs:comment "Not imported. Serialization parameters stay with https://hiltonroscoe.com/ns/gufo/serialization#."@en .
+
+xquery31:schema10 a markup:ReferencedPublication ;
+    rdfs:label "XML Schema Second Edition, 28 October 2004"@en ;
+    cit:citedEdition "XML Schema Second Edition, 28 October 2004" ;
+    rdfs:comment "Schema import may use this edition. Which edition is used is implementation-defined. No schema type is declared here."@en .
+
+xquery31:schema11 a markup:ReferencedPublication ;
+    rdfs:label "W3C XML Schema Definition Language 1.1, 5 April 2012"@en ;
+    cit:citedEdition "W3C XML Schema Definition Language 1.1, 5 April 2012" ;
+    rdfs:comment "Schema import may use this edition. Which edition is used is implementation-defined. No schema type is declared here."@en .
+
+xquery31:infoset a markup:ReferencedPublication ;
+    rdfs:label "XML Information Set (Second Edition), 4 February 2004"@en ;
+    cit:citedEdition "XML Information Set (Second Edition), 4 February 2004" ;
+    rdfs:comment "Construction of the data model is the XDM owner's mapping. This ontology does not import the infoset and does not subclass an information item."@en .

@@ -1,0 +1,927 @@
+@prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any domain axiom.
+# XDM 3.1, 21 March 2017. Same edition as https://hiltonroscoe.com/ns/gufo/xdm#
+# at 0347265648c9e1944aefffd180132b10e2f08540. Import. A sequence is
+# xdm:Sequence. A node is xdm:Node. This module does not redeclare them.
+# XPath 3.1, 21 March 2017. Same edition as https://hiltonroscoe.com/ns/gufo/xpath31#
+# at 79d121dc5f70b133af6bcdb95d25af9c63d07fcf. Import. Expressions, the focus,
+# and both contexts stay there. This module does not redeclare them.
+# Where an XPath axiom is false of an XQuery class, the class is new and the
+# alignment module states markup:alignsWith. It is not a second context.
+# XML 1.0 or XML 1.1, edition implementation-defined. T2. Not imported.
+# A query and a function declaration are not subclasses of an element.
+# Namespaces, edition implementation-defined. T2. Not imported.
+# XPath 1.0, 16 November 1999. Non-normative E.2. The editions match.
+# Not imported: the result-type and node-set axioms are false of a query body.
+# XQueryX 3.1 is the alignment of a query and a function declaration to the
+# element that spells them. It is not a second language and not a second ontology.
+# The formal semantics recommendation of 14 December 2010 is a citation.
+# Its inference rules are not axioms of this module.
+# Functions and operators, and serialization, are not imported.
+# This module does not import the spine IRI. The gate copies these axioms
+# into the spine. No placeholder document class is declared.
+
+<https://hiltonroscoe.com/ns/gufo/xquery#language> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/xdm#> ,
+                <https://hiltonroscoe.com/ns/gufo/xpath31#> ;
+    dc:title "gUFO XQuery 3.1 language"@en ;
+    rdfs:comment "Queries, modules, XQuery-only expressions, the added context components, and a query run. Sequences and nodes are the XDM classes. Expressions and the XPath contexts stay in XPath 3.1."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+xquery31:XQuery31Recommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "XQuery 3.1 recommendation"@en ;
+    skos:definition "The W3C Recommendation that states XQuery 3.1, dated 21 March 2017."@en ;
+    cov:clauseNumber "1" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. A recommendation is a normative publication. It is not a query and not a run."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:XQuery31Language a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:HostLanguage ;
+    rdfs:label "XQuery 3.1"@en ;
+    skos:definition "The formal language defined by the XQuery 3.1 recommendation. It embeds XPath 3.1 and supplies the static context and the dynamic context."@en ;
+    cov:clauseNumber "1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This owner axiom is false of a subclass of xpath31:XPath31Language: that class is disjoint with a host language, and XQuery supplies both contexts as a host. Alignment, not a subclass."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:Query a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "query"@en ;
+    skos:definition "A main module: a prolog together with one query body. The text is what a run executes. The text is a separate individual from the run."@en ;
+    cov:clauseNumber "1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The query is not an event, not an expression, and not the element that spells it."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:LibraryModule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "library module"@en ;
+    skos:definition "A module that declares a target namespace and a prolog, and that has no query body."@en ;
+    cov:clauseNumber "4.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A library module is not a query."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:Prolog a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "prolog"@en ;
+    skos:definition "The sequence of declarations that precedes a query body, or that follows a module declaration in a library module."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The prolog is not the query and not an expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:QueryBody a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Expression ;
+    rdfs:label "query body"@en ;
+    skos:definition "The expression that follows the prolog of a main module. Its value is one sequence."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom is false of this class. A query body is an expression and its value is one XDM sequence."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:PrologComponent a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "prolog component"@en ;
+    skos:definition "One declaration in a prolog. It is not itself an expression."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A declaration is not the element that spells a function and not a function item."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:VersionDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:PrologComponent ;
+    rdfs:label "version declaration"@en ;
+    skos:definition "A prolog declaration that names the XQuery version of a module and may name an encoding."@en ;
+    cov:clauseNumber "4.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The version is not a second language."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:ModuleDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:PrologComponent ;
+    rdfs:label "module declaration"@en ;
+    skos:definition "A declaration that names the target namespace of a library module."@en ;
+    cov:clauseNumber "4.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The declaration is not the library module."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:SetterDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:PrologComponent ;
+    rdfs:label "setter declaration"@en ;
+    skos:definition "A prolog declaration that sets one component of the static context and is not an import, a variable, a function, or a prefixed namespace declaration."@en ;
+    cov:clauseNumber "4.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The setter is not the static context."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:BoundarySpaceDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:SetterDeclaration ;
+    rdfs:label "boundary-space declaration"@en ;
+    skos:definition "A setter that chooses whether boundary whitespace in a direct element constructor is preserved or stripped."@en ;
+    cov:clauseNumber "4.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The setter is a prolog component. It is not an expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:DefaultCollationDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:SetterDeclaration ;
+    rdfs:label "default collation declaration"@en ;
+    skos:definition "A setter that names the collation a static context uses when no other collation is named. The name is a URI literal, not a second URI class."@en ;
+    cov:clauseNumber "4.4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The setter is a prolog component. It is not an expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:BaseUriDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:SetterDeclaration ;
+    rdfs:label "base URI declaration"@en ;
+    skos:definition "A setter that supplies the static base URI of a module. The static base URI stays the XPath class."@en ;
+    cov:clauseNumber "4.5" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The setter is a prolog component. It is not an expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:ConstructionDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:SetterDeclaration ;
+    rdfs:label "construction declaration"@en ;
+    skos:definition "A setter that chooses whether constructed element and document nodes keep their type annotations or are stripped."@en ;
+    cov:clauseNumber "4.6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The setter is a prolog component. It is not an expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:OrderingModeDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:SetterDeclaration ;
+    rdfs:label "ordering mode declaration"@en ;
+    skos:definition "A setter that chooses whether the default order of a sequence expression is ordered or unordered."@en ;
+    cov:clauseNumber "4.7" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The setter is a prolog component. It is not an expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:EmptyOrderDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:SetterDeclaration ;
+    rdfs:label "empty order declaration"@en ;
+    skos:definition "A setter that chooses whether an empty sequence sorts as greatest or least."@en ;
+    cov:clauseNumber "4.8" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The setter is a prolog component. It is not an expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:CopyNamespacesDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:SetterDeclaration ;
+    rdfs:label "copy-namespaces declaration"@en ;
+    skos:definition "A setter that chooses how namespace nodes are preserved and inherited when a node is copied."@en ;
+    cov:clauseNumber "4.9" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The setter is a prolog component. It is not an expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:DecimalFormatDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:SetterDeclaration ;
+    rdfs:label "decimal-format declaration"@en ;
+    skos:definition "A setter that names the pictures a static context uses to format a decimal value. The pictures are not a numeric value."@en ;
+    cov:clauseNumber "4.10" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The setter is a prolog component. It is not an expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:DefaultNamespaceDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:SetterDeclaration ;
+    rdfs:label "default namespace declaration"@en ;
+    skos:definition "A setter that names the default element namespace or the default function namespace."@en ;
+    cov:clauseNumber "4.14" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The setter is a prolog component. It is not an expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:SchemaImport a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:PrologComponent ;
+    rdfs:label "schema import"@en ;
+    skos:definition "A prolog declaration that names a schema whose element, attribute, and type declarations become visible. The schema types are not declared in this ontology."@en ;
+    cov:clauseNumber "4.11" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Which schema edition is imported is implementation-defined. No schema type is declared here."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:ModuleImport a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:PrologComponent ;
+    rdfs:label "module import"@en ;
+    skos:definition "A prolog declaration that names the target namespace of library modules to import. A location hint is not a second module."@en ;
+    cov:clauseNumber "4.12" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The import is not the library module."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:NamespaceDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:PrologComponent ;
+    rdfs:label "namespace declaration"@en ;
+    skos:definition "A prolog declaration that binds a prefix to a namespace name for the module."@en ;
+    cov:clauseNumber "4.13" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The cited Namespaces editions are not the modeled editions, so this class is not a subclass of a Namespaces class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:Annotation a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:PrologComponent ;
+    rdfs:label "annotation"@en ;
+    skos:definition "A keyword and an optional sequence of literals attached to a variable declaration or a function declaration."@en ;
+    cov:clauseNumber "4.15" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. An annotation is not the declaration it decorates."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:VariableDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:PrologComponent ;
+    rdfs:label "variable declaration"@en ;
+    skos:definition "A prolog declaration that binds a variable name to an expression or to an external value. The bound value is one sequence."@en ;
+    cov:clauseNumber "4.16" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The declaration is not the variable binding and not the sequence."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:ContextItemDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:PrologComponent ;
+    rdfs:label "context item declaration"@en ;
+    skos:definition "A prolog declaration that names the type or the initializing expression of the context item for a module."@en ;
+    cov:clauseNumber "4.17" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The context item itself is an XDM item. This declaration is not that item."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:FunctionDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:PrologComponent ;
+    rdfs:label "function declaration"@en ;
+    skos:definition "A prolog declaration that names a function, its parameters, and either a body expression or an external implementation. The function item is the XDM class."@en ;
+    cov:clauseNumber "4.18" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The declaration is not a function item and not the element that spells it."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:OptionDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:PrologComponent ;
+    rdfs:label "option declaration"@en ;
+    skos:definition "A prolog declaration that passes a named option to the processor. The option is not a serialization parameter class."@en ;
+    cov:clauseNumber "4.19" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Serialization parameters stay with the serialization owner and are not declared here."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:NodeConstructor a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:PrimaryExpression ;
+    rdfs:label "node constructor"@en ;
+    skos:definition "A primary expression that builds one XDM node. The constructor is the expression. The node is a separate individual."@en ;
+    cov:clauseNumber "3.9" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom is false of this class. A constructor is a primary expression. It is not the node it builds and not an XML element."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:DirectElementConstructor a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:NodeConstructor ;
+    rdfs:label "direct element constructor"@en ;
+    skos:definition "A node constructor written with element syntax in the query text. It builds one element node."@en ;
+    cov:clauseNumber "3.9.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The element syntax spells the constructor. The constructor is not that element. The built node is xdm:ElementNode."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:OtherDirectConstructor a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:NodeConstructor ;
+    rdfs:label "other direct constructor"@en ;
+    skos:definition "A direct constructor of a text, comment, or processing-instruction node, written with the corresponding delimiters rather than as a computed constructor."@en ;
+    cov:clauseNumber "3.9.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The constructor is not the node."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:ComputedElementConstructor a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:NodeConstructor ;
+    rdfs:label "computed element constructor"@en ;
+    skos:definition "A node constructor that computes the name and the content of one element node."@en ;
+    cov:clauseNumber "3.9.3.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The constructor is not the node. The node stays in the XDM namespace."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:ComputedAttributeConstructor a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:NodeConstructor ;
+    rdfs:label "computed attribute constructor"@en ;
+    skos:definition "A node constructor that computes the name and the value of one attribute node."@en ;
+    cov:clauseNumber "3.9.3.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The constructor is not the node. The node stays in the XDM namespace."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:DocumentNodeConstructor a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:NodeConstructor ;
+    rdfs:label "document node constructor"@en ;
+    skos:definition "A node constructor that builds one document node around a content sequence."@en ;
+    cov:clauseNumber "3.9.3.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The constructor is not the node. The node stays in the XDM namespace."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:TextNodeConstructor a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:NodeConstructor ;
+    rdfs:label "text node constructor"@en ;
+    skos:definition "A node constructor that builds one text node from a computed string value."@en ;
+    cov:clauseNumber "3.9.3.4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The constructor is not the node. The node stays in the XDM namespace."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:ComputedProcessingInstructionConstructor a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:NodeConstructor ;
+    rdfs:label "computed processing-instruction constructor"@en ;
+    skos:definition "A node constructor that computes the target and the content of one processing-instruction node."@en ;
+    cov:clauseNumber "3.9.3.5" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The constructor is not the node. The node stays in the XDM namespace."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:ComputedCommentConstructor a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:NodeConstructor ;
+    rdfs:label "computed comment constructor"@en ;
+    skos:definition "A node constructor that computes the content of one comment node."@en ;
+    cov:clauseNumber "3.9.3.6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The constructor is not the node. The node stays in the XDM namespace."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:ComputedNamespaceConstructor a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:NodeConstructor ;
+    rdfs:label "computed namespace constructor"@en ;
+    skos:definition "A node constructor that computes the prefix and the namespace name of one namespace node."@en ;
+    cov:clauseNumber "3.9.3.7" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The constructor is not the node. The node stays in the XDM namespace."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:StringConstructor a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:PrimaryExpression ;
+    rdfs:label "string constructor"@en ;
+    skos:definition "A primary expression that builds one string value by interpolating enclosed expressions. The result is an atomic value, not a node."@en ;
+    cov:clauseNumber "3.10" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom is false of this class. A string constructor is a primary expression. It is not a node constructor."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:FlworExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Expression ;
+    rdfs:label "FLWOR expression"@en ;
+    skos:definition "An expression that builds a stream of tuples from for, let, and window clauses, then filters, counts, groups, and orders that stream, and returns one sequence."@en ;
+    cov:clauseNumber "3.12" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This owner axiom is false of a subclass of xpath31:ForExpression: that class is disjoint with xpath31:LetExpression, and one FLWOR may contain both a for clause and a let clause."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:FlworClause a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "FLWOR clause"@en ;
+    skos:definition "One clause of a FLWOR expression. The clause is not itself the FLWOR expression."@en ;
+    cov:clauseNumber "3.12.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A clause contributes to the tuple stream. The stream order is not an OWL sequence constructor."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:ForClause a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:FlworClause ;
+    rdfs:label "for clause"@en ;
+    skos:definition "A FLWOR clause that binds a variable to each item of a sequence in turn."@en ;
+    cov:clauseNumber "3.12.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The clause is not the FLWOR expression and not an XPath for-expression or let-expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:LetClause a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:FlworClause ;
+    rdfs:label "let clause"@en ;
+    skos:definition "A FLWOR clause that binds a variable to one sequence for the tuples in hand."@en ;
+    cov:clauseNumber "3.12.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The clause is not the FLWOR expression and not an XPath for-expression or let-expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:WhereClause a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:FlworClause ;
+    rdfs:label "where clause"@en ;
+    skos:definition "A FLWOR clause that keeps the tuples for which a condition holds."@en ;
+    cov:clauseNumber "3.12.5" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The clause is not the FLWOR expression and not an XPath for-expression or let-expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:CountClause a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:FlworClause ;
+    rdfs:label "count clause"@en ;
+    skos:definition "A FLWOR clause that binds a variable to the position of each surviving tuple."@en ;
+    cov:clauseNumber "3.12.6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The clause is not the FLWOR expression and not an XPath for-expression or let-expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:GroupByClause a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:FlworClause ;
+    rdfs:label "group by clause"@en ;
+    skos:definition "A FLWOR clause that groups tuples by one or more grouping keys."@en ;
+    cov:clauseNumber "3.12.7" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The clause is not the FLWOR expression and not an XPath for-expression or let-expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:OrderByClause a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:FlworClause ;
+    rdfs:label "order by clause"@en ;
+    skos:definition "A FLWOR clause that orders the tuples by one or more ordering keys."@en ;
+    cov:clauseNumber "3.12.8" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The clause is not the FLWOR expression and not an XPath for-expression or let-expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:ReturnClause a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:FlworClause ;
+    rdfs:label "return clause"@en ;
+    skos:definition "A FLWOR clause that evaluates an expression once for each surviving tuple and concatenates the results."@en ;
+    cov:clauseNumber "3.12.9" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The clause is not the FLWOR expression and not an XPath for-expression or let-expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:WindowClause a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:FlworClause ;
+    rdfs:label "window clause"@en ;
+    skos:definition "A FLWOR clause that binds variables to a window of consecutive items from a sequence."@en ;
+    cov:clauseNumber "3.12.4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A window is not a second sequence class. The items stay in the XDM sequence."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:TumblingWindow a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:WindowClause ;
+    rdfs:label "tumbling window"@en ;
+    skos:definition "A window clause whose successive windows do not overlap."@en ;
+    cov:clauseNumber "3.12.4.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Tumbling and sliding are different clauses."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:SlidingWindow a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xquery31:WindowClause ;
+    rdfs:label "sliding window"@en ;
+    skos:definition "A window clause whose successive windows may overlap."@en ;
+    cov:clauseNumber "3.12.4.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A sliding window is not a tumbling window."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:OrderedExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:PrimaryExpression ;
+    rdfs:label "ordered expression"@en ;
+    skos:definition "A primary expression that evaluates its content expression with ordered mode in effect, whatever the ordering mode of the static context."@en ;
+    cov:clauseNumber "3.13" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom is false of this class. An ordered expression is a primary expression. It is not the ordering mode."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:UnorderedExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:PrimaryExpression ;
+    rdfs:label "unordered expression"@en ;
+    skos:definition "A primary expression that evaluates its content expression with unordered mode in effect."@en ;
+    cov:clauseNumber "3.13" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom is false of this class. An unordered expression is a primary expression. It is not the ordering mode and not an ordered expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:SwitchExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Expression ;
+    rdfs:label "switch expression"@en ;
+    skos:definition "An expression that compares one operand with a series of case operands and evaluates the expression of the first matching case."@en ;
+    cov:clauseNumber "3.15" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A switch is not a typeswitch and not a conditional expression of XPath."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:TypeswitchExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:SequenceTypeExpression ;
+    rdfs:label "typeswitch expression"@en ;
+    skos:definition "An expression that selects a branch by matching an operand against a series of sequence types."@en ;
+    cov:clauseNumber "3.18.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom is false of this class. A typeswitch tests a value against sequence types. The sequence type is xpath31:SequenceType."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:TryCatchExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Expression ;
+    rdfs:label "try/catch expression"@en ;
+    skos:definition "An expression that evaluates a try operand and, when that raises a listed dynamic error, evaluates a catch operand."@en ;
+    cov:clauseNumber "3.17" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The caught error is an XPath dynamic error. This class does not redeclare that error."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:ValidateExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Expression ;
+    rdfs:label "validate expression"@en ;
+    skos:definition "An expression that validates a constructed element or document node against the in-scope schema and yields a node."@en ;
+    cov:clauseNumber "3.21" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The yielded node is an XDM node. Schema types are not declared in this ontology."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:ExtensionExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Expression ;
+    rdfs:label "extension expression"@en ;
+    skos:definition "An expression that offers a pragma to the processor and a fallback expression. The pragma is not a second language."@en ;
+    cov:clauseNumber "3.22" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. An implementation-defined pragma does not create another XQuery language."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:XQueryStaticContext a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:StaticContext ;
+    rdfs:label "XQuery static context"@en ;
+    skos:definition "The static context of an XQuery module. It has every component of an XPath 3.1 static context, and it also carries boundary space, construction, ordering, empty order, and copy-namespaces."@en ;
+    cov:clauseNumber "2.1.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom is false of this class. The XPath static context remains disjoint from the dynamic context, the focus, compatibility mode, and the static base URI."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:XQueryDynamicContext a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:DynamicContext ;
+    rdfs:label "XQuery dynamic context"@en ;
+    skos:definition "The dynamic context of an XQuery evaluation. It refers to one XQuery static context and one focus, and it carries the documents, collections, date, and timezone available while a query runs."@en ;
+    cov:clauseNumber "2.1.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom is false of this class. It is not a second context and not a subclass of the static context."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:BoundarySpacePolicy a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "boundary-space policy"@en ;
+    skos:definition "The choice to preserve or to strip boundary whitespace in a direct element constructor."@en ;
+    cov:clauseNumber "4.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The policy is a component a static context refers to. It is not a quality of an element."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:ConstructionMode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "construction mode"@en ;
+    skos:definition "The choice to preserve or to strip type annotations on constructed element and document nodes."@en ;
+    cov:clauseNumber "4.6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The mode is not the constructed node."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:OrderingMode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "ordering mode"@en ;
+    skos:definition "The choice that the default evaluation of a path or a sequence expression is ordered or unordered."@en ;
+    cov:clauseNumber "4.7" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The mode is not an ordered expression and not an unordered expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:EmptyOrderMode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "empty order"@en ;
+    skos:definition "The choice that an empty sequence sorts as greatest or as least."@en ;
+    cov:clauseNumber "4.8" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The choice is not a sequence."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:CopyNamespacesMode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "copy-namespaces mode"@en ;
+    skos:definition "The pair of choices for preserving namespace nodes and for inheriting them when a node is copied."@en ;
+    cov:clauseNumber "4.9" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The mode is not a namespace node. Namespace nodes stay in XDM."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:XQueryProcessor a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xpath31:XPathProcessor ;
+    rdfs:label "XQuery processor"@en ;
+    skos:definition "A processor that analyzes a query and runs it. It also analyzes and evaluates the XPath 3.1 expressions the query embeds."@en ;
+    cov:clauseNumber "5" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The processor is not the query text and not the run."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:QueryRun a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "query run"@en ;
+    skos:definition "An event in which a processor executes one query against one dynamic context and obtains one sequence."@en ;
+    cov:clauseNumber "2.2.3.2" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The query text is not this event. This owner axiom is false of a subclass of xpath31:Evaluation: that class evaluates one expression and does not apply a prolog."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:QueryAnalysis a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "query analysis"@en ;
+    skos:definition "An event in which a processor analyzes one query, including its prolog, against one static context."@en ;
+    cov:clauseNumber "2.2.3.1" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The query text is not this event. This owner axiom is false of a subclass of xpath31:StaticAnalysis: that class analyzes one expression and does not analyze a prolog."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:MinimalConformance a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "minimal conformance"@en ;
+    skos:definition "The constraint that a processor implements the language except the features the recommendation marks as optional."@en ;
+    cov:clauseNumber "5.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Minimal conformance is a constraint. It is not a run."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:SchemaAwareFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass xquery31:XQueryProcessor ] ;
+    rdfs:label "schema aware feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor that accepts schema imports and validate expressions."@en ;
+    cov:clauseNumber "5.2.1" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The feature inheres in one XQuery processor. It is not a language and not the processor."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:TypedDataFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass xquery31:XQueryProcessor ] ;
+    rdfs:label "typed data feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor that permits element and attribute nodes to carry types other than the untyped types."@en ;
+    cov:clauseNumber "5.2.2" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The feature inheres in one XQuery processor. It is not a language and not the processor."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:ModuleFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass xquery31:XQueryProcessor ] ;
+    rdfs:label "module feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor that accepts a module declaration and a module import."@en ;
+    cov:clauseNumber "5.2.4" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The feature inheres in one XQuery processor. It is not a language and not the processor."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:SerializationFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass xquery31:XQueryProcessor ] ;
+    rdfs:label "serialization feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor that can serialize a query result. Serialization parameters stay with the serialization owner."@en ;
+    cov:clauseNumber "5.2.5" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The feature inheres in one XQuery processor. It is not a language and not the processor."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+
+xquery31:HigherOrderFunctionFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass xquery31:XQueryProcessor ] ;
+    rdfs:label "higher-order function feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor that accepts function items, inline function expressions, and partial application. The function item stays the XDM class."@en ;
+    cov:clauseNumber "5.2.6" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The feature inheres in one XQuery processor. It is not a language and not the processor."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
+
+xquery31:BoundarySpacePolicy owl:equivalentClass [
+    a owl:Class ;
+    owl:oneOf ( xquery31:stripBoundarySpace xquery31:preserveBoundarySpace )
+] .
+xquery31:stripBoundarySpace a xquery31:BoundarySpacePolicy ;
+    rdfs:label "strip boundary space"@en .
+xquery31:preserveBoundarySpace a xquery31:BoundarySpacePolicy ;
+    rdfs:label "preserve boundary space"@en .
+
+xquery31:ConstructionMode owl:equivalentClass [
+    a owl:Class ;
+    owl:oneOf ( xquery31:stripConstruction xquery31:preserveConstruction )
+] .
+xquery31:stripConstruction a xquery31:ConstructionMode ;
+    rdfs:label "strip construction"@en .
+xquery31:preserveConstruction a xquery31:ConstructionMode ;
+    rdfs:label "preserve construction"@en .
+
+xquery31:OrderingMode owl:equivalentClass [
+    a owl:Class ;
+    owl:oneOf ( xquery31:orderedOrdering xquery31:unorderedOrdering )
+] .
+xquery31:orderedOrdering a xquery31:OrderingMode ;
+    rdfs:label "ordered"@en .
+xquery31:unorderedOrdering a xquery31:OrderingMode ;
+    rdfs:label "unordered"@en .
+
+xquery31:EmptyOrderMode owl:equivalentClass [
+    a owl:Class ;
+    owl:oneOf ( xquery31:emptyGreatest xquery31:emptyLeast )
+] .
+xquery31:emptyGreatest a xquery31:EmptyOrderMode ;
+    rdfs:label "empty greatest"@en .
+xquery31:emptyLeast a xquery31:EmptyOrderMode ;
+    rdfs:label "empty least"@en .
+
+xquery31:CopyNamespacesMode owl:equivalentClass [
+    a owl:Class ;
+    owl:oneOf ( xquery31:preserveInherit xquery31:preserveNoInherit xquery31:noPreserveInherit xquery31:noPreserveNoInherit )
+] .
+xquery31:preserveInherit a xquery31:CopyNamespacesMode ;
+    rdfs:label "preserve, inherit"@en .
+xquery31:preserveNoInherit a xquery31:CopyNamespacesMode ;
+    rdfs:label "preserve, no-inherit"@en .
+xquery31:noPreserveInherit a xquery31:CopyNamespacesMode ;
+    rdfs:label "no-preserve, inherit"@en .
+xquery31:noPreserveNoInherit a xquery31:CopyNamespacesMode ;
+    rdfs:label "no-preserve, no-inherit"@en .
+
+xquery31:Query owl:disjointWith xquery31:QueryRun , xquery31:QueryAnalysis , xquery31:LibraryModule , xquery31:Prolog , xquery31:FunctionDeclaration , xquery31:XQueryProcessor , xpath31:Expression .
+xquery31:FunctionDeclaration owl:disjointWith xdm:FunctionItem , xpath31:Expression .
+xquery31:NodeConstructor owl:disjointWith xdm:Node .
+xquery31:StringConstructor owl:disjointWith xquery31:NodeConstructor .
+xquery31:FlworExpression owl:disjointWith xpath31:ForExpression , xpath31:LetExpression .
+xquery31:QueryAnalysis owl:disjointWith xquery31:QueryRun .
+xquery31:OrderingMode owl:disjointWith xquery31:OrderedExpression , xquery31:UnorderedExpression .
+xquery31:TumblingWindow owl:disjointWith xquery31:SlidingWindow .
+xquery31:LibraryModule owl:disjointWith xquery31:QueryBody .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( xquery31:FlworExpression xquery31:SwitchExpression xquery31:TryCatchExpression xquery31:ValidateExpression xquery31:ExtensionExpression xpath31:PrimaryExpression xpath31:PathExpression xpath31:SequenceTypeExpression ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( xquery31:ForClause xquery31:LetClause xquery31:WindowClause xquery31:WhereClause xquery31:CountClause xquery31:GroupByClause xquery31:OrderByClause xquery31:ReturnClause ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( xquery31:VersionDeclaration xquery31:ModuleDeclaration xquery31:SetterDeclaration xquery31:SchemaImport xquery31:ModuleImport xquery31:NamespaceDeclaration xquery31:Annotation xquery31:VariableDeclaration xquery31:ContextItemDeclaration xquery31:FunctionDeclaration xquery31:OptionDeclaration ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( xquery31:BoundarySpaceDeclaration xquery31:DefaultCollationDeclaration xquery31:BaseUriDeclaration xquery31:ConstructionDeclaration xquery31:OrderingModeDeclaration xquery31:EmptyOrderDeclaration xquery31:CopyNamespacesDeclaration xquery31:DecimalFormatDeclaration xquery31:DefaultNamespaceDeclaration ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( xquery31:XQuery31Language xquery31:SchemaAwareFeature xquery31:TypedDataFeature xquery31:ModuleFeature xquery31:SerializationFeature xquery31:HigherOrderFunctionFeature xquery31:Query xquery31:QueryRun ) .
+
+xquery31:hasProlog a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( xquery31:Query xquery31:LibraryModule ) ] ;
+    rdfs:range xquery31:Prolog ;
+    rdfs:label "has prolog"@en ;
+    skos:definition "Relates a query or a library module to its prolog."@en ;
+    cov:clauseNumber "4" .
+
+xquery31:hasQueryBody a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xquery31:Query ;
+    rdfs:range xquery31:QueryBody ;
+    rdfs:label "has query body"@en ;
+    skos:definition "Relates a query to the one expression that is its query body."@en ;
+    cov:clauseNumber "4" .
+
+xquery31:hasModuleDeclaration a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xquery31:LibraryModule ;
+    rdfs:range xquery31:ModuleDeclaration ;
+    rdfs:label "has module declaration"@en ;
+    skos:definition "Relates a library module to the declaration that names its target namespace."@en ;
+    cov:clauseNumber "4.2" .
+
+xquery31:containsDeclaration a owl:ObjectProperty ;
+    rdfs:domain xquery31:Prolog ;
+    rdfs:range xquery31:PrologComponent ;
+    rdfs:label "contains declaration"@en ;
+    skos:definition "Relates a prolog to one declaration it contains."@en ;
+    cov:clauseNumber "4" .
+
+xquery31:declaresFunction a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xquery31:FunctionDeclaration ;
+    rdfs:range xdm:FunctionItem ;
+    rdfs:label "declares function"@en ;
+    skos:definition "Relates a function declaration to the function item it defines. The declaration is not that item."@en ;
+    cov:clauseNumber "4.18" .
+
+xquery31:constructsNode a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xquery31:NodeConstructor ;
+    rdfs:range xdm:Node ;
+    rdfs:label "constructs node"@en ;
+    skos:definition "Relates a node constructor to the one XDM node it builds."@en ;
+    cov:clauseNumber "3.9" .
+
+xquery31:hasClause a owl:ObjectProperty ;
+    rdfs:domain xquery31:FlworExpression ;
+    rdfs:range xquery31:FlworClause ;
+    rdfs:label "has clause"@en ;
+    skos:definition "Relates a FLWOR expression to one of its clauses."@en ;
+    cov:clauseNumber "3.12" .
+
+xquery31:returnExpression a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xquery31:ReturnClause ;
+    rdfs:range xpath31:Expression ;
+    rdfs:label "return expression"@en ;
+    skos:definition "Relates a return clause to the expression it evaluates for each tuple."@en ;
+    cov:clauseNumber "3.12.9" .
+
+xquery31:runs a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xquery31:QueryRun ;
+    rdfs:range xquery31:Query ;
+    rdfs:label "runs"@en ;
+    skos:definition "Relates a query run to the query text it executes. The text is not the run."@en ;
+    cov:clauseNumber "2.2.3.2" .
+
+xquery31:hasQueryResult a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xquery31:QueryRun ;
+    rdfs:range xdm:Sequence ;
+    rdfs:label "has query result"@en ;
+    skos:definition "Relates a query run to the one sequence that is its result."@en ;
+    cov:clauseNumber "2.2.3.2" .
+
+xquery31:runBy a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xquery31:QueryRun ;
+    rdfs:range xquery31:XQueryProcessor ;
+    rdfs:label "run by"@en ;
+    skos:definition "Relates a query run to the processor that executes it."@en ;
+    cov:clauseNumber "5" .
+
+xquery31:analyzesQuery a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xquery31:QueryAnalysis ;
+    rdfs:range xquery31:Query ;
+    rdfs:label "analyzes query"@en ;
+    skos:definition "Relates a query analysis to the query text it analyzes. The text is not the analysis."@en ;
+    cov:clauseNumber "2.2.3.1" .
+
+xquery31:hasBoundarySpace a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xquery31:XQueryStaticContext ;
+    rdfs:range xquery31:BoundarySpacePolicy ;
+    rdfs:label "has boundary space"@en ;
+    skos:definition "Relates an XQuery static context to its boundary-space policy."@en ;
+    cov:clauseNumber "2.1.1" .
+
+xquery31:hasConstructionMode a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xquery31:XQueryStaticContext ;
+    rdfs:range xquery31:ConstructionMode ;
+    rdfs:label "has construction mode"@en ;
+    skos:definition "Relates an XQuery static context to its construction mode."@en ;
+    cov:clauseNumber "2.1.1" .
+
+xquery31:hasOrderingMode a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xquery31:XQueryStaticContext ;
+    rdfs:range xquery31:OrderingMode ;
+    rdfs:label "has ordering mode"@en ;
+    skos:definition "Relates an XQuery static context to its ordering mode."@en ;
+    cov:clauseNumber "2.1.1" .
+
+xquery31:hasEmptyOrder a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xquery31:XQueryStaticContext ;
+    rdfs:range xquery31:EmptyOrderMode ;
+    rdfs:label "has empty order"@en ;
+    skos:definition "Relates an XQuery static context to the empty-order choice it carries."@en ;
+    cov:clauseNumber "2.1.1" .
+
+xquery31:hasCopyNamespaces a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xquery31:XQueryStaticContext ;
+    rdfs:range xquery31:CopyNamespacesMode ;
+    rdfs:label "has copy-namespaces"@en ;
+    skos:definition "Relates an XQuery static context to its copy-namespaces mode."@en ;
+    cov:clauseNumber "2.1.1" .
+
+xquery31:setsBaseUri a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xquery31:BaseUriDeclaration ;
+    rdfs:range xpath31:StaticBaseUri ;
+    rdfs:label "sets base URI"@en ;
+    skos:definition "Relates a base URI declaration to the static base URI it supplies. That component stays the XPath class."@en ;
+    cov:clauseNumber "4.5" .
+
+xquery31:catches a owl:ObjectProperty ;
+    rdfs:domain xquery31:TryCatchExpression ;
+    rdfs:range xpath31:DynamicError ;
+    rdfs:label "catches"@en ;
+    skos:definition "Relates a try/catch expression to a dynamic error its catch branch handles. The error class is not redeclared."@en ;
+    cov:clauseNumber "3.17" .
+
+xquery31:collationUri a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain xquery31:DefaultCollationDeclaration ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "collation URI"@en ;
+    skos:definition "Relates a default collation declaration to the URI literal that names the collation. This is not a second URI class."@en ;
+    cov:clauseNumber "4.4" .
+
+xquery31:importedNamespace a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain xquery31:ModuleImport ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "imported namespace"@en ;
+    skos:definition "Relates a module import to the target namespace URI it names. This is not a second URI class."@en ;
+    cov:clauseNumber "4.12.1" .
