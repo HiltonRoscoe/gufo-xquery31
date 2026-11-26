@@ -1,0 +1,9 @@
+@prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xquery#coverage> a owl:Ontology ;
+    dc:title "gUFO XQuery 3.1 clause coverage"@en ;
+    rdfs:comment "Scaffold. No leaf is registered until the recommendation is encoded. This module is not imported by the spine."@en .

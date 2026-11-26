@@ -1,0 +1,51 @@
+@prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Scaffold questions. The spine imports gUFO, markup, XDM, and XPath 3.1.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/xquery#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO XQuery 3.1 competency questions"@en ;
+    rdfs:comment "Scaffold. The import questions are the questions of a spine that declares no domain class."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xquery#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xquery#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xquery#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xquery#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xquery#cq-imports-xdm> a cq:Question ;
+    cq:id "imports-xdm" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xquery#> owl:imports <https://hiltonroscoe.com/ns/gufo/xdm#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xquery#cq-imports-xpath> a cq:Question ;
+    cq:id "imports-xpath31" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xquery#> owl:imports <https://hiltonroscoe.com/ns/gufo/xpath31#> }
+        """ .

@@ -1,0 +1,42 @@
+@prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Board IRI https://hiltonroscoe.com/ns/gufo/xquery# , prefix xquery31.
+#
+# Imports, before any domain axiom.
+# gUFO and markup. markup:alignsWith stays declared in markup.
+# XDM at 0347265648c9e1944aefffd180132b10e2f08540, owner IRI
+# https://hiltonroscoe.com/ns/gufo/xdm# . A sequence is that class.
+# A node is that class. This spine does not redeclare them.
+# XPath 3.1 at 79d121dc5f70b133af6bcdb95d25af9c63d07fcf, owner IRI
+# https://hiltonroscoe.com/ns/gufo/xpath31# . Expressions, the focus,
+# the static context, and the dynamic context stay there.
+# This spine does not redeclare them.
+# XML 1.0, Namespaces, and XPath 1.0 are not imported.
+# No domain class is declared in this file.
+
+<https://hiltonroscoe.com/ns/gufo/xquery#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/xdm#> ,
+                <https://hiltonroscoe.com/ns/gufo/xpath31#> ;
+    dc:title "gUFO XQuery 3.1 spine"@en ;
+    rdfs:comment """
+        Spine of XQuery 3.1: An XML Query Language, W3C Recommendation 21 March 2017.
+        gUFO, markup, the XDM owner, and the XPath 3.1 owner are imported.
+        No domain class is declared in this file.
+        This file does not import XML, Namespaces, or XPath 1.0.
+        xquery31:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber.
+    """@en .
+
+xquery31:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .
