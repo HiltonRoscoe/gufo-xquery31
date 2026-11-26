@@ -1,0 +1,31 @@
+@prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Alignment only. This module does not import XML, Namespaces, or XPath 1.0.
+# markup:alignsWith is the markup property. It is not redeclared.
+# XQueryX 3.1 is this alignment. It is not a second language and not a second ontology.
+# The element that spells a query, a function declaration, or a direct element
+# constructor is an XML element. None of those classes is a subclass of that element.
+# An XQuery static context is a narrowing of the XPath static context, so it is
+# not aligned as a second context.
+# A query run is not an XPath evaluation: an evaluation analyzes one expression
+# and does not apply a prolog. The same difference holds for query analysis.
+
+<https://hiltonroscoe.com/ns/gufo/xquery#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO XQuery 3.1 alignment"@en ;
+    rdfs:comment "XQueryX is these links to the element that spells a query or a function declaration. No import of XML and no subclass."@en .
+
+xquery31:Query markup:alignsWith xml1:Element .
+xquery31:FunctionDeclaration markup:alignsWith xml1:Element .
+xquery31:DirectElementConstructor markup:alignsWith xml1:Element .
+xquery31:XQuery31Language markup:alignsWith xpath31:XPath31Language .
+xquery31:QueryRun markup:alignsWith xpath31:Evaluation .
+xquery31:QueryAnalysis markup:alignsWith xpath31:StaticAnalysis .
+xquery31:NamespaceDeclaration markup:alignsWith xmlns:PrefixBinding .

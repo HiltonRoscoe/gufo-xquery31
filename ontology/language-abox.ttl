@@ -1,0 +1,69 @@
+@prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Examples for the competency questions.
+# The query text, the run, the constructed node, and the function item are different individuals.
+
+<https://hiltonroscoe.com/ns/gufo/xquery#language-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xquery#language> ,
+                <https://hiltonroscoe.com/ns/gufo/xdm#> ,
+                <https://hiltonroscoe.com/ns/gufo/xpath31#> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO XQuery 3.1 examples"@en ;
+    rdfs:comment "One query, one run, one constructed element node, one function declaration, and one XQuery static context."@en .
+
+xquery31:sampleRecommendation a xquery31:XQuery31Recommendation ;
+    markup:defines xquery31:sampleLanguage .
+
+xquery31:sampleLanguage a xquery31:XQuery31Language .
+
+xquery31:sampleProcessor a xquery31:XQueryProcessor .
+
+xquery31:sampleSchemaAware a xquery31:SchemaAwareFeature ;
+    gufo:inheresIn xquery31:sampleProcessor .
+
+xquery31:sampleProlog a xquery31:Prolog .
+
+xquery31:sampleBody a xquery31:QueryBody , xquery31:FlworExpression .
+
+xquery31:sampleQuery a xquery31:Query ;
+    xquery31:hasProlog xquery31:sampleProlog ;
+    xquery31:hasQueryBody xquery31:sampleBody .
+
+xquery31:sampleNode a xdm:ElementNode .
+
+xquery31:sampleSequence a xdm:Sequence ;
+    xdm:hasMember xquery31:sampleNode .
+
+xquery31:sampleConstructor a xquery31:DirectElementConstructor ;
+    xquery31:constructsNode xquery31:sampleNode .
+
+xquery31:sampleFunction a xdm:FunctionItem .
+
+xquery31:sampleFunctionDeclaration a xquery31:FunctionDeclaration ;
+    xquery31:declaresFunction xquery31:sampleFunction .
+
+xquery31:sampleStatic a xquery31:XQueryStaticContext ;
+    xquery31:hasBoundarySpace xquery31:stripBoundarySpace ;
+    xquery31:hasConstructionMode xquery31:stripConstruction ;
+    xquery31:hasOrderingMode xquery31:orderedOrdering ;
+    xquery31:hasEmptyOrder xquery31:emptyGreatest ;
+    xquery31:hasCopyNamespaces xquery31:preserveInherit .
+
+xquery31:sampleDynamic a xquery31:XQueryDynamicContext ;
+    xpath31:hasStaticContext xquery31:sampleStatic .
+
+xquery31:sampleRun a xquery31:QueryRun ;
+    xquery31:runs xquery31:sampleQuery ;
+    xquery31:hasQueryResult xquery31:sampleSequence ;
+    xquery31:runBy xquery31:sampleProcessor .
+
+xquery31:sampleAnalysis a xquery31:QueryAnalysis ;
+    xquery31:analyzesQuery xquery31:sampleQuery .

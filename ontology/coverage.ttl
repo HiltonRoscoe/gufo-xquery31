@@ -1,4 +1,6 @@
 @prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
 @prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -6,4 +8,993 @@
 
 <https://hiltonroscoe.com/ns/gufo/xquery#coverage> a owl:Ontology ;
     dc:title "gUFO XQuery 3.1 clause coverage"@en ;
-    rdfs:comment "Scaffold. No leaf is registered until the recommendation is encoded. This module is not imported by the spine."@en .
+    rdfs:comment "One registry entry per manifest leaf. Not part of the reasoned ontology."@en .
+
+xquery31:Coverage-2_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:XQueryStaticContext ;
+    cov:addressedBy xquery31:BoundarySpacePolicy ;
+    cov:addressedBy xquery31:ConstructionMode ;
+    cov:addressedBy xquery31:OrderingMode ;
+    cov:addressedBy xquery31:EmptyOrderMode ;
+    cov:addressedBy xquery31:CopyNamespacesMode ;
+    rdfs:label "2.1.1 coverage"@en .
+
+xquery31:Coverage-2_1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:XQueryDynamicContext ;
+    rdfs:label "2.1.2 coverage"@en .
+
+xquery31:Coverage-2_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Construction of an instance is xdm:InfosetConstruction, owned by https://hiltonroscoe.com/ns/gufo/xdm#. This module does not redeclare that class." ;
+    rdfs:label "2.2.1 coverage"@en .
+
+xquery31:Coverage-2_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Which schema edition is imported is implementation-defined between the structures edition of 28 October 2004 and the structures edition of 5 April 2012. No schema type is declared in this namespace." ;
+    rdfs:label "2.2.2 coverage"@en .
+
+xquery31:Coverage-2_2_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2.3.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:QueryAnalysis ;
+    rdfs:label "2.2.3.1 coverage"@en .
+
+xquery31:Coverage-2_2_3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2.3.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:QueryRun ;
+    rdfs:label "2.2.3.2 coverage"@en .
+
+xquery31:Coverage-2_2_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Serialization parameters and output methods stay with https://hiltonroscoe.com/ns/gufo/serialization#. This module does not import that ontology and does not declare a parameter class. The conformance flag is xquery31:SerializationFeature." ;
+    rdfs:label "2.2.4 coverage"@en .
+
+xquery31:Coverage-2_2_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Consistency constraints relate components of the two contexts. Pairwise identities across those components are not OWL cardinality restrictions." ;
+    rdfs:label "2.2.5 coverage"@en .
+
+xquery31:Coverage-2_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.3.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:StaticError ;
+    cov:addressedBy xpath31:DynamicError ;
+    cov:addressedBy xpath31:TypeError ;
+    rdfs:label "2.3.1 coverage"@en .
+
+xquery31:Coverage-2_3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.3.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Error codes are a registry of names. One class per code would not state the condition, which is a dynamic check rather than a taxonomic split." ;
+    rdfs:label "2.3.2 coverage"@en .
+
+xquery31:Coverage-2_3_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.3.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Whether a dynamic error stops evaluation or is caught is a control choice of the try operand. OWL 2 DL does not state the propagation of an error through an expression tree." ;
+    rdfs:label "2.3.3 coverage"@en .
+
+xquery31:Coverage-2_3_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.3.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An optimizer may raise a dynamic error early or not at all when the value is not needed. That permission is not an OWL axiom." ;
+    rdfs:label "2.3.4 coverage"@en .
+
+xquery31:Coverage-2_4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Document order is a total order on nodes in one tree. OWL 2 DL has no sequence constructor that states that order." ;
+    rdfs:label "2.4.1 coverage"@en .
+
+xquery31:Coverage-2_4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:Atomization ;
+    rdfs:label "2.4.2 coverage"@en .
+
+xquery31:Coverage-2_4_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The effective boolean value is a procedure of the function library at https://hiltonroscoe.com/ns/gufo/xpath-functions#. It is not a second boolean class." ;
+    rdfs:label "2.4.3 coverage"@en .
+
+xquery31:Coverage-2_4_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:XQueryDynamicContext ;
+    rdfs:label "2.4.4 coverage"@en .
+
+xquery31:Coverage-2_4_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:UriLiteral ;
+    rdfs:label "2.4.5 coverage"@en .
+
+xquery31:Coverage-2_4_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:RelativeUriResolution ;
+    cov:addressedBy xpath31:StaticBaseUri ;
+    rdfs:label "2.4.6 coverage"@en .
+
+xquery31:Coverage-2_5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Predefined schema types stay in https://hiltonroscoe.com/ns/gufo/xsddt#. xs:untyped and xs:untypedAtomic stay in https://hiltonroscoe.com/ns/gufo/xdm#. This module does not redeclare them." ;
+    rdfs:label "2.5.1 coverage"@en .
+
+xquery31:Coverage-2_5_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Namespace-sensitive types are datatypes of https://hiltonroscoe.com/ns/gufo/xsddt#. This module does not declare a second QName class." ;
+    rdfs:label "2.5.2 coverage"@en .
+
+xquery31:Coverage-2_5_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The typed value and the string value are accessors of an XDM node. They stay with https://hiltonroscoe.com/ns/gufo/xdm# and are not redeclared." ;
+    rdfs:label "2.5.3 coverage"@en .
+
+xquery31:Coverage-2_5_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:SequenceType ;
+    rdfs:label "2.5.4 coverage"@en .
+
+xquery31:Coverage-2_5_5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.5.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Sequence-type matching is an item-by-item procedure. The type is xpath31:SequenceType. OWL 2 DL does not state the occurrence indicator or the test grammar." ;
+    rdfs:label "2.5.5.1 coverage"@en .
+
+xquery31:Coverage-2_5_5_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.5.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Sequence-type matching is an item-by-item procedure. The type is xpath31:SequenceType. OWL 2 DL does not state the occurrence indicator or the test grammar." ;
+    rdfs:label "2.5.5.2 coverage"@en .
+
+xquery31:Coverage-2_5_5_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.5.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Sequence-type matching is an item-by-item procedure. The type is xpath31:SequenceType. OWL 2 DL does not state the occurrence indicator or the test grammar." ;
+    rdfs:label "2.5.5.3 coverage"@en .
+
+xquery31:Coverage-2_5_5_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.5.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Sequence-type matching is an item-by-item procedure. The type is xpath31:SequenceType. OWL 2 DL does not state the occurrence indicator or the test grammar." ;
+    rdfs:label "2.5.5.4 coverage"@en .
+
+xquery31:Coverage-2_5_5_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.5.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Sequence-type matching is an item-by-item procedure. The type is xpath31:SequenceType. OWL 2 DL does not state the occurrence indicator or the test grammar." ;
+    rdfs:label "2.5.5.5 coverage"@en .
+
+xquery31:Coverage-2_5_5_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.5.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Sequence-type matching is an item-by-item procedure. The type is xpath31:SequenceType. OWL 2 DL does not state the occurrence indicator or the test grammar." ;
+    rdfs:label "2.5.5.6 coverage"@en .
+
+xquery31:Coverage-2_5_5_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.5.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Sequence-type matching is an item-by-item procedure. The type is xpath31:SequenceType. OWL 2 DL does not state the occurrence indicator or the test grammar." ;
+    rdfs:label "2.5.5.7 coverage"@en .
+
+xquery31:Coverage-2_5_5_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.5.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Sequence-type matching is an item-by-item procedure. The type is xpath31:SequenceType. OWL 2 DL does not state the occurrence indicator or the test grammar." ;
+    rdfs:label "2.5.5.8 coverage"@en .
+
+xquery31:Coverage-2_5_5_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.5.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Sequence-type matching is an item-by-item procedure. The type is xpath31:SequenceType. OWL 2 DL does not state the occurrence indicator or the test grammar." ;
+    rdfs:label "2.5.5.9 coverage"@en .
+
+xquery31:Coverage-2_5_6_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.6.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Subtype judgements are inference rules. They are not OWL subclass axioms. The XQuery 1.0 and XPath 2.0 Formal Semantics recommendation is a citation and is not axiomatized." ;
+    rdfs:label "2.5.6.1 coverage"@en .
+
+xquery31:Coverage-2_5_6_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.6.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Subtype judgements are inference rules. They are not OWL subclass axioms. The XQuery 1.0 and XPath 2.0 Formal Semantics recommendation is a citation and is not axiomatized." ;
+    rdfs:label "2.5.6.2 coverage"@en .
+
+xquery31:Coverage-2_5_6_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.6.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Subtype judgements are inference rules. They are not OWL subclass axioms. The XQuery 1.0 and XPath 2.0 Formal Semantics recommendation is a citation and is not axiomatized." ;
+    rdfs:label "2.5.6.3 coverage"@en .
+
+xquery31:Coverage-2_5_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "xs:error stays a datatype of https://hiltonroscoe.com/ns/gufo/xsddt#. This module does not redeclare it." ;
+    rdfs:label "2.5.7 coverage"@en .
+
+xquery31:Coverage-2_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A comment is a lexical mark between tokens. The comment grammar is not an OWL class, and a comment is not a query." ;
+    rdfs:label "2.6 coverage"@en .
+
+xquery31:Coverage-3_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:Literal ;
+    rdfs:label "3.1.1 coverage"@en .
+
+xquery31:Coverage-3_1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:VariableReference ;
+    rdfs:label "3.1.2 coverage"@en .
+
+xquery31:Coverage-3_1_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Parentheses group an expression. The grouped expression is xpath31:Expression. A parenthesis token is not a second expression class." ;
+    rdfs:label "3.1.3 coverage"@en .
+
+xquery31:Coverage-3_1_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:ContextItemExpression ;
+    rdfs:label "3.1.4 coverage"@en .
+
+xquery31:Coverage-3_1_5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1.5.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:FunctionCall ;
+    cov:addressedBy xpath31:DynamicFunctionCall ;
+    rdfs:label "3.1.5.1 coverage"@en .
+
+xquery31:Coverage-3_1_5_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1.5.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Function conversion is a procedure of the function library at https://hiltonroscoe.com/ns/gufo/xpath-functions#. It is not a subclass of the call." ;
+    rdfs:label "3.1.5.2 coverage"@en .
+
+xquery31:Coverage-3_1_5_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1.5.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Function coercion is a procedure of the function library. The function item stays xdm:FunctionItem and is not redeclared." ;
+    rdfs:label "3.1.5.3 coverage"@en .
+
+xquery31:Coverage-3_1_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:NamedFunctionReference ;
+    rdfs:label "3.1.6 coverage"@en .
+
+xquery31:Coverage-3_1_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:InlineFunctionExpression ;
+    rdfs:label "3.1.7 coverage"@en .
+
+xquery31:Coverage-3_1_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:EnclosedExpression ;
+    rdfs:label "3.1.8 coverage"@en .
+
+xquery31:Coverage-3_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:FilterExpression ;
+    rdfs:label "3.2.1 coverage"@en .
+
+xquery31:Coverage-3_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:DynamicFunctionCall ;
+    rdfs:label "3.2.2 coverage"@en .
+
+xquery31:Coverage-3_3_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3.1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:PathExpression ;
+    rdfs:label "3.3.1.1 coverage"@en .
+
+xquery31:Coverage-3_3_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3.2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:Axis ;
+    rdfs:label "3.3.2.1 coverage"@en .
+
+xquery31:Coverage-3_3_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3.2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:NodeTest ;
+    rdfs:label "3.3.2.2 coverage"@en .
+
+xquery31:Coverage-3_3_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:Predicate ;
+    rdfs:label "3.3.3 coverage"@en .
+
+xquery31:Coverage-3_3_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Unabbreviated syntax spells the same axis step as xpath31:Step. The spelling is not a second step class." ;
+    rdfs:label "3.3.4 coverage"@en .
+
+xquery31:Coverage-3_3_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Abbreviated syntax spells the same axis step as xpath31:Step. The abbreviation is not a second step class." ;
+    rdfs:label "3.3.5 coverage"@en .
+
+xquery31:Coverage-3_4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.4.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:SequenceExpression ;
+    cov:addressedBy xdm:Sequence ;
+    rdfs:label "3.4.1 coverage"@en .
+
+xquery31:Coverage-3_4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.4.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:NodeCombination ;
+    rdfs:label "3.4.2 coverage"@en .
+
+xquery31:Coverage-3_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:ArithmeticExpression ;
+    rdfs:label "3.5 coverage"@en .
+
+xquery31:Coverage-3_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:StringConcatenationExpression ;
+    rdfs:label "3.6 coverage"@en .
+
+xquery31:Coverage-3_7_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.7.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:ValueComparison ;
+    rdfs:label "3.7.1 coverage"@en .
+
+xquery31:Coverage-3_7_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.7.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:GeneralComparison ;
+    rdfs:label "3.7.2 coverage"@en .
+
+xquery31:Coverage-3_7_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.7.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:NodeComparison ;
+    rdfs:label "3.7.3 coverage"@en .
+
+xquery31:Coverage-3_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:LogicalExpression ;
+    rdfs:label "3.8 coverage"@en .
+
+xquery31:Coverage-3_9_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.9.1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:DirectElementConstructor ;
+    rdfs:label "3.9.1.1 coverage"@en .
+
+xquery31:Coverage-3_9_1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.9.1.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:DirectElementConstructor ;
+    rdfs:label "3.9.1.2 coverage"@en .
+
+xquery31:Coverage-3_9_1_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.9.1.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:DirectElementConstructor ;
+    cov:addressedBy xdm:ElementNode ;
+    rdfs:label "3.9.1.3 coverage"@en .
+
+xquery31:Coverage-3_9_1_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.9.1.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:DirectElementConstructor ;
+    cov:addressedBy xquery31:BoundarySpacePolicy ;
+    rdfs:label "3.9.1.4 coverage"@en .
+
+xquery31:Coverage-3_9_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.9.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:OtherDirectConstructor ;
+    rdfs:label "3.9.2 coverage"@en .
+
+xquery31:Coverage-3_9_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.9.3.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:ComputedElementConstructor ;
+    rdfs:label "3.9.3.1 coverage"@en .
+
+xquery31:Coverage-3_9_3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.9.3.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:ComputedAttributeConstructor ;
+    rdfs:label "3.9.3.2 coverage"@en .
+
+xquery31:Coverage-3_9_3_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.9.3.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:DocumentNodeConstructor ;
+    cov:addressedBy xdm:DocumentNode ;
+    rdfs:label "3.9.3.3 coverage"@en .
+
+xquery31:Coverage-3_9_3_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.9.3.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:TextNodeConstructor ;
+    rdfs:label "3.9.3.4 coverage"@en .
+
+xquery31:Coverage-3_9_3_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.9.3.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:ComputedProcessingInstructionConstructor ;
+    rdfs:label "3.9.3.5 coverage"@en .
+
+xquery31:Coverage-3_9_3_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.9.3.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:ComputedCommentConstructor ;
+    rdfs:label "3.9.3.6 coverage"@en .
+
+xquery31:Coverage-3_9_3_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.9.3.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:ComputedNamespaceConstructor ;
+    rdfs:label "3.9.3.7 coverage"@en .
+
+xquery31:Coverage-3_9_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.9.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Copying in-scope namespaces onto a constructed element is a node-by-node rule. OWL 2 DL does not state that copy. The constructed node is xdm:ElementNode and is not redeclared." ;
+    rdfs:label "3.9.4 coverage"@en .
+
+xquery31:Coverage-3_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.10" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:StringConstructor ;
+    rdfs:label "3.10 coverage"@en .
+
+xquery31:Coverage-3_11_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.11.1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:MapConstructor ;
+    cov:addressedBy xdm:MapItem ;
+    rdfs:label "3.11.1.1 coverage"@en .
+
+xquery31:Coverage-3_11_1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.11.1.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Lookup written as a function call is xpath31:FunctionCall. The map is xdm:MapItem. Neither class is redeclared." ;
+    rdfs:label "3.11.1.2 coverage"@en .
+
+xquery31:Coverage-3_11_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.11.2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:ArrayConstructor ;
+    cov:addressedBy xdm:ArrayItem ;
+    rdfs:label "3.11.2.1 coverage"@en .
+
+xquery31:Coverage-3_11_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.11.2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Lookup written as a function call is xpath31:FunctionCall. The array is xdm:ArrayItem. Neither class is redeclared." ;
+    rdfs:label "3.11.2.2 coverage"@en .
+
+xquery31:Coverage-3_11_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.11.3.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:LookupExpression ;
+    rdfs:label "3.11.3.1 coverage"@en .
+
+xquery31:Coverage-3_11_3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.11.3.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:LookupExpression ;
+    rdfs:label "3.11.3.2 coverage"@en .
+
+xquery31:Coverage-3_12_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.12.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:FlworExpression ;
+    cov:addressedBy xpath31:VariableBinding ;
+    rdfs:label "3.12.1 coverage"@en .
+
+xquery31:Coverage-3_12_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.12.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:ForClause ;
+    cov:addressedBy xquery31:FlworExpression ;
+    rdfs:label "3.12.2 coverage"@en .
+
+xquery31:Coverage-3_12_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.12.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:LetClause ;
+    cov:addressedBy xquery31:FlworExpression ;
+    rdfs:label "3.12.3 coverage"@en .
+
+xquery31:Coverage-3_12_4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.12.4.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:TumblingWindow ;
+    rdfs:label "3.12.4.1 coverage"@en .
+
+xquery31:Coverage-3_12_4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.12.4.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:SlidingWindow ;
+    rdfs:label "3.12.4.2 coverage"@en .
+
+xquery31:Coverage-3_12_4_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.12.4.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A tuple stream is an ordered intermediate of a window clause. OWL 2 DL does not state the positions of that stream." ;
+    rdfs:label "3.12.4.3 coverage"@en .
+
+xquery31:Coverage-3_12_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.12.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:WhereClause ;
+    rdfs:label "3.12.5 coverage"@en .
+
+xquery31:Coverage-3_12_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.12.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:CountClause ;
+    rdfs:label "3.12.6 coverage"@en .
+
+xquery31:Coverage-3_12_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.12.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:GroupByClause ;
+    rdfs:label "3.12.7 coverage"@en .
+
+xquery31:Coverage-3_12_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.12.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:OrderByClause ;
+    rdfs:label "3.12.8 coverage"@en .
+
+xquery31:Coverage-3_12_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.12.9" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:ReturnClause ;
+    rdfs:label "3.12.9 coverage"@en .
+
+xquery31:Coverage-3_13 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.13" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:OrderedExpression ;
+    cov:addressedBy xquery31:UnorderedExpression ;
+    cov:addressedBy xquery31:OrderingMode ;
+    rdfs:label "3.13 coverage"@en .
+
+xquery31:Coverage-3_14 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.14" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:ConditionalExpression ;
+    rdfs:label "3.14 coverage"@en .
+
+xquery31:Coverage-3_15 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.15" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:SwitchExpression ;
+    rdfs:label "3.15 coverage"@en .
+
+xquery31:Coverage-3_16 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.16" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:QuantifiedExpression ;
+    rdfs:label "3.16 coverage"@en .
+
+xquery31:Coverage-3_17 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.17" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:TryCatchExpression ;
+    rdfs:label "3.17 coverage"@en .
+
+xquery31:Coverage-3_18_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.18.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:InstanceOfExpression ;
+    rdfs:label "3.18.1 coverage"@en .
+
+xquery31:Coverage-3_18_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.18.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:TypeswitchExpression ;
+    rdfs:label "3.18.2 coverage"@en .
+
+xquery31:Coverage-3_18_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.18.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:CastExpression ;
+    rdfs:label "3.18.3 coverage"@en .
+
+xquery31:Coverage-3_18_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.18.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:CastableExpression ;
+    rdfs:label "3.18.4 coverage"@en .
+
+xquery31:Coverage-3_18_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.18.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Constructor functions stay with https://hiltonroscoe.com/ns/gufo/xpath-functions#. A call is xpath31:FunctionCall. This module does not declare a constructor function." ;
+    rdfs:label "3.18.5 coverage"@en .
+
+xquery31:Coverage-3_18_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.18.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:TreatExpression ;
+    rdfs:label "3.18.6 coverage"@en .
+
+xquery31:Coverage-3_19 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.19" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:SimpleMapExpression ;
+    rdfs:label "3.19 coverage"@en .
+
+xquery31:Coverage-3_20 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.20" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:ArrowExpression ;
+    rdfs:label "3.20 coverage"@en .
+
+xquery31:Coverage-3_21 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.21" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:ValidateExpression ;
+    rdfs:label "3.21 coverage"@en .
+
+xquery31:Coverage-3_22 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.22" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:ExtensionExpression ;
+    rdfs:label "3.22 coverage"@en .
+
+xquery31:Coverage-4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:VersionDeclaration ;
+    cov:addressedBy xquery31:Prolog ;
+    rdfs:label "4.1 coverage"@en .
+
+xquery31:Coverage-4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:ModuleDeclaration ;
+    cov:addressedBy xquery31:LibraryModule ;
+    rdfs:label "4.2 coverage"@en .
+
+xquery31:Coverage-4_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:BoundarySpaceDeclaration ;
+    rdfs:label "4.3 coverage"@en .
+
+xquery31:Coverage-4_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:DefaultCollationDeclaration ;
+    rdfs:label "4.4 coverage"@en .
+
+xquery31:Coverage-4_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:BaseUriDeclaration ;
+    cov:addressedBy xpath31:StaticBaseUri ;
+    rdfs:label "4.5 coverage"@en .
+
+xquery31:Coverage-4_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:ConstructionDeclaration ;
+    rdfs:label "4.6 coverage"@en .
+
+xquery31:Coverage-4_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:OrderingModeDeclaration ;
+    rdfs:label "4.7 coverage"@en .
+
+xquery31:Coverage-4_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:EmptyOrderDeclaration ;
+    rdfs:label "4.8 coverage"@en .
+
+xquery31:Coverage-4_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.9" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:CopyNamespacesDeclaration ;
+    rdfs:label "4.9 coverage"@en .
+
+xquery31:Coverage-4_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.10" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:DecimalFormatDeclaration ;
+    rdfs:label "4.10 coverage"@en .
+
+xquery31:Coverage-4_11 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.11" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:SchemaImport ;
+    rdfs:label "4.11 coverage"@en .
+
+xquery31:Coverage-4_12_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.12.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:ModuleImport ;
+    rdfs:label "4.12.1 coverage"@en .
+
+xquery31:Coverage-4_12_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.12.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Several library modules may share one target namespace. A cardinality restriction that allowed only one module would forbid the case the recommendation allows." ;
+    rdfs:label "4.12.2 coverage"@en .
+
+xquery31:Coverage-4_12_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.12.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A location hint is implementation-dependent. The hint is not a second module class and not a second URI class." ;
+    rdfs:label "4.12.3 coverage"@en .
+
+xquery31:Coverage-4_12_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.12.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A cycle among module imports is a static-error condition on a directed graph. OWL 2 DL does not state the path that closes that cycle." ;
+    rdfs:label "4.12.4 coverage"@en .
+
+xquery31:Coverage-4_13 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.13" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:NamespaceDeclaration ;
+    rdfs:label "4.13 coverage"@en .
+
+xquery31:Coverage-4_14 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.14" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:DefaultNamespaceDeclaration ;
+    rdfs:label "4.14 coverage"@en .
+
+xquery31:Coverage-4_15 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.15" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:Annotation ;
+    rdfs:label "4.15 coverage"@en .
+
+xquery31:Coverage-4_16 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.16" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:VariableDeclaration ;
+    rdfs:label "4.16 coverage"@en .
+
+xquery31:Coverage-4_17 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.17" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:ContextItemDeclaration ;
+    rdfs:label "4.17 coverage"@en .
+
+xquery31:Coverage-4_18 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.18" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:FunctionDeclaration ;
+    rdfs:label "4.18 coverage"@en .
+
+xquery31:Coverage-4_19 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.19" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:OptionDeclaration ;
+    rdfs:label "4.19 coverage"@en .
+
+xquery31:Coverage-5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:MinimalConformance ;
+    cov:addressedBy xquery31:XQueryProcessor ;
+    rdfs:label "5.1 coverage"@en .
+
+xquery31:Coverage-5_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:SchemaAwareFeature ;
+    rdfs:label "5.2.1 coverage"@en .
+
+xquery31:Coverage-5_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:TypedDataFeature ;
+    rdfs:label "5.2.2 coverage"@en .
+
+xquery31:Coverage-5_2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xpath31:StaticTypingFeature ;
+    rdfs:label "5.2.3 coverage"@en .
+
+xquery31:Coverage-5_2_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:ModuleFeature ;
+    rdfs:label "5.2.4 coverage"@en .
+
+xquery31:Coverage-5_2_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:SerializationFeature ;
+    rdfs:label "5.2.5 coverage"@en .
+
+xquery31:Coverage-5_2_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:HigherOrderFunctionFeature ;
+    cov:addressedBy xdm:FunctionItem ;
+    rdfs:label "5.2.6 coverage"@en .
+
+xquery31:Coverage-5_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:XQueryProcessor ;
+    cov:addressedBy xdm:Sequence ;
+    cov:addressedBy xdm:Node ;
+    rdfs:label "5.3 coverage"@en .
+
+xquery31:Coverage-5_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An implementation-defined syntactic extension is not another XQuery language. The extension expression is xquery31:ExtensionExpression. A vendor grammar is not an OWL production." ;
+    rdfs:label "5.4 coverage"@en .
+
+xquery31:Coverage-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:XQuery31Language ;
+    cov:addressedBy xquery31:XQuery31Recommendation ;
+    cov:addressedBy xquery31:Query ;
+    rdfs:label "1 coverage"@en .
+
+xquery31:Coverage-A_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The EBNF notation is a grammar metalanguage. OWL 2 DL does not encode production rules. Expression classes name the constructs. A production is not a second class." ;
+    rdfs:label "A.1.1 coverage"@en .
+
+xquery31:Coverage-A_1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.1.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Extra-grammatical constraints are side conditions on the grammar, such as occurrence limits that are not a taxonomic split." ;
+    rdfs:label "A.1.2 coverage"@en .
+
+xquery31:Coverage-A_1_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.1.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Grammar notes explain terminals. They are not a second expression class." ;
+    rdfs:label "A.1.3 coverage"@en .
+
+xquery31:Coverage-A_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.2.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Terminal symbols are a lexer. Character classes depend on the implementation-defined XML edition, which is not imported, and on ISO/IEC 10646, which has no local text." ;
+    rdfs:label "A.2.1 coverage"@en .
+
+xquery31:Coverage-A_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Terminal delimitation is a lexer rule. OWL 2 DL does not state the longest-match rule." ;
+    rdfs:label "A.2.2 coverage"@en .
+
+xquery31:Coverage-A_2_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.2.3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "End-of-line handling follows the implementation-defined XML 1.0 edition. That ontology is not imported. The cited edition is not the Fifth Edition." ;
+    rdfs:label "A.2.3.1 coverage"@en .
+
+xquery31:Coverage-A_2_3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.2.3.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "End-of-line handling follows XML 1.1 when that edition is selected. The choice is implementation-defined. XML 1.1 is not imported." ;
+    rdfs:label "A.2.3.2 coverage"@en .
+
+xquery31:Coverage-A_2_4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.2.4.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:BoundarySpacePolicy ;
+    rdfs:label "A.2.4.1 coverage"@en .
+
+xquery31:Coverage-A_2_4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.2.4.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Explicit whitespace handling is a lexical exception inside a direct constructor. OWL 2 DL does not state the character rule." ;
+    rdfs:label "A.2.4.2 coverage"@en .
+
+xquery31:Coverage-A_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Reserved function names are a finite list of strings. A class enumeration would not state the reservation." ;
+    rdfs:label "A.3 coverage"@en .
+
+xquery31:Coverage-B_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "B.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Type promotion is an operator rule of https://hiltonroscoe.com/ns/gufo/xpath-functions#. It is not an OWL subclass of the value." ;
+    rdfs:label "B.1 coverage"@en .
+
+xquery31:Coverage-B_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "B.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Operator tables stay with https://hiltonroscoe.com/ns/gufo/xpath-functions#. An OWL axiom is not a stand-in for an operator." ;
+    rdfs:label "B.2 coverage"@en .
+
+xquery31:Coverage-C_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "C.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:XQueryStaticContext ;
+    rdfs:label "C.1 coverage"@en .
+
+xquery31:Coverage-C_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "C.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xquery31:XQueryDynamicContext ;
+    rdfs:label "C.2 coverage"@en .
+
+xquery31:Coverage-D a cov:ClauseCoverage ;
+    cov:clauseNumber "D" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Each implementation-defined item is a choice the recommendation does not decide. One class per item would not state the choice." ;
+    rdfs:label "D coverage"@en .
+
+xquery31:Coverage-E_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "E.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Normative references are citation records in ontology/references.ttl. That module is not in the reasoned graph. A bibliographic entry is not a domain class. XML, Namespaces, and XPath 1.0 are not imported." ;
+    rdfs:label "E.1 coverage"@en .
+
+xquery31:Coverage-E_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "E.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The XQuery 1.0 and XPath 2.0 Formal Semantics recommendation is a non-normative citation. Its inference rules are not axiomatized. XQueryX is the alignment in ontology/alignment.ttl and is not a second language." ;
+    rdfs:label "E.2 coverage"@en .
+
+xquery31:Coverage-E_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "E.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Background material names earlier papers. It does not add a class of the language." ;
+    rdfs:label "E.3 coverage"@en .
+
+xquery31:Coverage-F a cov:ClauseCoverage ;
+    cov:clauseNumber "F" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The error appendix is a registry of codes. One class per code would not state the condition." ;
+    rdfs:label "F coverage"@en .
+
+xquery31:Coverage-G a cov:ClauseCoverage ;
+    cov:clauseNumber "G" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "application/xquery is an IANA media-type name. The name is not a second XQuery language." ;
+    rdfs:label "G coverage"@en .
