@@ -494,20 +494,20 @@ xquery31:SlidingWindow a owl:Class , gufo:AbstractIndividualType ;
 
 
 xquery31:OrderedExpression a owl:Class , gufo:AbstractIndividualType ;
-    rdfs:subClassOf xpath31:Expression ;
+    rdfs:subClassOf xpath31:PrimaryExpression ;
     rdfs:label "ordered expression"@en ;
-    skos:definition "An expression that evaluates its content expression with ordered mode in effect, whatever the ordering mode of the static context."@en ;
+    skos:definition "A primary expression that evaluates its content expression with ordered mode in effect, whatever the ordering mode of the static context."@en ;
     cov:clauseNumber "3.13" ;
-    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The expression is not the ordering mode."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom is false of this class. An ordered expression is a primary expression. It is not the ordering mode."@en ;
     rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
 
 
 xquery31:UnorderedExpression a owl:Class , gufo:AbstractIndividualType ;
-    rdfs:subClassOf xpath31:Expression ;
+    rdfs:subClassOf xpath31:PrimaryExpression ;
     rdfs:label "unordered expression"@en ;
-    skos:definition "An expression that evaluates its content expression with unordered mode in effect."@en ;
+    skos:definition "A primary expression that evaluates its content expression with unordered mode in effect."@en ;
     cov:clauseNumber "3.13" ;
-    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The expression is not the ordering mode and not an ordered expression."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom is false of this class. An unordered expression is a primary expression. It is not the ordering mode and not an ordered expression."@en ;
     rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xquery#language> .
 
 
@@ -764,7 +764,7 @@ xquery31:TumblingWindow owl:disjointWith xquery31:SlidingWindow .
 xquery31:LibraryModule owl:disjointWith xquery31:QueryBody .
 
 [] a owl:AllDisjointClasses ;
-    owl:members ( xquery31:FlworExpression xquery31:OrderedExpression xquery31:UnorderedExpression xquery31:SwitchExpression xquery31:TryCatchExpression xquery31:ValidateExpression xquery31:ExtensionExpression xpath31:PrimaryExpression xpath31:PathExpression xpath31:SequenceTypeExpression ) .
+    owl:members ( xquery31:FlworExpression xquery31:SwitchExpression xquery31:TryCatchExpression xquery31:ValidateExpression xquery31:ExtensionExpression xpath31:PrimaryExpression xpath31:PathExpression xpath31:SequenceTypeExpression ) .
 
 [] a owl:AllDisjointClasses ;
     owl:members ( xquery31:ForClause xquery31:LetClause xquery31:WindowClause xquery31:WhereClause xquery31:CountClause xquery31:GroupByClause xquery31:OrderByClause xquery31:ReturnClause ) .

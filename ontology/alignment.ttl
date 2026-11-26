@@ -16,6 +16,9 @@
 # not aligned as a second context.
 # A query run is not an XPath evaluation: an evaluation analyzes one expression
 # and does not apply a prolog. The same difference holds for query analysis.
+# xpath31:ForExpression and xpath31:LetExpression are disjoint, and one FLWOR
+# may contain both a for clause and a let clause, so a FLWOR is not a subclass
+# of either.
 
 <https://hiltonroscoe.com/ns/gufo/xquery#alignment> a owl:Ontology ;
     owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> ;
@@ -29,3 +32,5 @@ xquery31:XQuery31Language markup:alignsWith xpath31:XPath31Language .
 xquery31:QueryRun markup:alignsWith xpath31:Evaluation .
 xquery31:QueryAnalysis markup:alignsWith xpath31:StaticAnalysis .
 xquery31:NamespaceDeclaration markup:alignsWith xmlns:PrefixBinding .
+xquery31:FlworExpression markup:alignsWith xpath31:ForExpression .
+xquery31:FlworExpression markup:alignsWith xpath31:LetExpression .
