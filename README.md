@@ -8,7 +8,7 @@ The spine imports gUFO, markup, the XDM 3.1 owner, and the XPath 3.1 owner. It d
 
 A query run is an event. The query text is not that event. A query and a function declaration align with the element that spells them. XQueryX is that alignment. The formal semantics recommendation is a citation and is not axiomatized.
 
-XML 1.0, Namespaces, and XPath 1.0 fail the edition test and are not imported.
+XML 1.0 and Namespaces fail the edition test and are not imported. XPath 1.0, 16 November 1999, matches the modeled edition. It is not imported, because the result-type and node-set axioms are false of a query body. The alignment is in `ontology/alignment.ttl`.
 
 ## Gate
 

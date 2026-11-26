@@ -1,5 +1,6 @@
 @prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
 @prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
 @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
 @prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
 @prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
@@ -19,11 +20,19 @@
 # xpath31:ForExpression and xpath31:LetExpression are disjoint, and one FLWOR
 # may contain both a for clause and a let clause, so a FLWOR is not a subclass
 # of either.
+# The non-normative E.2 entry cites XPath 1.0, 16 November 1999. The editions
+# match. The spine does not import https://hiltonroscoe.com/ns/gufo/xpath10#
+# because two owner axioms are false of xquery31:QueryBody, whose value is
+# one sequence. xpath:Expression, skos:definition: evaluating an expression
+# yields a node-set, a boolean, a number, or a string. xpath:NodeSet,
+# skos:definition: an unordered collection of nodes with no duplicates. It is
+# not an ordered sequence. It is owl:disjointWith xpath:OrderedSequence.
+# An XQuery expression yields one XDM sequence. The alignment is not a subclass.
 
 <https://hiltonroscoe.com/ns/gufo/xquery#alignment> a owl:Ontology ;
     owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> ;
     dc:title "gUFO XQuery 3.1 alignment"@en ;
-    rdfs:comment "XQueryX is these links to the element that spells a query or a function declaration. No import of XML and no subclass."@en .
+    rdfs:comment "XQueryX is these links to the element that spells a query or a function declaration. No import of XML and no subclass. The non-normative E.2 entry cites XPath 1.0, 16 November 1999, and the editions match. xquery31:QueryBody aligns with xpath:Expression and is not a subclass of it. The spine does not import the XPath 1.0 ontology because two owner axioms are false of xquery31:QueryBody, whose value is one sequence. xpath:Expression, skos:definition: evaluating an expression yields a node-set, a boolean, a number, or a string. xpath:NodeSet, skos:definition: an unordered collection of nodes with no duplicates. It is not an ordered sequence. It is owl:disjointWith xpath:OrderedSequence. An XQuery expression yields one XDM sequence."@en .
 
 xquery31:Query markup:alignsWith xml1:Element .
 xquery31:FunctionDeclaration markup:alignsWith xml1:Element .
@@ -34,3 +43,4 @@ xquery31:QueryAnalysis markup:alignsWith xpath31:StaticAnalysis .
 xquery31:NamespaceDeclaration markup:alignsWith xmlns:PrefixBinding .
 xquery31:FlworExpression markup:alignsWith xpath31:ForExpression .
 xquery31:FlworExpression markup:alignsWith xpath31:LetExpression .
+xquery31:QueryBody markup:alignsWith xpath:Expression .

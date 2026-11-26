@@ -54,9 +54,9 @@ xquery31:namespaces a markup:ReferencedPublication ;
 
 xquery31:xpath10 a markup:ReferencedPublication ;
     rdfs:label "XPath 1.0, 16 November 1999"@en ;
-    cit:citedEdition "XPath 3.1, 21 March 2017" ;
+    cit:citedEdition "XPath 1.0, 16 November 1999" ;
     cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xpath10#> ;
-    rdfs:comment "E.2 names the 1999 recommendation. The XPath this recommendation incorporates is 3.1. The 1999 language is not that language. Not imported."@en .
+    rdfs:comment "The non-normative E.2 entry is XML Path Language (XPath) Version 1.0, the Recommendation of 16 November 1999. The cited edition matches the modeled edition. The spine does not import the ontology because two owner axioms are false of xquery31:QueryBody, whose value is one sequence. xpath:Expression, skos:definition: evaluating an expression yields a node-set, a boolean, a number, or a string. xpath:NodeSet, skos:definition: an unordered collection of nodes with no duplicates. It is not an ordered sequence. It is owl:disjointWith xpath:OrderedSequence. An XQuery expression yields one XDM sequence."@en .
 
 <https://hiltonroscoe.com/ns/gufo/xpath10#> cit:modeledEdition "XPath 1.0, 16 November 1999" .
 
