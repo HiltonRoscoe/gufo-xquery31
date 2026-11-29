@@ -34,7 +34,7 @@ ontology/coverage.ttl               one entry per leaf
 cq/foundational-cq.ttl              competency questions
 eventb/eventb-coverage.ttl          Event-B coverage vocabulary
 eventb/query-processing-coverage.ttl  which sentences the pilot formalizes
-eventb/query-processing/            Rodin project for analysis before evaluation
+eventb/query-processing/            Camille text for analysis before evaluation
 ```
 
 `eventb/` is not imported by the spine or by `ontology/language.ttl`. The gate file list does not load it.

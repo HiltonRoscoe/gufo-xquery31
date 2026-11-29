@@ -1,0 +1,17 @@
+context XQueryProcessing /* Shallow carrier sets for the XQuery 3.1 query-processing pilot. Query is the set of xquery31:Query individuals. Processor is the set of xquery31:XQueryProcessor individuals. Phase is machine state and is not a gUFO class. No subclass axioms are copied. The language module does not import this file. */
+
+sets
+  Query /* Individuals of xquery31:Query. Clause 1. */
+  Processor /* Individuals of xquery31:XQueryProcessor. Clause 5. */
+  Phase /* Processing phase. Not an OWL class. */
+
+constants
+  idle
+  analyzed
+  failed
+  done
+
+axioms
+  @phases partition(Phase,{idle},{analyzed},{failed},{done}) /* The four phases are distinct and exhaust Phase. */
+
+end
