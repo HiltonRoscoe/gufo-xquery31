@@ -1,5 +1,6 @@
 package com.hiltonroscoe.gufo.xquery31;
 
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -23,15 +24,21 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The query-processing Rodin project is unloaded by the language module.
- * {@link EventBText} reads the committed component files, rejects text that
- * is not well-formed Event-B, and checks the coverage-row guards and actions.
- * The state walk checks that a failed analysis disables the run.
+ * The query-processing development is unloaded by the language module.
+ * Camille text is the source. The test generates the Rodin save.
+ * {@link EventBText} reads that save, rejects text that is not well-formed
+ * Event-B, and checks the coverage-row guards and actions. The state walk
+ * checks that a failed analysis disables the run.
  */
 class EventBPilotTest {
 
     private static final Path ROOT = Path.of(System.getProperty("project.root", ".")).toAbsolutePath();
-    private static final Path PROJECT = ROOT.resolve("eventb/query-processing");
+    private static Path project;
+
+    @BeforeAll
+    static void translateCamille() throws Exception {
+        project = CamilleProject.generate(ROOT, ROOT.resolve("eventb/query-processing"));
+    }
     private static final String VOCABULARY = "https://hiltonroscoe.com/ns/gufo/eventb-coverage#";
     private static final Set<String> STATUSES = Set.of(
             "context", "machine", "refinement", "recorded", "left-in-owl");
@@ -62,7 +69,7 @@ class EventBPilotTest {
         }
         assertFalse(registry.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/xquery#"));
 
-        Set<String> ids = EventBText.check(PROJECT, registry, "xquery31:EventB-");
+        Set<String> ids = EventBText.check(project, registry, "xquery31:EventB-");
         for (String id : List.of(
                 "xquery31:EventB-1",
                 "xquery31:EventB-5",
@@ -97,7 +104,7 @@ class EventBPilotTest {
 
     @Test
     void failedAnalysisDisablesTheRun() throws Exception {
-        Map<String, ElementSpec> concrete = components(PROJECT.resolve("QueryProcessing_errors.bum"));
+        Map<String, ElementSpec> concrete = components(project.resolve("QueryProcessing_errors.bum"));
         assertEquals("phase=failed⇔staticError=TRUE", concrete.get("glue").predicate);
         State start = apply(new State(null, null), concrete.get("INITIALISATION").actions);
         assertEquals(new State("idle", false), start);
@@ -127,7 +134,7 @@ class EventBPilotTest {
         assertFalse(enabled(concrete.get("run"), new State("idle", false)));
         assertTrue(enabled(concrete.get("run"), new State("analyzed", false)));
 
-        Map<String, ElementSpec> abs = components(PROJECT.resolve("QueryProcessing.bum"));
+        Map<String, ElementSpec> abs = components(project.resolve("QueryProcessing.bum"));
         Set<String> after = new LinkedHashSet<>();
         for (State next : applyNondeterministic(new State("idle", false), abs.get("analyze").actions)) {
             after.add(next.phase);
