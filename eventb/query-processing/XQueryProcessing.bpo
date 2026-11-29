@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.poFile org.eventb.core.poStamp="0">
+    <org.eventb.core.poPredicateSet name="ABSHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="Processor" org.eventb.core.type="ℙ(Processor)"/>
+        <org.eventb.core.poIdentifier name="Query" org.eventb.core.type="ℙ(Query)"/>
+        <org.eventb.core.poIdentifier name="Phase" org.eventb.core.type="ℙ(Phase)"/>
+        <org.eventb.core.poIdentifier name="done" org.eventb.core.type="Phase"/>
+        <org.eventb.core.poIdentifier name="analyzed" org.eventb.core.type="Phase"/>
+        <org.eventb.core.poIdentifier name="failed" org.eventb.core.type="Phase"/>
+        <org.eventb.core.poIdentifier name="idle" org.eventb.core.type="Phase"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="ALLHYP" org.eventb.core.parentSet="/query-processing/XQueryProcessing.bpo|org.eventb.core.poFile#XQueryProcessing|org.eventb.core.poPredicateSet#ABSHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="partition(Phase,{idle},{analyzed},{failed},{done})" org.eventb.core.source="/query-processing/XQueryProcessing.buc|org.eventb.core.contextFile#XQueryProcessing|org.eventb.core.axiom#phases"/>
+    </org.eventb.core.poPredicateSet>
+</org.eventb.core.poFile>

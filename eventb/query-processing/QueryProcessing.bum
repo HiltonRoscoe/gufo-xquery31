@@ -2,9 +2,8 @@
 <org.eventb.core.machineFile
     version="5"
     org.eventb.core.configuration="org.eventb.core.fwd"
+    org.eventb.core.comment="Abstract machine for XQuery 3.1 clauses 2.2.3.1 and 2.2.3.2. analyze is xquery31:QueryAnalysis. run is xquery31:QueryRun. Analysis is enabled from idle and ends in analyzed or failed. The run is enabled only from analyzed."
     alt="QueryProcessing">
-  <org.eventb.core.comment name="comment"
-      org.eventb.core.comment="Abstract machine for XQuery 3.1 clauses 2.2.3.1 and 2.2.3.2. analyze is xquery31:QueryAnalysis. run is xquery31:QueryRun. Analysis is enabled from idle and ends in analyzed or failed. The run is enabled only from analyzed."/>
   <org.eventb.core.seesContext
       name="sees_XQueryProcessing"
       org.eventb.core.target="XQueryProcessing"/>
