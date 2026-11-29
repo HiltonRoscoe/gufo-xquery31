@@ -1,0 +1,186 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+
+# Which parts of XQuery 3.1 this Event-B development formalizes.
+# Not part of the reasoned ontology. The language module does not import
+# this document or the vocabulary. Rows name OWL IRIs. They do not owl:imports
+# the language module, so a consumer of #language does not load them.
+# The vocabulary on disk is eventb/eventb-coverage.ttl.
+
+<https://hiltonroscoe.com/ns/gufo/xquery#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XQuery 3.1 Event-B coverage"@en ;
+    rdfs:comment "Sentences of the XQuery 3.1 pilot considered for Rodin. The development is eventb/query-processing/."@en .
+
+xquery31:EventB-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:Query ;
+    ebcov:rodinComponent "XQueryProcessing.buc" ;
+    ebcov:rodinElement "Query" ;
+    ebcov:rationale "Carrier set of query individuals. The class, and the fact that a query is not an event, stay in the language module."@en ;
+    rdfs:label "clause 1 Event-B coverage"@en .
+
+xquery31:EventB-5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:XQueryProcessor ;
+    ebcov:rodinComponent "XQueryProcessing.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "Carrier set of processor individuals. Conformance and the optional features stay in the language module."@en ;
+    rdfs:label "clause 5 Event-B coverage"@en .
+
+xquery31:EventB-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XQueryProcessing.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "Enumerated machine state idle, analyzed, failed, done. Not a gUFO class and not a carrier set of an OWL class."@en ;
+    rdfs:label "phase Event-B coverage"@en .
+
+xquery31:EventB-2_2_3_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.3.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:QueryAnalysis ;
+    ebcov:rodinComponent "QueryProcessing.bum" ;
+    ebcov:rodinElement "analyze" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "q∈Query" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase:∈{analyzed,failed}" ;
+    ebcov:rationale "Static analysis is enabled from idle and ends analyzed or failed. The language module types the event and does not order it."@en ;
+    rdfs:label "2.2.3.1 Event-B coverage"@en .
+
+xquery31:EventB-2_2_3_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.3.2" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:QueryRun ;
+    ebcov:rodinComponent "QueryProcessing.bum" ;
+    ebcov:rodinElement "run" ;
+    ebcov:guard "phase=analyzed" ;
+    ebcov:guard "q∈Query" ;
+    ebcov:action "phase ≔ done" ;
+    ebcov:rationale "Dynamic evaluation is enabled only after analysis that did not fail. The result sequence stays in the XDM ontology."@en ;
+    rdfs:label "2.2.3.2 Event-B coverage"@en .
+
+xquery31:EventB-2_2_3_1-ok a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:QueryAnalysis ;
+    ebcov:rodinComponent "QueryProcessing_errors.bum" ;
+    ebcov:rodinElement "analyze_ok" ;
+    ebcov:refines "analyze" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "q∈Query" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ analyzed" ;
+    ebcov:action "staticError ≔ FALSE" ;
+    ebcov:rationale "The successful case of analysis. Clears the static-error flag and leaves the run enabled."@en ;
+    rdfs:label "2.2.3.1 success Event-B coverage"@en .
+
+xquery31:EventB-2_2_3_1-fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:QueryAnalysis ;
+    ebcov:rodinComponent "QueryProcessing_errors.bum" ;
+    ebcov:rodinElement "analyze_fail" ;
+    ebcov:refines "analyze" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "q∈Query" ;
+    ebcov:guard "p∈Processor" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "staticError ≔ TRUE" ;
+    ebcov:rationale "The failing case of analysis. Sets the static-error flag. The run stays disabled because its guard is still phase = analyzed."@en ;
+    rdfs:label "2.2.3.1 failure Event-B coverage"@en .
+
+xquery31:EventB-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.3.1" ;
+    ebcov:clauseNumber "2.2.3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:QueryAnalysis ;
+    ebcov:subject xquery31:QueryRun ;
+    ebcov:rodinComponent "QueryProcessing_errors.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "phase = failed exactly when staticError is TRUE. phase is retained from the abstract machine, so the equality is a gluing invariant rather than a data refinement."@en ;
+    rdfs:label "analysis-before-run gluing invariant"@en .
+
+xquery31:EventB-2_3_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xpath31:StaticError ;
+    ebcov:rodinComponent "QueryProcessing_errors.bum" ;
+    ebcov:rodinElement "staticError" ;
+    ebcov:rationale "The flag is this machine's view of a static error raised by analysis. This development does not declare xquery31:StaticError. The XPath error classes stay in the imported ontology. Error codes stay a registry."@en ;
+    rdfs:label "2.3.1 Event-B coverage"@en .
+
+xquery31:EventB-2_2_4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "Serialization is owned by another specification. It is not an event of this machine."@en ;
+    rdfs:label "2.2.4 Event-B coverage"@en .
+
+xquery31:EventB-2_2_5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "Pairwise identities across the static context, the dynamic context, and the result are a later invariant candidate. They are not a phase event."@en ;
+    rdfs:label "2.2.5 Event-B coverage"@en .
+
+xquery31:EventB-3_17 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.17" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:TryCatchExpression ;
+    ebcov:rationale "A caught dynamic error has the same shape as analysis-before-run. It is not this pilot."@en ;
+    rdfs:label "3.17 Event-B coverage"@en .
+
+xquery31:EventB-5_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:MinimalConformance ;
+    ebcov:rationale "A conformance class. It does not distinguish a before-state from an after-state."@en ;
+    rdfs:label "5.1 Event-B coverage"@en .
+
+xquery31:EventB-5_2_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:SchemaAwareFeature ;
+    ebcov:rationale "The mode stays in OWL as an intrinsic mode of the processor. A later refinement can guard a schema-dependent event on it. This pilot does not."@en ;
+    rdfs:label "5.2.1 Event-B coverage"@en .
+
+xquery31:EventB-5_2_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:TypedDataFeature ;
+    ebcov:rationale "An intrinsic mode of the processor. This development has no event that the mode enables or disables."@en ;
+    rdfs:label "5.2.2 Event-B coverage"@en .
+
+xquery31:EventB-5_2_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:StaticTypingFeature ;
+    ebcov:rationale "An XPath mode. The static-error flag of this machine is the outcome of analysis, not that mode."@en ;
+    rdfs:label "5.2.3 Event-B coverage"@en .
+
+xquery31:EventB-5_2_4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:ModuleFeature ;
+    ebcov:rationale "An intrinsic mode of the processor. This development has no event that the mode enables or disables."@en ;
+    rdfs:label "5.2.4 Event-B coverage"@en .
+
+xquery31:EventB-5_2_5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:SerializationFeature ;
+    ebcov:rationale "An intrinsic mode of the processor. Serialization is not an event of this machine."@en ;
+    rdfs:label "5.2.5 Event-B coverage"@en .
+
+xquery31:EventB-5_2_6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:HigherOrderFunctionFeature ;
+    ebcov:rationale "An intrinsic mode of the processor. This development has no event that the mode enables or disables."@en ;
+    rdfs:label "5.2.6 Event-B coverage"@en .

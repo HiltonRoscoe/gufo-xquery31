@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.eventb.core.contextFile
+    version="3"
+    org.eventb.core.configuration="org.eventb.core.fwd"
+    org.eventb.core.comment="Shallow carrier sets for the XQuery 3.1 query-processing pilot. Query is the set of xquery31:Query individuals. Processor is the set of xquery31:XQueryProcessor individuals. Phase is machine state and is not a gUFO class. No subclass axioms are copied. The language module does not import this file."
+    alt="XQueryProcessing">
+  <org.eventb.core.carrierSet
+      name="Query"
+      org.eventb.core.identifier="Query"
+      org.eventb.core.comment="Individuals of xquery31:Query. Clause 1."/>
+  <org.eventb.core.carrierSet
+      name="Processor"
+      org.eventb.core.identifier="Processor"
+      org.eventb.core.comment="Individuals of xquery31:XQueryProcessor. Clause 5."/>
+  <org.eventb.core.carrierSet
+      name="Phase"
+      org.eventb.core.identifier="Phase"
+      org.eventb.core.comment="Processing phase. Not an OWL class."/>
+  <org.eventb.core.constant name="idle" org.eventb.core.identifier="idle"/>
+  <org.eventb.core.constant name="analyzed" org.eventb.core.identifier="analyzed"/>
+  <org.eventb.core.constant name="failed" org.eventb.core.identifier="failed"/>
+  <org.eventb.core.constant name="done" org.eventb.core.identifier="done"/>
+  <org.eventb.core.axiom
+      name="phases"
+      org.eventb.core.label="phases"
+      org.eventb.core.predicate="partition(Phase,{idle},{analyzed},{failed},{done})"
+      org.eventb.core.theorem="false"
+      org.eventb.core.comment="The four phases are distinct and exhaust Phase."/>
+</org.eventb.core.contextFile>
