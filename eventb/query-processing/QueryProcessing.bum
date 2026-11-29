@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.eventb.core.machineFile
+    version="5"
+    org.eventb.core.configuration="org.eventb.core.fwd"
+    alt="QueryProcessing">
+  <org.eventb.core.comment name="comment"
+      org.eventb.core.comment="Abstract machine for XQuery 3.1 clauses 2.2.3.1 and 2.2.3.2. analyze is xquery31:QueryAnalysis. run is xquery31:QueryRun. Analysis is enabled from idle and ends in analyzed or failed. The run is enabled only from analyzed."/>
+  <org.eventb.core.seesContext
+      name="sees_XQueryProcessing"
+      org.eventb.core.target="XQueryProcessing"/>
+  <org.eventb.core.variable
+      name="phase"
+      org.eventb.core.identifier="phase"
+      org.eventb.core.comment="Current processing phase."/>
+  <org.eventb.core.invariant
+      name="typing_phase"
+      org.eventb.core.label="typing_phase"
+      org.eventb.core.predicate="phase∈Phase"
+      org.eventb.core.theorem="false"/>
+  <org.eventb.core.event
+      name="INITIALISATION"
+      org.eventb.core.convergence="0"
+      org.eventb.core.extended="false"
+      org.eventb.core.label="INITIALISATION">
+    <org.eventb.core.action
+        name="init_phase"
+        org.eventb.core.assignment="phase ≔ idle"
+        org.eventb.core.label="init_phase"/>
+  </org.eventb.core.event>
+  <org.eventb.core.event
+      name="analyze"
+      org.eventb.core.convergence="0"
+      org.eventb.core.extended="false"
+      org.eventb.core.label="analyze"
+      org.eventb.core.comment="xquery31:QueryAnalysis. Clause 2.2.3.1. The outcome is not yet split into success and static error.">
+    <org.eventb.core.parameter name="analyze_q" org.eventb.core.identifier="q"/>
+    <org.eventb.core.parameter name="analyze_p" org.eventb.core.identifier="p"/>
+    <org.eventb.core.guard
+        name="analyze_grd_phase"
+        org.eventb.core.label="grd_phase"
+        org.eventb.core.predicate="phase=idle"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="analyze_grd_q"
+        org.eventb.core.label="grd_q"
+        org.eventb.core.predicate="q∈Query"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="analyze_grd_p"
+        org.eventb.core.label="grd_p"
+        org.eventb.core.predicate="p∈Processor"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.action
+        name="analyze_act_phase"
+        org.eventb.core.assignment="phase:∈{analyzed,failed}"
+        org.eventb.core.label="act_phase"/>
+  </org.eventb.core.event>
+  <org.eventb.core.event
+      name="run"
+      org.eventb.core.convergence="0"
+      org.eventb.core.extended="false"
+      org.eventb.core.label="run"
+      org.eventb.core.comment="xquery31:QueryRun. Clause 2.2.3.2. Disabled after a failed analysis because that leaves phase = failed.">
+    <org.eventb.core.parameter name="run_q" org.eventb.core.identifier="q"/>
+    <org.eventb.core.guard
+        name="run_grd_phase"
+        org.eventb.core.label="grd_phase"
+        org.eventb.core.predicate="phase=analyzed"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.guard
+        name="run_grd_q"
+        org.eventb.core.label="grd_q"
+        org.eventb.core.predicate="q∈Query"
+        org.eventb.core.theorem="false"/>
+    <org.eventb.core.action
+        name="run_act_phase"
+        org.eventb.core.assignment="phase ≔ done"
+        org.eventb.core.label="act_phase"/>
+  </org.eventb.core.event>
+</org.eventb.core.machineFile>
