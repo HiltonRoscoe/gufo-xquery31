@@ -1,0 +1,1002 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+
+# Manifest leaves that stay in OWL. Not part of the reasoned ontology.
+# The language module does not import this document or the vocabulary.
+# Rows name OWL IRIs. They do not owl:imports the language module.
+# Analysis, the run, the optional-feature guards, and try/catch are the
+# other Event-B registries. This file does not repeat those clauses.
+
+<https://hiltonroscoe.com/ns/gufo/xquery#eventb-obligations> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XQuery 3.1 Event-B obligations left in OWL"@en ;
+    rdfs:comment "Manifest leaves not already named by the query-processing or try-catch registries. Each row quotes the sentence that kept the clause in OWL."@en .
+
+xquery31:EventB-left-2_1_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:XQueryStaticContext ;
+    ebcov:subject xquery31:BoundarySpacePolicy ;
+    ebcov:subject xquery31:ConstructionMode ;
+    ebcov:subject xquery31:OrderingMode ;
+    ebcov:subject xquery31:EmptyOrderMode ;
+    ebcov:subject xquery31:CopyNamespacesMode ;
+    ebcov:rationale "The language module says 'The static context of an XQuery module. It has every component of an XPath 3.1 static context, and it also carries boundary space, construction, ordering, empty order, and copy-namespaces.'. The clause also names xquery31:BoundarySpacePolicy, xquery31:ConstructionMode, xquery31:OrderingMode, xquery31:EmptyOrderMode, xquery31:CopyNamespacesMode. Boundary space, construction, ordering, empty order, and copy-namespaces are closed enumerations on that context. A closed enumeration stays in OWL."@en ;
+    rdfs:label "2.1.1 left in OWL"@en .
+
+xquery31:EventB-left-2_1_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:XQueryDynamicContext ;
+    ebcov:rationale "The language module says 'The dynamic context of an XQuery evaluation. It refers to one XQuery static context and one focus, and it carries the documents, collections, date, and timezone available while a query runs.'. The dynamic context refers to one static context and one focus. Those links are functional. They are not a before-state and an after-state."@en ;
+    rdfs:label "2.1.2 left in OWL"@en .
+
+xquery31:EventB-left-2_2_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Construction of an instance is xdm:InfosetConstruction, owned by https://hiltonroscoe.com/ns/gufo/xdm#. This module does not redeclare that class. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.2.1 left in OWL"@en .
+
+xquery31:EventB-left-2_2_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Which schema edition is imported is implementation-defined between the structures edition of 28 October 2004 and the structures edition of 5 April 2012. No schema type is declared in this namespace. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.2.2 left in OWL"@en .
+
+xquery31:EventB-left-2_3_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Error codes are a registry of names. One class per code would not state the condition, which is a dynamic check rather than a taxonomic split. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.3.2 left in OWL"@en .
+
+xquery31:EventB-left-2_3_4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "An optimizer may raise a dynamic error early or not at all when the value is not needed. That permission is not an OWL axiom. The choice to raise a dynamic error early, or not at all when the value is not needed, is implementation-defined. It has no determined after-state."@en ;
+    rdfs:label "2.3.4 left in OWL"@en .
+
+xquery31:EventB-left-2_4_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Document order is a total order on nodes in one tree. OWL 2 DL has no sequence constructor that states that order. Document order is a total order on nodes in one tree. That order is a shape of the tree, and a machine is the wrong tool for it."@en ;
+    rdfs:label "2.4.1 left in OWL"@en .
+
+xquery31:EventB-left-2_4_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:Atomization ;
+    ebcov:rationale "The clause is addressed by xpath31:Atomization, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.4.2 left in OWL"@en .
+
+xquery31:EventB-left-2_4_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "The effective boolean value is a procedure of the function library at https://hiltonroscoe.com/ns/gufo/xpath-functions#. It is not a second boolean class. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.4.3 left in OWL"@en .
+
+xquery31:EventB-left-2_4_4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:XQueryDynamicContext ;
+    ebcov:rationale "The language module says 'The dynamic context of an XQuery evaluation. It refers to one XQuery static context and one focus, and it carries the documents, collections, date, and timezone available while a query runs.'. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.4.4 left in OWL"@en .
+
+xquery31:EventB-left-2_4_5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:UriLiteral ;
+    ebcov:rationale "The clause is addressed by xpath31:UriLiteral, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.4.5 left in OWL"@en .
+
+xquery31:EventB-left-2_4_6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:RelativeUriResolution ;
+    ebcov:subject xpath31:StaticBaseUri ;
+    ebcov:rationale "The clause is addressed by xpath31:RelativeUriResolution, xpath31:StaticBaseUri, which stay in the ontologies that declare them. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.4.6 left in OWL"@en .
+
+xquery31:EventB-left-2_5_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Predefined schema types stay in https://hiltonroscoe.com/ns/gufo/xsddt#. xs:untyped and xs:untypedAtomic stay in https://hiltonroscoe.com/ns/gufo/xdm#. This module does not redeclare them. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.5.1 left in OWL"@en .
+
+xquery31:EventB-left-2_5_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Namespace-sensitive types are datatypes of https://hiltonroscoe.com/ns/gufo/xsddt#. This module does not declare a second QName class. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.5.2 left in OWL"@en .
+
+xquery31:EventB-left-2_5_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "The typed value and the string value are accessors of an XDM node. They stay with https://hiltonroscoe.com/ns/gufo/xdm# and are not redeclared. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.5.3 left in OWL"@en .
+
+xquery31:EventB-left-2_5_4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:SequenceType ;
+    ebcov:rationale "The clause is addressed by xpath31:SequenceType, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.5.4 left in OWL"@en .
+
+xquery31:EventB-left-2_5_5_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Sequence-type matching is an item-by-item procedure. The type is xpath31:SequenceType. OWL 2 DL does not state the occurrence indicator or the test grammar. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.5.5.1 left in OWL"@en .
+
+xquery31:EventB-left-2_5_5_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.5.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Sequence-type matching is an item-by-item procedure. The type is xpath31:SequenceType. OWL 2 DL does not state the occurrence indicator or the test grammar. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.5.5.2 left in OWL"@en .
+
+xquery31:EventB-left-2_5_5_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.5.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Sequence-type matching is an item-by-item procedure. The type is xpath31:SequenceType. OWL 2 DL does not state the occurrence indicator or the test grammar. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.5.5.3 left in OWL"@en .
+
+xquery31:EventB-left-2_5_5_4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.5.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Sequence-type matching is an item-by-item procedure. The type is xpath31:SequenceType. OWL 2 DL does not state the occurrence indicator or the test grammar. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.5.5.4 left in OWL"@en .
+
+xquery31:EventB-left-2_5_5_5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.5.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Sequence-type matching is an item-by-item procedure. The type is xpath31:SequenceType. OWL 2 DL does not state the occurrence indicator or the test grammar. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.5.5.5 left in OWL"@en .
+
+xquery31:EventB-left-2_5_5_6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.5.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Sequence-type matching is an item-by-item procedure. The type is xpath31:SequenceType. OWL 2 DL does not state the occurrence indicator or the test grammar. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.5.5.6 left in OWL"@en .
+
+xquery31:EventB-left-2_5_5_7 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.5.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Sequence-type matching is an item-by-item procedure. The type is xpath31:SequenceType. OWL 2 DL does not state the occurrence indicator or the test grammar. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.5.5.7 left in OWL"@en .
+
+xquery31:EventB-left-2_5_5_8 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.5.8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Sequence-type matching is an item-by-item procedure. The type is xpath31:SequenceType. OWL 2 DL does not state the occurrence indicator or the test grammar. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.5.5.8 left in OWL"@en .
+
+xquery31:EventB-left-2_5_5_9 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.5.9" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Sequence-type matching is an item-by-item procedure. The type is xpath31:SequenceType. OWL 2 DL does not state the occurrence indicator or the test grammar. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.5.5.9 left in OWL"@en .
+
+xquery31:EventB-left-2_5_6_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.6.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Subtype judgements are inference rules. They are not OWL subclass axioms. The XQuery 1.0 and XPath 2.0 Formal Semantics recommendation is a citation and is not axiomatized. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.5.6.1 left in OWL"@en .
+
+xquery31:EventB-left-2_5_6_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.6.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Subtype judgements are inference rules. They are not OWL subclass axioms. The XQuery 1.0 and XPath 2.0 Formal Semantics recommendation is a citation and is not axiomatized. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.5.6.2 left in OWL"@en .
+
+xquery31:EventB-left-2_5_6_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.6.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Subtype judgements are inference rules. They are not OWL subclass axioms. The XQuery 1.0 and XPath 2.0 Formal Semantics recommendation is a citation and is not axiomatized. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.5.6.3 left in OWL"@en .
+
+xquery31:EventB-left-2_5_7 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "xs:error stays a datatype of https://hiltonroscoe.com/ns/gufo/xsddt#. This module does not redeclare it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.5.7 left in OWL"@en .
+
+xquery31:EventB-left-2_6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "A comment is a lexical mark between tokens. The comment grammar is not an OWL class, and a comment is not a query. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "2.6 left in OWL"@en .
+
+xquery31:EventB-left-3_1_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:Literal ;
+    ebcov:rationale "The clause is addressed by xpath31:Literal, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.1.1 left in OWL"@en .
+
+xquery31:EventB-left-3_1_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:VariableReference ;
+    ebcov:rationale "The clause is addressed by xpath31:VariableReference, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.1.2 left in OWL"@en .
+
+xquery31:EventB-left-3_1_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Parentheses group an expression. The grouped expression is xpath31:Expression. A parenthesis token is not a second expression class. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.1.3 left in OWL"@en .
+
+xquery31:EventB-left-3_1_4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:ContextItemExpression ;
+    ebcov:rationale "The clause is addressed by xpath31:ContextItemExpression, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.1.4 left in OWL"@en .
+
+xquery31:EventB-left-3_1_5_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:FunctionCall ;
+    ebcov:subject xpath31:DynamicFunctionCall ;
+    ebcov:rationale "The clause is addressed by xpath31:FunctionCall, xpath31:DynamicFunctionCall, which stay in the ontologies that declare them. A function call, including a partial function application, stays an XPath expression. The static error for a partial application without the Higher-Order Function Feature is the analysis guard for clause 5.2.6, not a second event."@en ;
+    rdfs:label "3.1.5.1 left in OWL"@en .
+
+xquery31:EventB-left-3_1_5_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.5.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Function conversion is a procedure of the function library at https://hiltonroscoe.com/ns/gufo/xpath-functions#. It is not a subclass of the call. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.1.5.2 left in OWL"@en .
+
+xquery31:EventB-left-3_1_5_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.5.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Function coercion is a procedure of the function library. The function item stays xdm:FunctionItem and is not redeclared. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.1.5.3 left in OWL"@en .
+
+xquery31:EventB-left-3_1_6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:NamedFunctionReference ;
+    ebcov:rationale "The clause is addressed by xpath31:NamedFunctionReference, which stays in the ontology that declares it. A named function reference stays an XPath expression. The static error for encountering it without the Higher-Order Function Feature is the analysis guard for clause 5.2.6, not a second event."@en ;
+    rdfs:label "3.1.6 left in OWL"@en .
+
+xquery31:EventB-left-3_1_7 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:InlineFunctionExpression ;
+    ebcov:rationale "The clause is addressed by xpath31:InlineFunctionExpression, which stays in the ontology that declares it. An inline function expression stays an XPath expression. The static error for encountering it without the Higher-Order Function Feature is the analysis guard for clause 5.2.6, not a second event."@en ;
+    rdfs:label "3.1.7 left in OWL"@en .
+
+xquery31:EventB-left-3_1_8 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:EnclosedExpression ;
+    ebcov:rationale "The clause is addressed by xpath31:EnclosedExpression, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.1.8 left in OWL"@en .
+
+xquery31:EventB-left-3_2_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:FilterExpression ;
+    ebcov:rationale "The clause is addressed by xpath31:FilterExpression, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.2.1 left in OWL"@en .
+
+xquery31:EventB-left-3_2_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:DynamicFunctionCall ;
+    ebcov:rationale "The clause is addressed by xpath31:DynamicFunctionCall, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.2.2 left in OWL"@en .
+
+xquery31:EventB-left-3_3_1_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.1.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:PathExpression ;
+    ebcov:rationale "The clause is addressed by xpath31:PathExpression, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.3.1.1 left in OWL"@en .
+
+xquery31:EventB-left-3_3_2_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:Axis ;
+    ebcov:rationale "The clause is addressed by xpath31:Axis, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.3.2.1 left in OWL"@en .
+
+xquery31:EventB-left-3_3_2_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:NodeTest ;
+    ebcov:rationale "The clause is addressed by xpath31:NodeTest, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.3.2.2 left in OWL"@en .
+
+xquery31:EventB-left-3_3_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:Predicate ;
+    ebcov:rationale "The clause is addressed by xpath31:Predicate, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.3.3 left in OWL"@en .
+
+xquery31:EventB-left-3_3_4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Unabbreviated syntax spells the same axis step as xpath31:Step. The spelling is not a second step class. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.3.4 left in OWL"@en .
+
+xquery31:EventB-left-3_3_5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Abbreviated syntax spells the same axis step as xpath31:Step. The abbreviation is not a second step class. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.3.5 left in OWL"@en .
+
+xquery31:EventB-left-3_4_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:SequenceExpression ;
+    ebcov:subject xdm:Sequence ;
+    ebcov:rationale "The clause is addressed by xpath31:SequenceExpression, xdm:Sequence, which stay in the ontologies that declare them. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.4.1 left in OWL"@en .
+
+xquery31:EventB-left-3_4_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:NodeCombination ;
+    ebcov:rationale "The clause is addressed by xpath31:NodeCombination, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.4.2 left in OWL"@en .
+
+xquery31:EventB-left-3_5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:ArithmeticExpression ;
+    ebcov:rationale "The clause is addressed by xpath31:ArithmeticExpression, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.5 left in OWL"@en .
+
+xquery31:EventB-left-3_6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:StringConcatenationExpression ;
+    ebcov:rationale "The clause is addressed by xpath31:StringConcatenationExpression, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.6 left in OWL"@en .
+
+xquery31:EventB-left-3_7_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:ValueComparison ;
+    ebcov:rationale "The clause is addressed by xpath31:ValueComparison, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.7.1 left in OWL"@en .
+
+xquery31:EventB-left-3_7_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:GeneralComparison ;
+    ebcov:rationale "The clause is addressed by xpath31:GeneralComparison, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.7.2 left in OWL"@en .
+
+xquery31:EventB-left-3_7_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:NodeComparison ;
+    ebcov:rationale "The clause is addressed by xpath31:NodeComparison, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.7.3 left in OWL"@en .
+
+xquery31:EventB-left-3_8 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:LogicalExpression ;
+    ebcov:rationale "The clause is addressed by xpath31:LogicalExpression, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.8 left in OWL"@en .
+
+xquery31:EventB-left-3_9_1_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.1.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:DirectElementConstructor ;
+    ebcov:rationale "The language module says 'A node constructor written with element syntax in the query text. It builds one element node.'. The constructor is the expression and the node is a separate individual. The link is functional. The node is not an after-value that appears only when an event occurs."@en ;
+    rdfs:label "3.9.1.1 left in OWL"@en .
+
+xquery31:EventB-left-3_9_1_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:DirectElementConstructor ;
+    ebcov:rationale "The language module says 'A node constructor written with element syntax in the query text. It builds one element node.'. The constructor is the expression and the node is a separate individual. The link is functional. The node is not an after-value that appears only when an event occurs."@en ;
+    rdfs:label "3.9.1.2 left in OWL"@en .
+
+xquery31:EventB-left-3_9_1_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.1.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:DirectElementConstructor ;
+    ebcov:subject xdm:ElementNode ;
+    ebcov:rationale "The language module says 'A node constructor written with element syntax in the query text. It builds one element node.'. The constructor is the expression and the built node stays an XDM element node. The link is functional. The node is not an after-value that appears only when an event occurs."@en ;
+    rdfs:label "3.9.1.3 left in OWL"@en .
+
+xquery31:EventB-left-3_9_1_4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.1.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:DirectElementConstructor ;
+    ebcov:subject xquery31:BoundarySpacePolicy ;
+    ebcov:rationale "The language module says 'A node constructor written with element syntax in the query text. It builds one element node.'. The clause also names xquery31:BoundarySpacePolicy. Boundary-space policy is a closed enumeration of the static context. The constructor applies that policy. It does not change a processor phase."@en ;
+    rdfs:label "3.9.1.4 left in OWL"@en .
+
+xquery31:EventB-left-3_9_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:OtherDirectConstructor ;
+    ebcov:rationale "The language module says 'A direct constructor of a text, comment, or processing-instruction node, written with the corresponding delimiters rather than as a computed constructor.'. The constructor is the expression and the node is a separate individual. The link is functional."@en ;
+    rdfs:label "3.9.2 left in OWL"@en .
+
+xquery31:EventB-left-3_9_3_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:ComputedElementConstructor ;
+    ebcov:rationale "The language module says 'A node constructor that computes the name and the content of one element node.'. The constructor is the expression and the node is a separate individual. The link is functional."@en ;
+    rdfs:label "3.9.3.1 left in OWL"@en .
+
+xquery31:EventB-left-3_9_3_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:ComputedAttributeConstructor ;
+    ebcov:rationale "The language module says 'A node constructor that computes the name and the value of one attribute node.'. The constructor is the expression and the node is a separate individual. The link is functional."@en ;
+    rdfs:label "3.9.3.2 left in OWL"@en .
+
+xquery31:EventB-left-3_9_3_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:DocumentNodeConstructor ;
+    ebcov:subject xdm:DocumentNode ;
+    ebcov:rationale "The language module says 'A node constructor that builds one document node around a content sequence.'. The constructor is the expression and the document node stays in the data model. The link is functional."@en ;
+    rdfs:label "3.9.3.3 left in OWL"@en .
+
+xquery31:EventB-left-3_9_3_4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:TextNodeConstructor ;
+    ebcov:rationale "The language module says 'A node constructor that builds one text node from a computed string value.'. The constructor is the expression and the text node stays in the data model. The link is functional."@en ;
+    rdfs:label "3.9.3.4 left in OWL"@en .
+
+xquery31:EventB-left-3_9_3_5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:ComputedProcessingInstructionConstructor ;
+    ebcov:rationale "The language module says 'A node constructor that computes the target and the content of one processing-instruction node.'. The constructor is the expression and the processing-instruction node stays in the data model. The link is functional."@en ;
+    rdfs:label "3.9.3.5 left in OWL"@en .
+
+xquery31:EventB-left-3_9_3_6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:ComputedCommentConstructor ;
+    ebcov:rationale "The language module says 'A node constructor that computes the content of one comment node.'. The constructor is the expression and the comment node stays in the data model. The link is functional."@en ;
+    rdfs:label "3.9.3.6 left in OWL"@en .
+
+xquery31:EventB-left-3_9_3_7 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:ComputedNamespaceConstructor ;
+    ebcov:rationale "The language module says 'A node constructor that computes the prefix and the namespace name of one namespace node.'. The constructor is the expression and the namespace node stays in the data model. The link is functional."@en ;
+    rdfs:label "3.9.3.7 left in OWL"@en .
+
+xquery31:EventB-left-3_9_4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Copying in-scope namespaces onto a constructed element is a node-by-node rule. OWL 2 DL does not state that copy. The constructed node is xdm:ElementNode and is not redeclared. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.9.4 left in OWL"@en .
+
+xquery31:EventB-left-3_10 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:StringConstructor ;
+    ebcov:rationale "The language module says 'A primary expression that builds one string value by interpolating enclosed expressions. The result is an atomic value, not a node.'. The result is an atomic value, not a node. The expression denotes that value. It does not change a processor phase."@en ;
+    rdfs:label "3.10 left in OWL"@en .
+
+xquery31:EventB-left-3_11_1_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.1.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:MapConstructor ;
+    ebcov:subject xdm:MapItem ;
+    ebcov:rationale "The clause is addressed by xpath31:MapConstructor, xdm:MapItem, which stay in the ontologies that declare them. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.11.1.1 left in OWL"@en .
+
+xquery31:EventB-left-3_11_1_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Lookup written as a function call is xpath31:FunctionCall. The map is xdm:MapItem. Neither class is redeclared. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.11.1.2 left in OWL"@en .
+
+xquery31:EventB-left-3_11_2_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:ArrayConstructor ;
+    ebcov:subject xdm:ArrayItem ;
+    ebcov:rationale "The clause is addressed by xpath31:ArrayConstructor, xdm:ArrayItem, which stay in the ontologies that declare them. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.11.2.1 left in OWL"@en .
+
+xquery31:EventB-left-3_11_2_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Lookup written as a function call is xpath31:FunctionCall. The array is xdm:ArrayItem. Neither class is redeclared. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.11.2.2 left in OWL"@en .
+
+xquery31:EventB-left-3_11_3_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:LookupExpression ;
+    ebcov:rationale "The clause is addressed by xpath31:LookupExpression, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.11.3.1 left in OWL"@en .
+
+xquery31:EventB-left-3_11_3_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.3.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:LookupExpression ;
+    ebcov:rationale "The clause is addressed by xpath31:LookupExpression, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.11.3.2 left in OWL"@en .
+
+xquery31:EventB-left-3_12_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:FlworExpression ;
+    ebcov:subject xpath31:VariableBinding ;
+    ebcov:rationale "The language module says 'An expression that builds a stream of tuples from for, let, and window clauses, then filters, counts, groups, and orders that stream, and returns one sequence.'. The order of FLWOR clauses is a tree shape of the expression. A machine is the wrong tool for that shape."@en ;
+    rdfs:label "3.12.1 left in OWL"@en .
+
+xquery31:EventB-left-3_12_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:ForClause ;
+    ebcov:subject xquery31:FlworExpression ;
+    ebcov:rationale "The language module says 'A FLWOR clause that binds a variable to each item of a sequence in turn.'. The clause also names xquery31:FlworExpression. A for clause binds a variable to each item in turn. The clause order stays a tree shape of the expression."@en ;
+    rdfs:label "3.12.2 left in OWL"@en .
+
+xquery31:EventB-left-3_12_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:LetClause ;
+    ebcov:subject xquery31:FlworExpression ;
+    ebcov:rationale "The language module says 'A FLWOR clause that binds a variable to one sequence for the tuples in hand.'. The clause also names xquery31:FlworExpression. A let clause binds a variable to one sequence. The clause order stays a tree shape of the expression."@en ;
+    rdfs:label "3.12.3 left in OWL"@en .
+
+xquery31:EventB-left-3_12_4_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:TumblingWindow ;
+    ebcov:rationale "The language module says 'A window clause whose successive windows do not overlap.'. Tumbling windows do not overlap. That is a property of the window, not a before-state and an after-state of an event."@en ;
+    rdfs:label "3.12.4.1 left in OWL"@en .
+
+xquery31:EventB-left-3_12_4_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.4.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:SlidingWindow ;
+    ebcov:rationale "The language module says 'A window clause whose successive windows may overlap.'. Sliding windows may overlap. That is a property of the window, not a before-state and an after-state of an event."@en ;
+    rdfs:label "3.12.4.2 left in OWL"@en .
+
+xquery31:EventB-left-3_12_4_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.4.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "A tuple stream is an ordered intermediate of a window clause. OWL 2 DL does not state the positions of that stream. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.12.4.3 left in OWL"@en .
+
+xquery31:EventB-left-3_12_5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:WhereClause ;
+    ebcov:rationale "The language module says 'A FLWOR clause that keeps the tuples for which a condition holds.'. A where clause keeps tuples for which a condition holds. The tuple stream is part of the expression, not a processor phase."@en ;
+    rdfs:label "3.12.5 left in OWL"@en .
+
+xquery31:EventB-left-3_12_6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:CountClause ;
+    ebcov:rationale "The language module says 'A FLWOR clause that binds a variable to the position of each surviving tuple.'. A count clause binds a variable to a position. OWL has no sequence constructor for that position, and the clause is not a processor phase."@en ;
+    rdfs:label "3.12.6 left in OWL"@en .
+
+xquery31:EventB-left-3_12_7 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:GroupByClause ;
+    ebcov:rationale "The language module says 'A FLWOR clause that groups tuples by one or more grouping keys.'. A group-by clause groups tuples by keys. The grouping is part of the expression, not a processor phase."@en ;
+    rdfs:label "3.12.7 left in OWL"@en .
+
+xquery31:EventB-left-3_12_8 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:OrderByClause ;
+    ebcov:rationale "The language module says 'A FLWOR clause that orders the tuples by one or more ordering keys.'. An order-by clause orders tuples by keys. The order is part of the expression, not a processor phase."@en ;
+    rdfs:label "3.12.8 left in OWL"@en .
+
+xquery31:EventB-left-3_12_9 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.9" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:ReturnClause ;
+    ebcov:rationale "The language module says 'A FLWOR clause that evaluates an expression once for each surviving tuple and concatenates the results.'. A return clause evaluates an expression once for each surviving tuple. The tuple order stays a tree shape of the expression."@en ;
+    rdfs:label "3.12.9 left in OWL"@en .
+
+xquery31:EventB-left-3_13 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:OrderedExpression ;
+    ebcov:subject xquery31:UnorderedExpression ;
+    ebcov:subject xquery31:OrderingMode ;
+    ebcov:rationale "The language module says 'A primary expression that evaluates its content expression with ordered mode in effect, whatever the ordering mode of the static context.'. The clause also names xquery31:UnorderedExpression, xquery31:OrderingMode. An ordered or unordered expression evaluates its content with that mode in effect. The ordering mode is a closed enumeration of the static context. The override is not a processor phase."@en ;
+    rdfs:label "3.13 left in OWL"@en .
+
+xquery31:EventB-left-3_14 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.14" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:ConditionalExpression ;
+    ebcov:rationale "The clause is addressed by xpath31:ConditionalExpression, which stays in the ontology that declares it. Which branch of a conditional is evaluated depends on the effective boolean value, a procedure of the function library. This module does not declare that procedure as an event."@en ;
+    rdfs:label "3.14 left in OWL"@en .
+
+xquery31:EventB-left-3_15 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.15" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:SwitchExpression ;
+    ebcov:rationale "The language module says 'An expression that compares one operand with a series of case operands and evaluates the expression of the first matching case.'. A switch evaluates the expression of the first matching case. Which case is first is an order of parts of the expression."@en ;
+    rdfs:label "3.15 left in OWL"@en .
+
+xquery31:EventB-left-3_16 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.16" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:QuantifiedExpression ;
+    ebcov:rationale "The clause is addressed by xpath31:QuantifiedExpression, which stays in the ontology that declares it. A quantified expression stays an XPath expression. The quantifier is not a processor phase."@en ;
+    rdfs:label "3.16 left in OWL"@en .
+
+xquery31:EventB-left-3_18_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.18.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:InstanceOfExpression ;
+    ebcov:rationale "The clause is addressed by xpath31:InstanceOfExpression, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.18.1 left in OWL"@en .
+
+xquery31:EventB-left-3_18_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.18.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:TypeswitchExpression ;
+    ebcov:rationale "The language module says 'An expression that selects a branch by matching an operand against a series of sequence types.'. A typeswitch selects a branch by matching an operand against a series of sequence types. The series is an order of parts of the expression."@en ;
+    rdfs:label "3.18.2 left in OWL"@en .
+
+xquery31:EventB-left-3_18_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.18.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:CastExpression ;
+    ebcov:rationale "The clause is addressed by xpath31:CastExpression, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.18.3 left in OWL"@en .
+
+xquery31:EventB-left-3_18_4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.18.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:CastableExpression ;
+    ebcov:rationale "The clause is addressed by xpath31:CastableExpression, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.18.4 left in OWL"@en .
+
+xquery31:EventB-left-3_18_5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.18.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Constructor functions stay with https://hiltonroscoe.com/ns/gufo/xpath-functions#. A call is xpath31:FunctionCall. This module does not declare a constructor function. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.18.5 left in OWL"@en .
+
+xquery31:EventB-left-3_18_6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.18.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:TreatExpression ;
+    ebcov:rationale "The clause is addressed by xpath31:TreatExpression, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.18.6 left in OWL"@en .
+
+xquery31:EventB-left-3_19 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.19" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:SimpleMapExpression ;
+    ebcov:rationale "The clause is addressed by xpath31:SimpleMapExpression, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.19 left in OWL"@en .
+
+xquery31:EventB-left-3_20 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.20" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:ArrowExpression ;
+    ebcov:rationale "The clause is addressed by xpath31:ArrowExpression, which stays in the ontology that declares it. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "3.20 left in OWL"@en .
+
+xquery31:EventB-left-3_21 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.21" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:ValidateExpression ;
+    ebcov:rationale "The language module says 'An expression that validates a constructed element or document node against the in-scope schema and yields a node.'. A validate expression yields a node, and schema types are not declared in this ontology. The static error for a validate expression without the Schema Aware Feature is the analysis guard for clause 5.2.1, not a second event."@en ;
+    rdfs:label "3.21 left in OWL"@en .
+
+xquery31:EventB-left-3_22 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.22" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:ExtensionExpression ;
+    ebcov:rationale "The language module says 'An expression that offers a pragma to the processor and a fallback expression. The pragma is not a second language.'. Whether a processor recognizes the pragma is implementation-defined, so the fallback has no determined after-state."@en ;
+    rdfs:label "3.22 left in OWL"@en .
+
+xquery31:EventB-left-4_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:VersionDeclaration ;
+    ebcov:subject xquery31:Prolog ;
+    ebcov:rationale "The language module says 'A prolog declaration that names the XQuery version of a module and may name an encoding.'. The clause also names xquery31:Prolog. Which versions other than the modeled XQuery 3.1 an implementation accepts is implementation-defined, so an unsupported version has no determined after-state here."@en ;
+    rdfs:label "4.1 left in OWL"@en .
+
+xquery31:EventB-left-4_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:ModuleDeclaration ;
+    ebcov:subject xquery31:LibraryModule ;
+    ebcov:rationale "The language module says 'A declaration that names the target namespace of a library module.'. The clause also names xquery31:LibraryModule. The static error for a module declaration without the Module Feature is the analysis guard for clause 5.2.4, not a second event. The declaration itself stays a prolog component."@en ;
+    rdfs:label "4.2 left in OWL"@en .
+
+xquery31:EventB-left-4_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:BoundarySpaceDeclaration ;
+    ebcov:rationale "The language module says 'A setter that chooses whether boundary whitespace in a direct element constructor is preserved or stripped.'. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "4.3 left in OWL"@en .
+
+xquery31:EventB-left-4_4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:DefaultCollationDeclaration ;
+    ebcov:rationale "The language module says 'A setter that names the collation a static context uses when no other collation is named. The name is a URI literal, not a second URI class.'. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "4.4 left in OWL"@en .
+
+xquery31:EventB-left-4_5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:BaseUriDeclaration ;
+    ebcov:subject xpath31:StaticBaseUri ;
+    ebcov:rationale "The language module says 'A setter that supplies the static base URI of a module. The static base URI stays the XPath class.'. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "4.5 left in OWL"@en .
+
+xquery31:EventB-left-4_6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:ConstructionDeclaration ;
+    ebcov:rationale "The language module says 'A setter that chooses whether constructed element and document nodes keep their type annotations or are stripped.'. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "4.6 left in OWL"@en .
+
+xquery31:EventB-left-4_7 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:OrderingModeDeclaration ;
+    ebcov:rationale "The language module says 'A setter that chooses whether the default order of a sequence expression is ordered or unordered.'. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "4.7 left in OWL"@en .
+
+xquery31:EventB-left-4_8 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:EmptyOrderDeclaration ;
+    ebcov:rationale "The language module says 'A setter that chooses whether an empty sequence sorts as greatest or least.'. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "4.8 left in OWL"@en .
+
+xquery31:EventB-left-4_9 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.9" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:CopyNamespacesDeclaration ;
+    ebcov:rationale "The language module says 'A setter that chooses how namespace nodes are preserved and inherited when a node is copied.'. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "4.9 left in OWL"@en .
+
+xquery31:EventB-left-4_10 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.10" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:DecimalFormatDeclaration ;
+    ebcov:rationale "The language module says 'A setter that names the pictures a static context uses to format a decimal value. The pictures are not a numeric value.'. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "4.10 left in OWL"@en .
+
+xquery31:EventB-left-4_11 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.11" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:SchemaImport ;
+    ebcov:rationale "The language module says 'A prolog declaration that names a schema whose element, attribute, and type declarations become visible. The schema types are not declared in this ontology.'. Which schema edition is imported is implementation-defined, and no schema type is declared here. The static error for a schema import without the Schema Aware Feature is the analysis guard for clause 5.2.1, not a second event."@en ;
+    rdfs:label "4.11 left in OWL"@en .
+
+xquery31:EventB-left-4_12_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.12.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:ModuleImport ;
+    ebcov:rationale "The language module says 'A prolog declaration that names the target namespace of library modules to import. A location hint is not a second module.'. A location hint is not a second module. The static error for a module import without the Module Feature is the analysis guard for clause 5.2.4, not a second event."@en ;
+    rdfs:label "4.12.1 left in OWL"@en .
+
+xquery31:EventB-left-4_12_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.12.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Several library modules may share one target namespace. A cardinality restriction that allowed only one module would forbid the case the recommendation allows. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "4.12.2 left in OWL"@en .
+
+xquery31:EventB-left-4_12_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.12.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "A location hint is implementation-dependent. The hint is not a second module class and not a second URI class. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "4.12.3 left in OWL"@en .
+
+xquery31:EventB-left-4_12_4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.12.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "A cycle among module imports is a static-error condition on a directed graph. OWL 2 DL does not state the path that closes that cycle. A cycle among module imports is a condition on a directed graph. A machine is the wrong tool for that shape."@en ;
+    rdfs:label "4.12.4 left in OWL"@en .
+
+xquery31:EventB-left-4_13 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.13" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:NamespaceDeclaration ;
+    ebcov:rationale "The language module says 'A prolog declaration that binds a prefix to a namespace name for the module.'. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "4.13 left in OWL"@en .
+
+xquery31:EventB-left-4_14 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:DefaultNamespaceDeclaration ;
+    ebcov:rationale "The language module says 'A setter that names the default element namespace or the default function namespace.'. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "4.14 left in OWL"@en .
+
+xquery31:EventB-left-4_15 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.15" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:Annotation ;
+    ebcov:rationale "The language module says 'A keyword and an optional sequence of literals attached to a variable declaration or a function declaration.'. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "4.15 left in OWL"@en .
+
+xquery31:EventB-left-4_16 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.16" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:VariableDeclaration ;
+    ebcov:rationale "The language module says 'A prolog declaration that binds a variable name to an expression or to an external value. The bound value is one sequence.'. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "4.16 left in OWL"@en .
+
+xquery31:EventB-left-4_17 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.17" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:ContextItemDeclaration ;
+    ebcov:rationale "The language module says 'A prolog declaration that names the type or the initializing expression of the context item for a module.'. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "4.17 left in OWL"@en .
+
+xquery31:EventB-left-4_18 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.18" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:FunctionDeclaration ;
+    ebcov:rationale "The language module says 'A prolog declaration that names a function, its parameters, and either a body expression or an external implementation. The function item is the XDM class.'. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "4.18 left in OWL"@en .
+
+xquery31:EventB-left-4_19 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.19" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:OptionDeclaration ;
+    ebcov:rationale "The language module says 'A prolog declaration that passes a named option to the processor. The option is not a serialization parameter class.'. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "4.19 left in OWL"@en .
+
+xquery31:EventB-left-5_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:XQueryProcessor ;
+    ebcov:subject xdm:Sequence ;
+    ebcov:subject xdm:Node ;
+    ebcov:rationale "The language module says 'A processor that analyzes a query and runs it. It also analyzes and evaluates the XPath 3.1 expressions the query embeds.'. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "5.3 left in OWL"@en .
+
+xquery31:EventB-left-5_4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "An implementation-defined syntactic extension is not another XQuery language. The extension expression is xquery31:ExtensionExpression. A vendor grammar is not an OWL production. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "5.4 left in OWL"@en .
+
+xquery31:EventB-left-A_1_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.1.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "The EBNF notation is a grammar metalanguage. OWL 2 DL does not encode production rules. Expression classes name the constructs. A production is not a second class. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "A.1.1 left in OWL"@en .
+
+xquery31:EventB-left-A_1_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Extra-grammatical constraints are side conditions on the grammar, such as occurrence limits that are not a taxonomic split. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "A.1.2 left in OWL"@en .
+
+xquery31:EventB-left-A_1_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.1.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Grammar notes explain terminals. They are not a second expression class. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "A.1.3 left in OWL"@en .
+
+xquery31:EventB-left-A_2_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Terminal symbols are a lexer. Character classes depend on the implementation-defined XML edition, which is not imported, and on ISO/IEC 10646, which has no local text. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "A.2.1 left in OWL"@en .
+
+xquery31:EventB-left-A_2_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Terminal delimitation is a lexer rule. OWL 2 DL does not state the longest-match rule. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "A.2.2 left in OWL"@en .
+
+xquery31:EventB-left-A_2_3_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.2.3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "End-of-line handling follows the implementation-defined XML 1.0 edition. That ontology is not imported. The cited edition is not the Fifth Edition. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "A.2.3.1 left in OWL"@en .
+
+xquery31:EventB-left-A_2_3_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.2.3.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "End-of-line handling follows XML 1.1 when that edition is selected. The choice is implementation-defined. XML 1.1 is not imported. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "A.2.3.2 left in OWL"@en .
+
+xquery31:EventB-left-A_2_4_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.2.4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:BoundarySpacePolicy ;
+    ebcov:rationale "The language module says 'The choice to preserve or to strip boundary whitespace in a direct element constructor.'. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "A.2.4.1 left in OWL"@en .
+
+xquery31:EventB-left-A_2_4_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.2.4.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Explicit whitespace handling is a lexical exception inside a direct constructor. OWL 2 DL does not state the character rule. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "A.2.4.2 left in OWL"@en .
+
+xquery31:EventB-left-A_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Reserved function names are a finite list of strings. A class enumeration would not state the reservation. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "A.3 left in OWL"@en .
+
+xquery31:EventB-left-B_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "B.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Type promotion is an operator rule of https://hiltonroscoe.com/ns/gufo/xpath-functions#. It is not an OWL subclass of the value. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "B.1 left in OWL"@en .
+
+xquery31:EventB-left-B_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "B.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Operator tables stay with https://hiltonroscoe.com/ns/gufo/xpath-functions#. An OWL axiom is not a stand-in for an operator. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "B.2 left in OWL"@en .
+
+xquery31:EventB-left-C_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:XQueryStaticContext ;
+    ebcov:rationale "The language module says 'The static context of an XQuery module. It has every component of an XPath 3.1 static context, and it also carries boundary space, construction, ordering, empty order, and copy-namespaces.'. The appendix repeats the static-context components. They are functional properties and closed enumerations of the context individual, not a result that appears when an event occurs."@en ;
+    rdfs:label "C.1 left in OWL"@en .
+
+xquery31:EventB-left-C_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:XQueryDynamicContext ;
+    ebcov:rationale "The language module says 'The dynamic context of an XQuery evaluation. It refers to one XQuery static context and one focus, and it carries the documents, collections, date, and timezone available while a query runs.'. The appendix repeats the dynamic-context components. They are functional links of the context individual."@en ;
+    rdfs:label "C.2 left in OWL"@en .
+
+xquery31:EventB-left-D a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "D" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Each implementation-defined item is a choice the recommendation does not decide. One class per item would not state the choice. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "D left in OWL"@en .
+
+xquery31:EventB-left-E_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "E.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Normative references are citation records in ontology/references.ttl. That module is not in the reasoned graph. A bibliographic entry is not a domain class. XML, Namespaces, and XPath 1.0 are not imported. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "E.1 left in OWL"@en .
+
+xquery31:EventB-left-E_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "E.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "The XQuery 1.0 and XPath 2.0 Formal Semantics recommendation is a non-normative citation. Its inference rules are not axiomatized. XQueryX is the alignment in ontology/alignment.ttl and is not a second language. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "E.2 left in OWL"@en .
+
+xquery31:EventB-left-E_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "E.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "Background material names earlier papers. It does not add a class of the language. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "E.3 left in OWL"@en .
+
+xquery31:EventB-left-F a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "F" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "The error appendix is a registry of codes. One class per code would not state the condition. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "F left in OWL"@en .
+
+xquery31:EventB-left-G a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "G" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "application/xquery is an IANA media-type name. The name is not a second XQuery language. That sentence does not distinguish the state before an event from the state after it, and it does not enable an event only in some states."@en ;
+    rdfs:label "G left in OWL"@en .

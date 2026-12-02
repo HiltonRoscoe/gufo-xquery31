@@ -1,0 +1,169 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+
+# Try/catch, clause 3.17, and the dynamic-error propagation in clause 2.3.3.
+# Not part of the reasoned ontology. The language module does not import
+# this document or the vocabulary. Rows name OWL IRIs. They do not owl:imports
+# the language module. The development is eventb/try-catch/.
+
+<https://hiltonroscoe.com/ns/gufo/xquery#eventb-try-catch> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XQuery 3.1 try/catch Event-B coverage"@en ;
+    rdfs:comment "The catch is enabled only after the try operand raises a listed dynamic error. Static errors and the order of catch clauses stay in OWL."@en .
+
+xquery31:EventB-try-expr a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.17" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:TryCatchExpression ;
+    ebcov:rodinComponent "XQueryTryCatch.buc" ;
+    ebcov:rodinElement "TryCatch" ;
+    ebcov:rationale "Carrier set of try/catch expressions. The class stays an abstract individual. This development does not reclassify it as an event type."@en ;
+    rdfs:label "try/catch carrier"@en .
+
+xquery31:EventB-try-error a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.17" ;
+    ebcov:clauseNumber "2.3.3" ;
+    ebcov:status "context" ;
+    ebcov:subject xpath31:DynamicError ;
+    ebcov:rodinComponent "XQueryTryCatch.buc" ;
+    ebcov:rodinElement "DynamicError" ;
+    ebcov:rationale "Carrier set of the dynamic errors a catch may name. The class stays in the XPath ontology. This development does not redeclare it, and it does not redeclare xpath31:TypeError."@en ;
+    rdfs:label "dynamic error carrier"@en .
+
+xquery31:EventB-try-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.17" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XQueryTryCatch.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "Enumerated machine state pending, caught, uncaught, done. Not a gUFO class. caught is the state in which a listed error was raised."@en ;
+    rdfs:label "try/catch phase"@en .
+
+xquery31:EventB-try a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.17" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:TryCatchExpression ;
+    ebcov:rodinComponent "TryCatchEval.bum" ;
+    ebcov:rodinElement "evaluate_try" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "expr∈TryCatch" ;
+    ebcov:action "phase:∈{done,caught,uncaught}" ;
+    ebcov:rationale "The try operand is evaluated from pending and ends with a value, a listed error, or an error no catch lists. The language module defines the expression and does not order those outcomes."@en ;
+    rdfs:label "try operand"@en .
+
+xquery31:EventB-catch a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.17" ;
+    ebcov:clauseNumber "2.3.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:TryCatchExpression ;
+    ebcov:rodinComponent "TryCatchEval.bum" ;
+    ebcov:rodinElement "evaluate_catch" ;
+    ebcov:guard "phase=caught" ;
+    ebcov:guard "expr∈TryCatch" ;
+    ebcov:guard "err∈DynamicError" ;
+    ebcov:action "phase ≔ done" ;
+    ebcov:rationale "The catch operand is enabled only in the state where a listed dynamic error was raised. If no catch matches, the expression raises that error and the catch stays disabled. That is the propagation clause 2.3.3 leaves to the try operand."@en ;
+    rdfs:label "catch operand"@en .
+
+xquery31:EventB-try-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.17" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:TryCatchExpression ;
+    ebcov:rodinComponent "TryCatch_match.bum" ;
+    ebcov:rodinElement "try_value" ;
+    ebcov:refines "evaluate_try" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "expr∈TryCatch" ;
+    ebcov:action "phase ≔ done" ;
+    ebcov:action "matched ≔ FALSE" ;
+    ebcov:rationale "The try operand does not raise a dynamic error or a type error. The result of the try/catch expression is the result of the try operand, and the catch is not enabled."@en ;
+    rdfs:label "try value"@en .
+
+xquery31:EventB-try-match a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.17" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:TryCatchExpression ;
+    ebcov:rodinComponent "TryCatch_match.bum" ;
+    ebcov:rodinElement "try_match" ;
+    ebcov:refines "evaluate_try" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "expr∈TryCatch" ;
+    ebcov:guard "err∈DynamicError" ;
+    ebcov:action "phase ≔ caught" ;
+    ebcov:action "matched ≔ TRUE" ;
+    ebcov:rationale "The try operand raises a dynamic error that a catch lists. xquery31:catches stays the language-module link. The phase, not a second relation, is what enables the catch."@en ;
+    rdfs:label "listed error"@en .
+
+xquery31:EventB-try-miss a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.17" ;
+    ebcov:clauseNumber "2.3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:TryCatchExpression ;
+    ebcov:rodinComponent "TryCatch_match.bum" ;
+    ebcov:rodinElement "try_miss" ;
+    ebcov:refines "evaluate_try" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "expr∈TryCatch" ;
+    ebcov:guard "err∈DynamicError" ;
+    ebcov:action "phase ≔ uncaught" ;
+    ebcov:action "matched ≔ FALSE" ;
+    ebcov:rationale "If no catch clause matches the error value, the try/catch expression raises the error that the try operand raised. The catch guard is phase = caught, so this outcome disables it."@en ;
+    rdfs:label "unlisted error"@en .
+
+xquery31:EventB-catch-match a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.17" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:TryCatchExpression ;
+    ebcov:rodinComponent "TryCatch_match.bum" ;
+    ebcov:rodinElement "evaluate_catch" ;
+    ebcov:refines "evaluate_catch" ;
+    ebcov:guard "phase=caught" ;
+    ebcov:guard "expr∈TryCatch" ;
+    ebcov:guard "err∈DynamicError" ;
+    ebcov:action "phase ≔ done" ;
+    ebcov:action "matched ≔ FALSE" ;
+    ebcov:rationale "The catch operand is evaluated from the listed-error state and the expression completes. Guard strengthening is trivial. After an unlisted error the guard is false."@en ;
+    rdfs:label "catch after a listed error"@en .
+
+xquery31:EventB-try-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.17" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:TryCatchExpression ;
+    ebcov:rodinComponent "TryCatch_match.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "phase = caught exactly when matched is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "try/catch gluing invariant"@en .
+
+xquery31:EventB-try-matched a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.17" ;
+    ebcov:clauseNumber "2.3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xpath31:DynamicError ;
+    ebcov:rodinComponent "TryCatch_match.bum" ;
+    ebcov:rodinElement "matched" ;
+    ebcov:rationale "The flag is this machine's view of a listed dynamic error raised by the try operand. Whether a dynamic error is caught or stops evaluation is the control choice clause 2.3.3 records and OWL does not state."@en ;
+    rdfs:label "listed-error flag"@en .
+
+xquery31:EventB-try-static a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.17" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:TryCatchExpression ;
+    ebcov:rationale "Static errors are not caught by the try/catch expression. A failed analysis disables the run, so this evaluation does not start. That disablement is the query-processing machine. It is not a phase of try/catch."@en ;
+    rdfs:label "static errors are not caught"@en .
+
+xquery31:EventB-try-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.17" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xquery31:TryCatchExpression ;
+    ebcov:rationale "The result is obtained by evaluating the first catch clause that matches the error value. Which clause is first is an order of parts of the expression. The machine enables the catch and does not order the clauses."@en ;
+    rdfs:label "first matching catch clause"@en .
+
+xquery31:EventB-try-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.17" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath31:TypeError ;
+    ebcov:rationale "A try/catch expression also catches type errors raised during dynamic evaluation. The language module says the caught error is an XPath dynamic error and does not redeclare it. xpath31:TypeError stays in the XPath ontology. This development does not add a second error set."@en ;
+    rdfs:label "type errors stay in XPath"@en .
