@@ -40,8 +40,6 @@ class EventBPilotTest {
         project = CamilleProject.generate(ROOT.resolve("eventb/query-processing"));
     }
     private static final String VOCABULARY = "https://hiltonroscoe.com/ns/gufo/eventb-coverage#";
-    private static final Set<String> STATUSES = Set.of(
-            "context", "machine", "refinement", "recorded", "left-in-owl");
 
     @Test
     void languageModuleDoesNotImportTheEventBVocabulary() throws Exception {
@@ -61,12 +59,7 @@ class EventBPilotTest {
     void coverageRowsMatchTheRodinComponents() throws Exception {
         String registry = Files.readString(
                 ROOT.resolve("eventb/query-processing-coverage.ttl"), StandardCharsets.UTF_8);
-        String vocabulary = Files.readString(
-                ROOT.resolve("eventb/eventb-coverage.ttl"), StandardCharsets.UTF_8);
-        assertTrue(vocabulary.contains(VOCABULARY));
-        for (String status : STATUSES) {
-            assertTrue(vocabulary.contains(status), status);
-        }
+        assertTrue(registry.contains("owl:imports <" + VOCABULARY + ">"));
         assertFalse(registry.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/xquery#"));
 
         Set<String> ids = EventBText.check(project, registry, "xquery31:EventB-");

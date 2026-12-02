@@ -9,7 +9,7 @@
 # Not part of the reasoned ontology. The language module does not import
 # this document or the vocabulary. Rows name OWL IRIs. They do not owl:imports
 # the language module, so a consumer of #language does not load them.
-# The vocabulary on disk is eventb/eventb-coverage.ttl.
+# The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
 
 <https://hiltonroscoe.com/ns/gufo/xquery#eventb-coverage> a owl:Ontology ;
     owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
