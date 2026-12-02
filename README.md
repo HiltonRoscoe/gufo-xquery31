@@ -32,9 +32,8 @@ ontology/references.ttl             citation records
 ontology/clauses.ttl                leaf manifest
 ontology/coverage.ttl               one entry per leaf
 cq/foundational-cq.ttl              competency questions
-eventb/eventb-coverage.ttl          Event-B coverage vocabulary
 eventb/query-processing-coverage.ttl  which sentences the pilot formalizes
 eventb/query-processing/            Camille text for analysis before evaluation
 ```
 
-`eventb/` is not imported by the spine or by `ontology/language.ttl`. The gate file list does not load it.
+`eventb/` is not imported by the spine or by `ontology/language.ttl`. The gate file list does not load it. The Event-B coverage vocabulary is `https://hiltonroscoe.com/ns/gufo/eventb-coverage#`, artifact `com.hiltonroscoe.gufo:gufo-eventb-coverage`. Registries under `eventb/` import that IRI. This repository does not carry a copy.
