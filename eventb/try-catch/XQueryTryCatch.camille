@@ -1,0 +1,17 @@
+context XQueryTryCatch /* Shallow carrier sets for try/catch. TryCatch is the set of xquery31:TryCatchExpression individuals. DynamicError is the set of xpath31:DynamicError individuals the catch may name. The class stays in the XPath ontology and is not redeclared. Phase is machine state and is not a gUFO class. */
+
+sets
+  TryCatch /* Individuals of xquery31:TryCatchExpression. Clause 3.17. */
+  DynamicError /* Individuals of xpath31:DynamicError. Not a second error class. */
+  Phase /* Evaluation phase of one try/catch. Not an OWL class. */
+
+constants
+  pending
+  caught
+  uncaught
+  done
+
+axioms
+  @phases partition(Phase,{pending},{caught},{uncaught},{done}) /* The four phases are distinct and exhaust Phase. */
+
+end

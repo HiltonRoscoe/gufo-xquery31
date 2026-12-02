@@ -1,0 +1,36 @@
+machine TryCatchEval /* Abstract machine for clause 3.17. evaluate_try is the try operand. It ends completed, caught, or uncaught. evaluate_catch is enabled only from caught, the state in which a listed dynamic error was raised. */
+
+sees XQueryTryCatch
+
+variables
+  phase /* Current evaluation phase of one try/catch expression. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event evaluate_try /* The try operand. A value, a listed error, or an unlisted error. */
+  any expr
+  where
+  @grd_phase phase=pending
+  @grd_expr expr∈TryCatch
+  then
+  @act_phase phase:∈{done,caught,uncaught}
+  end
+
+  event evaluate_catch /* The catch operand. Disabled unless a listed error was raised. */
+  any expr err
+  where
+  @grd_phase phase=caught
+  @grd_expr expr∈TryCatch
+  @grd_err err∈DynamicError
+  then
+  @act_phase phase ≔ done
+  end
+
+end
