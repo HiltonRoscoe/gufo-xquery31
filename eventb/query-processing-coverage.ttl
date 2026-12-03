@@ -14,7 +14,7 @@
 <https://hiltonroscoe.com/ns/gufo/xquery#eventb-coverage> a owl:Ontology ;
     owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
     dc:title "XQuery 3.1 Event-B coverage"@en ;
-    rdfs:comment "Sentences of the XQuery 3.1 query-processing development. The development is eventb/query-processing/. Try/catch is a separate development. Every other manifest leaf is recorded in eventb/obligations-coverage.ttl."@en .
+    rdfs:comment "Sentences of the XQuery 3.1 query-processing development. The development is eventb/query-processing/. Try/catch is a separate development. Later transitions are in eventb/behavior-coverage.ttl. Classification and shape sentences stay in eventb/obligations-coverage.ttl."@en .
 
 xquery31:EventB-1 a ebcov:EventBCoverage ;
     ebcov:clauseNumber "1" ;
@@ -64,7 +64,7 @@ xquery31:EventB-2_2_3_2 a ebcov:EventBCoverage ;
     ebcov:guard "phase=analyzed" ;
     ebcov:guard "q∈Query" ;
     ebcov:action "phase ≔ done" ;
-    ebcov:rationale "Dynamic evaluation is enabled only after analysis that did not fail. The result sequence stays in the XDM ontology."@en ;
+    ebcov:rationale "Dynamic evaluation is enabled only after analysis that did not fail. The result sequence stays in the XDM ontology. Concatenation of that sequence is the rejected formula in eventb/behavior-coverage.ttl."@en ;
     rdfs:label "2.2.3.2 Event-B coverage"@en .
 
 xquery31:EventB-2_2_3_1-ok a ebcov:EventBCoverage ;
@@ -120,7 +120,7 @@ xquery31:EventB-2_3_1 a ebcov:EventBCoverage ;
 xquery31:EventB-2_2_4 a ebcov:EventBCoverage ;
     ebcov:clauseNumber "2.2.4" ;
     ebcov:status "left-in-owl" ;
-    ebcov:rationale "Serialization parameters and output methods stay with the serialization specification. This module does not declare a serialization event, so the clause has no before-state and no after-state here."@en ;
+    ebcov:rationale "Serialization parameters and output methods stay with the serialization specification. This module does not declare a serialization event. Serialization is not imported, and that sentence is recorded in eventb/behavior-coverage.ttl."@en ;
     rdfs:label "2.2.4 Event-B coverage"@en .
 
 xquery31:EventB-2_2_5 a ebcov:EventBCoverage ;
@@ -205,7 +205,7 @@ xquery31:EventB-5_2_5 a ebcov:EventBCoverage ;
     ebcov:clauseNumber "5.2.5" ;
     ebcov:status "left-in-owl" ;
     ebcov:subject xquery31:SerializationFeature ;
-    ebcov:rationale "The Serialization Feature provides means for serializing the result of a query. Parameters, output methods, and an error raised during serialization stay with the serialization specification. This module does not declare that event."@en ;
+    ebcov:rationale "The Serialization Feature provides means for serializing the result of a query. Parameters, output methods, and an error raised during serialization stay with the serialization specification. This module does not declare that event. The serialization ontology is not imported, and that sentence is recorded in eventb/behavior-coverage.ttl."@en ;
     rdfs:label "5.2.5 Event-B coverage"@en .
 
 xquery31:EventB-5_2_6 a ebcov:EventBCoverage ;

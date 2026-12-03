@@ -1,0 +1,2423 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xquery31: <https://hiltonroscoe.com/ns/gufo/xquery#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+
+# Behavioral transitions of the XQuery 3.1 language module.
+# Not part of the reasoned ontology. The language module does not import
+# this document or the vocabulary. Rows name OWL IRIs. They do not owl:imports
+# the language module.
+# Analysis, the run, and try/catch stay in their own registries.
+
+<https://hiltonroscoe.com/ns/gufo/xquery#eventb-behavior> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XQuery 3.1 behavioral Event-B coverage"@en ;
+    rdfs:comment "Setters, ordering expressions, node construction, validate, and default namespaces. Rejected formulas are recorded with the EventBText message. Markup, XDM, and XPath machines are not restated."@en .
+
+xquery31:Behavior-boundary-space-declaration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:BoundarySpaceDeclaration ;
+    ebcov:rodinComponent "BoundarySpace.buc" ;
+    ebcov:rodinElement "Declaration" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#BoundarySpaceDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#BoundarySpaceDeclaration; class: Transition; claim: carrier set of the declaration. The declaration stays distinct from the component it sets."@en ;
+    rdfs:label "boundary-space-declaration Event-B coverage"@en .
+
+xquery31:Behavior-boundary-space-policy a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:BoundarySpacePolicy ;
+    ebcov:rodinComponent "BoundarySpace.buc" ;
+    ebcov:rodinElement "Policy" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#BoundarySpaceDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#BoundarySpacePolicy; class: Classification; claim: enumeration. The set copies the language-module enumeration and no other individual."@en ;
+    rdfs:label "boundary-space-policy Event-B coverage"@en .
+
+xquery31:Behavior-boundary-space-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "BoundarySpace.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#BoundarySpaceDeclaration; carrier: none; class: Transition; claim: phase pending or chosen. Phase is machine state. pending and chosen are not members of the policy enumeration."@en ;
+    rdfs:label "boundary-space-phase Event-B coverage"@en .
+
+xquery31:Behavior-boundary-space-apply a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:BoundarySpaceDeclaration ;
+    ebcov:subject xquery31:BoundarySpacePolicy ;
+    ebcov:rodinComponent "BoundarySpaceApply.bum" ;
+    ebcov:rodinElement "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "policy:∈{stripBoundarySpace,preserveBoundarySpace}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#BoundarySpaceDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#BoundarySpacePolicy; class: Transition; claim: the boundary-space policy becomes strip or preserve. The declaration is enabled while pending and selects one enumerated policy."@en ;
+    rdfs:label "boundary-space-apply Event-B coverage"@en .
+
+xquery31:Behavior-boundary-space-stripBoundarySpace a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:BoundarySpaceDeclaration ;
+    ebcov:subject xquery31:BoundarySpacePolicy ;
+    ebcov:rodinComponent "BoundarySpaceApply_flag.bum" ;
+    ebcov:rodinElement "apply_stripBoundarySpace" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "policy ≔ stripBoundarySpace" ;
+    ebcov:action "applied ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#BoundarySpaceDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#BoundarySpacePolicy; class: Transition; claim: the boundary-space policy becomes strip or preserve, selecting stripBoundarySpace. This event refines apply and assigns stripBoundarySpace."@en ;
+    rdfs:label "boundary-space-stripBoundarySpace Event-B coverage"@en .
+
+xquery31:Behavior-boundary-space-preserveBoundarySpace a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:BoundarySpaceDeclaration ;
+    ebcov:subject xquery31:BoundarySpacePolicy ;
+    ebcov:rodinComponent "BoundarySpaceApply_flag.bum" ;
+    ebcov:rodinElement "apply_preserveBoundarySpace" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "policy ≔ preserveBoundarySpace" ;
+    ebcov:action "applied ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#BoundarySpaceDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#BoundarySpacePolicy; class: Transition; claim: the boundary-space policy becomes strip or preserve, selecting preserveBoundarySpace. This event refines apply and assigns preserveBoundarySpace."@en ;
+    rdfs:label "boundary-space-preserveBoundarySpace Event-B coverage"@en .
+
+xquery31:Behavior-boundary-space-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:BoundarySpaceDeclaration ;
+    ebcov:rodinComponent "BoundarySpaceApply_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#BoundarySpaceDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#BoundarySpacePolicy; class: Transition; claim: phase=chosen exactly when applied is TRUE. The gluing invariant links the retained phase to the new flag."@en ;
+    rdfs:label "boundary-space-glue Event-B coverage"@en .
+
+xquery31:Behavior-boundary-space-applied a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "BoundarySpaceApply_flag.bum" ;
+    ebcov:rodinElement "applied" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#BoundarySpaceDeclaration; carrier: none; class: Transition; claim: applied flag. The flag is the machine view of a completed declaration. It is not a second OWL class."@en ;
+    rdfs:label "boundary-space-applied Event-B coverage"@en .
+
+xquery31:Behavior-construction-mode-declaration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:ConstructionDeclaration ;
+    ebcov:rodinComponent "ConstructionModeCtx.buc" ;
+    ebcov:rodinElement "Declaration" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ConstructionDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#ConstructionDeclaration; class: Transition; claim: carrier set of the declaration. The declaration stays distinct from the component it sets."@en ;
+    rdfs:label "construction-mode-declaration Event-B coverage"@en .
+
+xquery31:Behavior-construction-mode-policy a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:ConstructionMode ;
+    ebcov:rodinComponent "ConstructionModeCtx.buc" ;
+    ebcov:rodinElement "Policy" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ConstructionDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#ConstructionMode; class: Classification; claim: enumeration. The set copies the language-module enumeration and no other individual."@en ;
+    rdfs:label "construction-mode-policy Event-B coverage"@en .
+
+xquery31:Behavior-construction-mode-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ConstructionModeCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ConstructionDeclaration; carrier: none; class: Transition; claim: phase pending or chosen. Phase is machine state. pending and chosen are not members of the policy enumeration."@en ;
+    rdfs:label "construction-mode-phase Event-B coverage"@en .
+
+xquery31:Behavior-construction-mode-apply a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:ConstructionDeclaration ;
+    ebcov:subject xquery31:ConstructionMode ;
+    ebcov:rodinComponent "ConstructionModeApply.bum" ;
+    ebcov:rodinElement "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "policy:∈{stripConstruction,preserveConstruction}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ConstructionDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#ConstructionMode; class: Transition; claim: the construction mode becomes strip or preserve. The declaration is enabled while pending and selects one enumerated policy."@en ;
+    rdfs:label "construction-mode-apply Event-B coverage"@en .
+
+xquery31:Behavior-construction-mode-stripConstruction a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:ConstructionDeclaration ;
+    ebcov:subject xquery31:ConstructionMode ;
+    ebcov:rodinComponent "ConstructionModeApply_flag.bum" ;
+    ebcov:rodinElement "apply_stripConstruction" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "policy ≔ stripConstruction" ;
+    ebcov:action "applied ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ConstructionDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#ConstructionMode; class: Transition; claim: the construction mode becomes strip or preserve, selecting stripConstruction. This event refines apply and assigns stripConstruction."@en ;
+    rdfs:label "construction-mode-stripConstruction Event-B coverage"@en .
+
+xquery31:Behavior-construction-mode-preserveConstruction a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:ConstructionDeclaration ;
+    ebcov:subject xquery31:ConstructionMode ;
+    ebcov:rodinComponent "ConstructionModeApply_flag.bum" ;
+    ebcov:rodinElement "apply_preserveConstruction" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "policy ≔ preserveConstruction" ;
+    ebcov:action "applied ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ConstructionDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#ConstructionMode; class: Transition; claim: the construction mode becomes strip or preserve, selecting preserveConstruction. This event refines apply and assigns preserveConstruction."@en ;
+    rdfs:label "construction-mode-preserveConstruction Event-B coverage"@en .
+
+xquery31:Behavior-construction-mode-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:ConstructionDeclaration ;
+    ebcov:rodinComponent "ConstructionModeApply_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ConstructionDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#ConstructionMode; class: Transition; claim: phase=chosen exactly when applied is TRUE. The gluing invariant links the retained phase to the new flag."@en ;
+    rdfs:label "construction-mode-glue Event-B coverage"@en .
+
+xquery31:Behavior-construction-mode-applied a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ConstructionModeApply_flag.bum" ;
+    ebcov:rodinElement "applied" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ConstructionDeclaration; carrier: none; class: Transition; claim: applied flag. The flag is the machine view of a completed declaration. It is not a second OWL class."@en ;
+    rdfs:label "construction-mode-applied Event-B coverage"@en .
+
+xquery31:Behavior-ordering-declaration-declaration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:OrderingModeDeclaration ;
+    ebcov:rodinComponent "OrderingDeclaration.buc" ;
+    ebcov:rodinElement "Declaration" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OrderingModeDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#OrderingModeDeclaration; class: Transition; claim: carrier set of the declaration. The declaration stays distinct from the component it sets."@en ;
+    rdfs:label "ordering-declaration-declaration Event-B coverage"@en .
+
+xquery31:Behavior-ordering-declaration-policy a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:OrderingMode ;
+    ebcov:rodinComponent "OrderingDeclaration.buc" ;
+    ebcov:rodinElement "Policy" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OrderingModeDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#OrderingMode; class: Classification; claim: enumeration. The set copies the language-module enumeration and no other individual."@en ;
+    rdfs:label "ordering-declaration-policy Event-B coverage"@en .
+
+xquery31:Behavior-ordering-declaration-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "OrderingDeclaration.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OrderingModeDeclaration; carrier: none; class: Transition; claim: phase pending or chosen. Phase is machine state. pending and chosen are not members of the policy enumeration."@en ;
+    rdfs:label "ordering-declaration-phase Event-B coverage"@en .
+
+xquery31:Behavior-ordering-declaration-apply a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:OrderingModeDeclaration ;
+    ebcov:subject xquery31:OrderingMode ;
+    ebcov:rodinComponent "OrderingDeclarationApply.bum" ;
+    ebcov:rodinElement "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "policy:∈{orderedOrdering,unorderedOrdering}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OrderingModeDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#OrderingMode; class: Transition; claim: the ordering mode becomes ordered or unordered. The declaration is enabled while pending and selects one enumerated policy."@en ;
+    rdfs:label "ordering-declaration-apply Event-B coverage"@en .
+
+xquery31:Behavior-ordering-declaration-orderedOrdering a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:OrderingModeDeclaration ;
+    ebcov:subject xquery31:OrderingMode ;
+    ebcov:rodinComponent "OrderingDeclarationApply_flag.bum" ;
+    ebcov:rodinElement "apply_orderedOrdering" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "policy ≔ orderedOrdering" ;
+    ebcov:action "applied ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OrderingModeDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#OrderingMode; class: Transition; claim: the ordering mode becomes ordered or unordered, selecting orderedOrdering. This event refines apply and assigns orderedOrdering."@en ;
+    rdfs:label "ordering-declaration-orderedOrdering Event-B coverage"@en .
+
+xquery31:Behavior-ordering-declaration-unorderedOrdering a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:OrderingModeDeclaration ;
+    ebcov:subject xquery31:OrderingMode ;
+    ebcov:rodinComponent "OrderingDeclarationApply_flag.bum" ;
+    ebcov:rodinElement "apply_unorderedOrdering" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "policy ≔ unorderedOrdering" ;
+    ebcov:action "applied ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OrderingModeDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#OrderingMode; class: Transition; claim: the ordering mode becomes ordered or unordered, selecting unorderedOrdering. This event refines apply and assigns unorderedOrdering."@en ;
+    rdfs:label "ordering-declaration-unorderedOrdering Event-B coverage"@en .
+
+xquery31:Behavior-ordering-declaration-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:OrderingModeDeclaration ;
+    ebcov:rodinComponent "OrderingDeclarationApply_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OrderingModeDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#OrderingMode; class: Transition; claim: phase=chosen exactly when applied is TRUE. The gluing invariant links the retained phase to the new flag."@en ;
+    rdfs:label "ordering-declaration-glue Event-B coverage"@en .
+
+xquery31:Behavior-ordering-declaration-applied a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OrderingDeclarationApply_flag.bum" ;
+    ebcov:rodinElement "applied" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OrderingModeDeclaration; carrier: none; class: Transition; claim: applied flag. The flag is the machine view of a completed declaration. It is not a second OWL class."@en ;
+    rdfs:label "ordering-declaration-applied Event-B coverage"@en .
+
+xquery31:Behavior-empty-order-declaration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.8" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:EmptyOrderDeclaration ;
+    ebcov:rodinComponent "EmptyOrder.buc" ;
+    ebcov:rodinElement "Declaration" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#EmptyOrderDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#EmptyOrderDeclaration; class: Transition; claim: carrier set of the declaration. The declaration stays distinct from the component it sets."@en ;
+    rdfs:label "empty-order-declaration Event-B coverage"@en .
+
+xquery31:Behavior-empty-order-policy a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.8" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:EmptyOrderMode ;
+    ebcov:rodinComponent "EmptyOrder.buc" ;
+    ebcov:rodinElement "Policy" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#EmptyOrderDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#EmptyOrderMode; class: Classification; claim: enumeration. The set copies the language-module enumeration and no other individual."@en ;
+    rdfs:label "empty-order-policy Event-B coverage"@en .
+
+xquery31:Behavior-empty-order-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.8" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "EmptyOrder.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#EmptyOrderDeclaration; carrier: none; class: Transition; claim: phase pending or chosen. Phase is machine state. pending and chosen are not members of the policy enumeration."@en ;
+    rdfs:label "empty-order-phase Event-B coverage"@en .
+
+xquery31:Behavior-empty-order-apply a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.8" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:EmptyOrderDeclaration ;
+    ebcov:subject xquery31:EmptyOrderMode ;
+    ebcov:rodinComponent "EmptyOrderApply.bum" ;
+    ebcov:rodinElement "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "policy:∈{emptyGreatest,emptyLeast}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#EmptyOrderDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#EmptyOrderMode; class: Transition; claim: the empty order becomes greatest or least. The declaration is enabled while pending and selects one enumerated policy."@en ;
+    rdfs:label "empty-order-apply Event-B coverage"@en .
+
+xquery31:Behavior-empty-order-emptyGreatest a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.8" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:EmptyOrderDeclaration ;
+    ebcov:subject xquery31:EmptyOrderMode ;
+    ebcov:rodinComponent "EmptyOrderApply_flag.bum" ;
+    ebcov:rodinElement "apply_emptyGreatest" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "policy ≔ emptyGreatest" ;
+    ebcov:action "applied ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#EmptyOrderDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#EmptyOrderMode; class: Transition; claim: the empty order becomes greatest or least, selecting emptyGreatest. This event refines apply and assigns emptyGreatest."@en ;
+    rdfs:label "empty-order-emptyGreatest Event-B coverage"@en .
+
+xquery31:Behavior-empty-order-emptyLeast a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.8" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:EmptyOrderDeclaration ;
+    ebcov:subject xquery31:EmptyOrderMode ;
+    ebcov:rodinComponent "EmptyOrderApply_flag.bum" ;
+    ebcov:rodinElement "apply_emptyLeast" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "policy ≔ emptyLeast" ;
+    ebcov:action "applied ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#EmptyOrderDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#EmptyOrderMode; class: Transition; claim: the empty order becomes greatest or least, selecting emptyLeast. This event refines apply and assigns emptyLeast."@en ;
+    rdfs:label "empty-order-emptyLeast Event-B coverage"@en .
+
+xquery31:Behavior-empty-order-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.8" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:EmptyOrderDeclaration ;
+    ebcov:rodinComponent "EmptyOrderApply_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#EmptyOrderDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#EmptyOrderMode; class: Transition; claim: phase=chosen exactly when applied is TRUE. The gluing invariant links the retained phase to the new flag."@en ;
+    rdfs:label "empty-order-glue Event-B coverage"@en .
+
+xquery31:Behavior-empty-order-applied a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.8" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EmptyOrderApply_flag.bum" ;
+    ebcov:rodinElement "applied" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#EmptyOrderDeclaration; carrier: none; class: Transition; claim: applied flag. The flag is the machine view of a completed declaration. It is not a second OWL class."@en ;
+    rdfs:label "empty-order-applied Event-B coverage"@en .
+
+xquery31:Behavior-copy-namespaces-declaration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.9" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:CopyNamespacesDeclaration ;
+    ebcov:rodinComponent "CopyNamespaces.buc" ;
+    ebcov:rodinElement "Declaration" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#CopyNamespacesDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#CopyNamespacesDeclaration; class: Transition; claim: carrier set of the declaration. The declaration stays distinct from the component it sets."@en ;
+    rdfs:label "copy-namespaces-declaration Event-B coverage"@en .
+
+xquery31:Behavior-copy-namespaces-policy a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.9" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:CopyNamespacesMode ;
+    ebcov:rodinComponent "CopyNamespaces.buc" ;
+    ebcov:rodinElement "Policy" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#CopyNamespacesDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#CopyNamespacesMode; class: Classification; claim: enumeration. The set copies the language-module enumeration and no other individual."@en ;
+    rdfs:label "copy-namespaces-policy Event-B coverage"@en .
+
+xquery31:Behavior-copy-namespaces-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.9" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "CopyNamespaces.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#CopyNamespacesDeclaration; carrier: none; class: Transition; claim: phase pending or chosen. Phase is machine state. pending and chosen are not members of the policy enumeration."@en ;
+    rdfs:label "copy-namespaces-phase Event-B coverage"@en .
+
+xquery31:Behavior-copy-namespaces-apply a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.9" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:CopyNamespacesDeclaration ;
+    ebcov:subject xquery31:CopyNamespacesMode ;
+    ebcov:rodinComponent "CopyNamespacesApply.bum" ;
+    ebcov:rodinElement "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "policy:∈{preserveInherit,preserveNoInherit,noPreserveInherit,noPreserveNoInherit}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#CopyNamespacesDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#CopyNamespacesMode; class: Transition; claim: the copy-namespaces mode becomes one of the four enumerated modes. The declaration is enabled while pending and selects one enumerated policy."@en ;
+    rdfs:label "copy-namespaces-apply Event-B coverage"@en .
+
+xquery31:Behavior-copy-namespaces-preserveInherit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.9" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:CopyNamespacesDeclaration ;
+    ebcov:subject xquery31:CopyNamespacesMode ;
+    ebcov:rodinComponent "CopyNamespacesApply_flag.bum" ;
+    ebcov:rodinElement "apply_preserveInherit" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "policy ≔ preserveInherit" ;
+    ebcov:action "applied ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#CopyNamespacesDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#CopyNamespacesMode; class: Transition; claim: the copy-namespaces mode becomes one of the four enumerated modes, selecting preserveInherit. This event refines apply and assigns preserveInherit."@en ;
+    rdfs:label "copy-namespaces-preserveInherit Event-B coverage"@en .
+
+xquery31:Behavior-copy-namespaces-preserveNoInherit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.9" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:CopyNamespacesDeclaration ;
+    ebcov:subject xquery31:CopyNamespacesMode ;
+    ebcov:rodinComponent "CopyNamespacesApply_flag.bum" ;
+    ebcov:rodinElement "apply_preserveNoInherit" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "policy ≔ preserveNoInherit" ;
+    ebcov:action "applied ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#CopyNamespacesDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#CopyNamespacesMode; class: Transition; claim: the copy-namespaces mode becomes one of the four enumerated modes, selecting preserveNoInherit. This event refines apply and assigns preserveNoInherit."@en ;
+    rdfs:label "copy-namespaces-preserveNoInherit Event-B coverage"@en .
+
+xquery31:Behavior-copy-namespaces-noPreserveInherit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.9" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:CopyNamespacesDeclaration ;
+    ebcov:subject xquery31:CopyNamespacesMode ;
+    ebcov:rodinComponent "CopyNamespacesApply_flag.bum" ;
+    ebcov:rodinElement "apply_noPreserveInherit" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "policy ≔ noPreserveInherit" ;
+    ebcov:action "applied ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#CopyNamespacesDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#CopyNamespacesMode; class: Transition; claim: the copy-namespaces mode becomes one of the four enumerated modes, selecting noPreserveInherit. This event refines apply and assigns noPreserveInherit."@en ;
+    rdfs:label "copy-namespaces-noPreserveInherit Event-B coverage"@en .
+
+xquery31:Behavior-copy-namespaces-noPreserveNoInherit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.9" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:CopyNamespacesDeclaration ;
+    ebcov:subject xquery31:CopyNamespacesMode ;
+    ebcov:rodinComponent "CopyNamespacesApply_flag.bum" ;
+    ebcov:rodinElement "apply_noPreserveNoInherit" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "policy ≔ noPreserveNoInherit" ;
+    ebcov:action "applied ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#CopyNamespacesDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#CopyNamespacesMode; class: Transition; claim: the copy-namespaces mode becomes one of the four enumerated modes, selecting noPreserveNoInherit. This event refines apply and assigns noPreserveNoInherit."@en ;
+    rdfs:label "copy-namespaces-noPreserveNoInherit Event-B coverage"@en .
+
+xquery31:Behavior-copy-namespaces-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.9" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:CopyNamespacesDeclaration ;
+    ebcov:rodinComponent "CopyNamespacesApply_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#CopyNamespacesDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#CopyNamespacesMode; class: Transition; claim: phase=chosen exactly when applied is TRUE. The gluing invariant links the retained phase to the new flag."@en ;
+    rdfs:label "copy-namespaces-glue Event-B coverage"@en .
+
+xquery31:Behavior-copy-namespaces-applied a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.9" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CopyNamespacesApply_flag.bum" ;
+    ebcov:rodinElement "applied" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#CopyNamespacesDeclaration; carrier: none; class: Transition; claim: applied flag. The flag is the machine view of a completed declaration. It is not a second OWL class."@en ;
+    rdfs:label "copy-namespaces-applied Event-B coverage"@en .
+
+xquery31:Behavior-ordered-expr-expression a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:OrderedExpression ;
+    ebcov:rodinComponent "OrderedExpr.buc" ;
+    ebcov:rodinElement "Expression" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OrderedExpression; carrier: https://hiltonroscoe.com/ns/gufo/xquery#OrderedExpression; class: Transition; claim: carrier set of the expression. The expression stays distinct from the ordering mode."@en ;
+    rdfs:label "ordered-expr-expression Event-B coverage"@en .
+
+xquery31:Behavior-ordered-expr-mode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:OrderingMode ;
+    ebcov:rodinComponent "OrderedExpr.buc" ;
+    ebcov:rodinElement "Mode" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OrderedExpression; carrier: https://hiltonroscoe.com/ns/gufo/xquery#OrderingMode; class: Classification; claim: enumeration. The set copies orderedOrdering and unorderedOrdering."@en ;
+    rdfs:label "ordered-expr-mode Event-B coverage"@en .
+
+xquery31:Behavior-ordered-expr-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "OrderedExpr.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OrderedExpression; carrier: none; class: Transition; claim: phase. Phase is machine state and is not the OrderingMode enumeration."@en ;
+    rdfs:label "ordered-expr-phase Event-B coverage"@en .
+
+xquery31:Behavior-ordered-expr-apply a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:OrderedExpression ;
+    ebcov:subject xquery31:OrderingMode ;
+    ebcov:rodinComponent "OrderedExprApply.bum" ;
+    ebcov:rodinElement "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "expr∈Expression" ;
+    ebcov:action "phase ≔ ordered" ;
+    ebcov:action "mode ≔ orderedOrdering" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OrderedExpression; carrier: https://hiltonroscoe.com/ns/gufo/xquery#OrderingMode; class: Transition; claim: the ordering mode becomes ordered for the content expression. The expression is enabled while pending and assigns the mode."@en ;
+    rdfs:label "ordered-expr-apply Event-B coverage"@en .
+
+xquery31:Behavior-ordered-expr-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:OrderedExpression ;
+    ebcov:subject xquery31:OrderingMode ;
+    ebcov:rodinComponent "OrderedExprApply_flag.bum" ;
+    ebcov:rodinElement "apply_flag" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "expr∈Expression" ;
+    ebcov:action "phase ≔ ordered" ;
+    ebcov:action "mode ≔ orderedOrdering" ;
+    ebcov:action "applied ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OrderedExpression; carrier: https://hiltonroscoe.com/ns/gufo/xquery#OrderingMode; class: Transition; claim: the ordering mode becomes ordered for the content expression. The concrete event adds the applied flag."@en ;
+    rdfs:label "ordered-expr-flag Event-B coverage"@en .
+
+xquery31:Behavior-ordered-expr-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:OrderedExpression ;
+    ebcov:rodinComponent "OrderedExprApply_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OrderedExpression; carrier: https://hiltonroscoe.com/ns/gufo/xquery#OrderingMode; class: Transition; claim: phase=ordered exactly when applied is TRUE. The gluing invariant links the retained phase to the new flag."@en ;
+    rdfs:label "ordered-expr-glue Event-B coverage"@en .
+
+xquery31:Behavior-unordered-expr-expression a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:UnorderedExpression ;
+    ebcov:rodinComponent "UnorderedExpr.buc" ;
+    ebcov:rodinElement "Expression" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#UnorderedExpression; carrier: https://hiltonroscoe.com/ns/gufo/xquery#UnorderedExpression; class: Transition; claim: carrier set of the expression. The expression stays distinct from the ordering mode."@en ;
+    rdfs:label "unordered-expr-expression Event-B coverage"@en .
+
+xquery31:Behavior-unordered-expr-mode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:OrderingMode ;
+    ebcov:rodinComponent "UnorderedExpr.buc" ;
+    ebcov:rodinElement "Mode" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#UnorderedExpression; carrier: https://hiltonroscoe.com/ns/gufo/xquery#OrderingMode; class: Classification; claim: enumeration. The set copies orderedOrdering and unorderedOrdering."@en ;
+    rdfs:label "unordered-expr-mode Event-B coverage"@en .
+
+xquery31:Behavior-unordered-expr-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "UnorderedExpr.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#UnorderedExpression; carrier: none; class: Transition; claim: phase. Phase is machine state and is not the OrderingMode enumeration."@en ;
+    rdfs:label "unordered-expr-phase Event-B coverage"@en .
+
+xquery31:Behavior-unordered-expr-apply a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:UnorderedExpression ;
+    ebcov:subject xquery31:OrderingMode ;
+    ebcov:rodinComponent "UnorderedExprApply.bum" ;
+    ebcov:rodinElement "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "expr∈Expression" ;
+    ebcov:action "phase ≔ unordered" ;
+    ebcov:action "mode ≔ unorderedOrdering" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#UnorderedExpression; carrier: https://hiltonroscoe.com/ns/gufo/xquery#OrderingMode; class: Transition; claim: the ordering mode becomes unordered for the content expression. The expression is enabled while pending and assigns the mode."@en ;
+    rdfs:label "unordered-expr-apply Event-B coverage"@en .
+
+xquery31:Behavior-unordered-expr-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:UnorderedExpression ;
+    ebcov:subject xquery31:OrderingMode ;
+    ebcov:rodinComponent "UnorderedExprApply_flag.bum" ;
+    ebcov:rodinElement "apply_flag" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "expr∈Expression" ;
+    ebcov:action "phase ≔ unordered" ;
+    ebcov:action "mode ≔ unorderedOrdering" ;
+    ebcov:action "applied ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#UnorderedExpression; carrier: https://hiltonroscoe.com/ns/gufo/xquery#OrderingMode; class: Transition; claim: the ordering mode becomes unordered for the content expression. The concrete event adds the applied flag."@en ;
+    rdfs:label "unordered-expr-flag Event-B coverage"@en .
+
+xquery31:Behavior-unordered-expr-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:UnorderedExpression ;
+    ebcov:rodinComponent "UnorderedExprApply_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#UnorderedExpression; carrier: https://hiltonroscoe.com/ns/gufo/xquery#OrderingMode; class: Transition; claim: phase=unordered exactly when applied is TRUE. The gluing invariant links the retained phase to the new flag."@en ;
+    rdfs:label "unordered-expr-glue Event-B coverage"@en .
+
+xquery31:Behavior-direct-element-constructor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.1.1" ;
+    ebcov:clauseNumber "3.9.1.2" ;
+    ebcov:clauseNumber "3.9.1.3" ;
+    ebcov:clauseNumber "3.9.1.4" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:DirectElementConstructor ;
+    ebcov:rodinComponent "DirectElement.buc" ;
+    ebcov:rodinElement "Constructor" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DirectElementConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xquery#DirectElementConstructor; class: Transition; claim: carrier set of the constructor. The constructor stays distinct from xdm:Node."@en ;
+    rdfs:label "direct-element-constructor Event-B coverage"@en .
+
+xquery31:Behavior-direct-element-node a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.1.1" ;
+    ebcov:clauseNumber "3.9.1.2" ;
+    ebcov:clauseNumber "3.9.1.3" ;
+    ebcov:clauseNumber "3.9.1.4" ;
+    ebcov:status "context" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "DirectElement.buc" ;
+    ebcov:rodinElement "Node" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DirectElementConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: carrier set of the built node. One Node set. The machine does not split xdm:Node by node kind."@en ;
+    rdfs:label "direct-element-node Event-B coverage"@en .
+
+xquery31:Behavior-direct-element-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.1.1" ;
+    ebcov:clauseNumber "3.9.1.2" ;
+    ebcov:clauseNumber "3.9.1.3" ;
+    ebcov:clauseNumber "3.9.1.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DirectElement.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DirectElementConstructor; carrier: none; class: Transition; claim: phase pending, built, or failed. Phase is machine state."@en ;
+    rdfs:label "direct-element-phase Event-B coverage"@en .
+
+xquery31:Behavior-direct-element-construct a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.1.1" ;
+    ebcov:clauseNumber "3.9.1.2" ;
+    ebcov:clauseNumber "3.9.1.3" ;
+    ebcov:clauseNumber "3.9.1.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:DirectElementConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "DirectElementBuild.bum" ;
+    ebcov:rodinElement "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:action "phase:∈{built,failed}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DirectElementConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the direct element constructor yields a node or fails. The step is enabled while pending and ends built or failed."@en ;
+    rdfs:label "direct-element-construct Event-B coverage"@en .
+
+xquery31:Behavior-direct-element-ok a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.1.1" ;
+    ebcov:clauseNumber "3.9.1.2" ;
+    ebcov:clauseNumber "3.9.1.3" ;
+    ebcov:clauseNumber "3.9.1.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:DirectElementConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "DirectElementBuild_flag.bum" ;
+    ebcov:rodinElement "construct_ok" ;
+    ebcov:refines "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:guard "node∈Node" ;
+    ebcov:action "phase ≔ built" ;
+    ebcov:action "failedFlag ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DirectElementConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the direct element constructor yields a node or fails, yielding a node. The node parameter is xdm:Node. It is not identified with the constructor."@en ;
+    rdfs:label "direct-element-ok Event-B coverage"@en .
+
+xquery31:Behavior-direct-element-fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.1.1" ;
+    ebcov:clauseNumber "3.9.1.2" ;
+    ebcov:clauseNumber "3.9.1.3" ;
+    ebcov:clauseNumber "3.9.1.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:DirectElementConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "DirectElementBuild_flag.bum" ;
+    ebcov:rodinElement "construct_fail" ;
+    ebcov:refines "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "failedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DirectElementConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the direct element constructor yields a node or fails, failing. Failure sets the flag and does not take a node parameter."@en ;
+    rdfs:label "direct-element-fail Event-B coverage"@en .
+
+xquery31:Behavior-direct-element-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.1.1" ;
+    ebcov:clauseNumber "3.9.1.2" ;
+    ebcov:clauseNumber "3.9.1.3" ;
+    ebcov:clauseNumber "3.9.1.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:DirectElementConstructor ;
+    ebcov:rodinComponent "DirectElementBuild_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DirectElementConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: phase=failed exactly when failedFlag is TRUE. The gluing invariant links the retained phase to the new flag."@en ;
+    rdfs:label "direct-element-glue Event-B coverage"@en .
+
+xquery31:Behavior-other-direct-constructor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.2" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:OtherDirectConstructor ;
+    ebcov:rodinComponent "OtherDirect.buc" ;
+    ebcov:rodinElement "Constructor" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OtherDirectConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xquery#OtherDirectConstructor; class: Transition; claim: carrier set of the constructor. The constructor stays distinct from xdm:Node."@en ;
+    rdfs:label "other-direct-constructor Event-B coverage"@en .
+
+xquery31:Behavior-other-direct-node a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.2" ;
+    ebcov:status "context" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "OtherDirect.buc" ;
+    ebcov:rodinElement "Node" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OtherDirectConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: carrier set of the built node. One Node set. The machine does not split xdm:Node by node kind."@en ;
+    rdfs:label "other-direct-node Event-B coverage"@en .
+
+xquery31:Behavior-other-direct-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "OtherDirect.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OtherDirectConstructor; carrier: none; class: Transition; claim: phase pending, built, or failed. Phase is machine state."@en ;
+    rdfs:label "other-direct-phase Event-B coverage"@en .
+
+xquery31:Behavior-other-direct-construct a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.2" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:OtherDirectConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "OtherDirectBuild.bum" ;
+    ebcov:rodinElement "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:action "phase:∈{built,failed}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OtherDirectConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the other direct constructor yields a node or fails. The step is enabled while pending and ends built or failed."@en ;
+    rdfs:label "other-direct-construct Event-B coverage"@en .
+
+xquery31:Behavior-other-direct-ok a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:OtherDirectConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "OtherDirectBuild_flag.bum" ;
+    ebcov:rodinElement "construct_ok" ;
+    ebcov:refines "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:guard "node∈Node" ;
+    ebcov:action "phase ≔ built" ;
+    ebcov:action "failedFlag ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OtherDirectConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the other direct constructor yields a node or fails, yielding a node. The node parameter is xdm:Node. It is not identified with the constructor."@en ;
+    rdfs:label "other-direct-ok Event-B coverage"@en .
+
+xquery31:Behavior-other-direct-fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:OtherDirectConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "OtherDirectBuild_flag.bum" ;
+    ebcov:rodinElement "construct_fail" ;
+    ebcov:refines "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "failedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OtherDirectConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the other direct constructor yields a node or fails, failing. Failure sets the flag and does not take a node parameter."@en ;
+    rdfs:label "other-direct-fail Event-B coverage"@en .
+
+xquery31:Behavior-other-direct-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:OtherDirectConstructor ;
+    ebcov:rodinComponent "OtherDirectBuild_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OtherDirectConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: phase=failed exactly when failedFlag is TRUE. The gluing invariant links the retained phase to the new flag."@en ;
+    rdfs:label "other-direct-glue Event-B coverage"@en .
+
+xquery31:Behavior-computed-element-constructor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.1" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:ComputedElementConstructor ;
+    ebcov:rodinComponent "ComputedElement.buc" ;
+    ebcov:rodinElement "Constructor" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedElementConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xquery#ComputedElementConstructor; class: Transition; claim: carrier set of the constructor. The constructor stays distinct from xdm:Node."@en ;
+    rdfs:label "computed-element-constructor Event-B coverage"@en .
+
+xquery31:Behavior-computed-element-node a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.1" ;
+    ebcov:status "context" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ComputedElement.buc" ;
+    ebcov:rodinElement "Node" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedElementConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: carrier set of the built node. One Node set. The machine does not split xdm:Node by node kind."@en ;
+    rdfs:label "computed-element-node Event-B coverage"@en .
+
+xquery31:Behavior-computed-element-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ComputedElement.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedElementConstructor; carrier: none; class: Transition; claim: phase pending, built, or failed. Phase is machine state."@en ;
+    rdfs:label "computed-element-phase Event-B coverage"@en .
+
+xquery31:Behavior-computed-element-construct a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:ComputedElementConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ComputedElementBuild.bum" ;
+    ebcov:rodinElement "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:action "phase:∈{built,failed}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedElementConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the computed element constructor yields a node or fails. The step is enabled while pending and ends built or failed."@en ;
+    rdfs:label "computed-element-construct Event-B coverage"@en .
+
+xquery31:Behavior-computed-element-ok a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:ComputedElementConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ComputedElementBuild_flag.bum" ;
+    ebcov:rodinElement "construct_ok" ;
+    ebcov:refines "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:guard "node∈Node" ;
+    ebcov:action "phase ≔ built" ;
+    ebcov:action "failedFlag ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedElementConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the computed element constructor yields a node or fails, yielding a node. The node parameter is xdm:Node. It is not identified with the constructor."@en ;
+    rdfs:label "computed-element-ok Event-B coverage"@en .
+
+xquery31:Behavior-computed-element-fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:ComputedElementConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ComputedElementBuild_flag.bum" ;
+    ebcov:rodinElement "construct_fail" ;
+    ebcov:refines "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "failedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedElementConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the computed element constructor yields a node or fails, failing. Failure sets the flag and does not take a node parameter."@en ;
+    rdfs:label "computed-element-fail Event-B coverage"@en .
+
+xquery31:Behavior-computed-element-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:ComputedElementConstructor ;
+    ebcov:rodinComponent "ComputedElementBuild_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedElementConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: phase=failed exactly when failedFlag is TRUE. The gluing invariant links the retained phase to the new flag."@en ;
+    rdfs:label "computed-element-glue Event-B coverage"@en .
+
+xquery31:Behavior-computed-attribute-constructor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.2" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:ComputedAttributeConstructor ;
+    ebcov:rodinComponent "ComputedAttribute.buc" ;
+    ebcov:rodinElement "Constructor" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedAttributeConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xquery#ComputedAttributeConstructor; class: Transition; claim: carrier set of the constructor. The constructor stays distinct from xdm:Node."@en ;
+    rdfs:label "computed-attribute-constructor Event-B coverage"@en .
+
+xquery31:Behavior-computed-attribute-node a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.2" ;
+    ebcov:status "context" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ComputedAttribute.buc" ;
+    ebcov:rodinElement "Node" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedAttributeConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: carrier set of the built node. One Node set. The machine does not split xdm:Node by node kind."@en ;
+    rdfs:label "computed-attribute-node Event-B coverage"@en .
+
+xquery31:Behavior-computed-attribute-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ComputedAttribute.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedAttributeConstructor; carrier: none; class: Transition; claim: phase pending, built, or failed. Phase is machine state."@en ;
+    rdfs:label "computed-attribute-phase Event-B coverage"@en .
+
+xquery31:Behavior-computed-attribute-construct a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.2" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:ComputedAttributeConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ComputedAttributeBuild.bum" ;
+    ebcov:rodinElement "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:action "phase:∈{built,failed}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedAttributeConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the computed attribute constructor yields a node or fails. The step is enabled while pending and ends built or failed."@en ;
+    rdfs:label "computed-attribute-construct Event-B coverage"@en .
+
+xquery31:Behavior-computed-attribute-ok a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:ComputedAttributeConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ComputedAttributeBuild_flag.bum" ;
+    ebcov:rodinElement "construct_ok" ;
+    ebcov:refines "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:guard "node∈Node" ;
+    ebcov:action "phase ≔ built" ;
+    ebcov:action "failedFlag ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedAttributeConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the computed attribute constructor yields a node or fails, yielding a node. The node parameter is xdm:Node. It is not identified with the constructor."@en ;
+    rdfs:label "computed-attribute-ok Event-B coverage"@en .
+
+xquery31:Behavior-computed-attribute-fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:ComputedAttributeConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ComputedAttributeBuild_flag.bum" ;
+    ebcov:rodinElement "construct_fail" ;
+    ebcov:refines "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "failedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedAttributeConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the computed attribute constructor yields a node or fails, failing. Failure sets the flag and does not take a node parameter."@en ;
+    rdfs:label "computed-attribute-fail Event-B coverage"@en .
+
+xquery31:Behavior-computed-attribute-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:ComputedAttributeConstructor ;
+    ebcov:rodinComponent "ComputedAttributeBuild_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedAttributeConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: phase=failed exactly when failedFlag is TRUE. The gluing invariant links the retained phase to the new flag."@en ;
+    rdfs:label "computed-attribute-glue Event-B coverage"@en .
+
+xquery31:Behavior-document-constructor-constructor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.3" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:DocumentNodeConstructor ;
+    ebcov:rodinComponent "DocumentConstructor.buc" ;
+    ebcov:rodinElement "Constructor" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DocumentNodeConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xquery#DocumentNodeConstructor; class: Transition; claim: carrier set of the constructor. The constructor stays distinct from xdm:Node."@en ;
+    rdfs:label "document-constructor-constructor Event-B coverage"@en .
+
+xquery31:Behavior-document-constructor-node a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.3" ;
+    ebcov:status "context" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "DocumentConstructor.buc" ;
+    ebcov:rodinElement "Node" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DocumentNodeConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: carrier set of the built node. One Node set. The machine does not split xdm:Node by node kind."@en ;
+    rdfs:label "document-constructor-node Event-B coverage"@en .
+
+xquery31:Behavior-document-constructor-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DocumentConstructor.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DocumentNodeConstructor; carrier: none; class: Transition; claim: phase pending, built, or failed. Phase is machine state."@en ;
+    rdfs:label "document-constructor-phase Event-B coverage"@en .
+
+xquery31:Behavior-document-constructor-construct a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:DocumentNodeConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "DocumentConstructorBuild.bum" ;
+    ebcov:rodinElement "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:action "phase:∈{built,failed}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DocumentNodeConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the document node constructor yields a node or fails. The step is enabled while pending and ends built or failed."@en ;
+    rdfs:label "document-constructor-construct Event-B coverage"@en .
+
+xquery31:Behavior-document-constructor-ok a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:DocumentNodeConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "DocumentConstructorBuild_flag.bum" ;
+    ebcov:rodinElement "construct_ok" ;
+    ebcov:refines "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:guard "node∈Node" ;
+    ebcov:action "phase ≔ built" ;
+    ebcov:action "failedFlag ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DocumentNodeConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the document node constructor yields a node or fails, yielding a node. The node parameter is xdm:Node. It is not identified with the constructor."@en ;
+    rdfs:label "document-constructor-ok Event-B coverage"@en .
+
+xquery31:Behavior-document-constructor-fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:DocumentNodeConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "DocumentConstructorBuild_flag.bum" ;
+    ebcov:rodinElement "construct_fail" ;
+    ebcov:refines "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "failedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DocumentNodeConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the document node constructor yields a node or fails, failing. Failure sets the flag and does not take a node parameter."@en ;
+    rdfs:label "document-constructor-fail Event-B coverage"@en .
+
+xquery31:Behavior-document-constructor-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:DocumentNodeConstructor ;
+    ebcov:rodinComponent "DocumentConstructorBuild_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DocumentNodeConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: phase=failed exactly when failedFlag is TRUE. The gluing invariant links the retained phase to the new flag."@en ;
+    rdfs:label "document-constructor-glue Event-B coverage"@en .
+
+xquery31:Behavior-text-constructor-constructor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.4" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:TextNodeConstructor ;
+    ebcov:rodinComponent "TextConstructor.buc" ;
+    ebcov:rodinElement "Constructor" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#TextNodeConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xquery#TextNodeConstructor; class: Transition; claim: carrier set of the constructor. The constructor stays distinct from xdm:Node."@en ;
+    rdfs:label "text-constructor-constructor Event-B coverage"@en .
+
+xquery31:Behavior-text-constructor-node a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.4" ;
+    ebcov:status "context" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "TextConstructor.buc" ;
+    ebcov:rodinElement "Node" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#TextNodeConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: carrier set of the built node. One Node set. The machine does not split xdm:Node by node kind."@en ;
+    rdfs:label "text-constructor-node Event-B coverage"@en .
+
+xquery31:Behavior-text-constructor-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "TextConstructor.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#TextNodeConstructor; carrier: none; class: Transition; claim: phase pending, built, or failed. Phase is machine state."@en ;
+    rdfs:label "text-constructor-phase Event-B coverage"@en .
+
+xquery31:Behavior-text-constructor-construct a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:TextNodeConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "TextConstructorBuild.bum" ;
+    ebcov:rodinElement "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:action "phase:∈{built,failed}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#TextNodeConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the text node constructor yields a node or fails. The step is enabled while pending and ends built or failed."@en ;
+    rdfs:label "text-constructor-construct Event-B coverage"@en .
+
+xquery31:Behavior-text-constructor-ok a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:TextNodeConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "TextConstructorBuild_flag.bum" ;
+    ebcov:rodinElement "construct_ok" ;
+    ebcov:refines "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:guard "node∈Node" ;
+    ebcov:action "phase ≔ built" ;
+    ebcov:action "failedFlag ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#TextNodeConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the text node constructor yields a node or fails, yielding a node. The node parameter is xdm:Node. It is not identified with the constructor."@en ;
+    rdfs:label "text-constructor-ok Event-B coverage"@en .
+
+xquery31:Behavior-text-constructor-fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:TextNodeConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "TextConstructorBuild_flag.bum" ;
+    ebcov:rodinElement "construct_fail" ;
+    ebcov:refines "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "failedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#TextNodeConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the text node constructor yields a node or fails, failing. Failure sets the flag and does not take a node parameter."@en ;
+    rdfs:label "text-constructor-fail Event-B coverage"@en .
+
+xquery31:Behavior-text-constructor-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:TextNodeConstructor ;
+    ebcov:rodinComponent "TextConstructorBuild_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#TextNodeConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: phase=failed exactly when failedFlag is TRUE. The gluing invariant links the retained phase to the new flag."@en ;
+    rdfs:label "text-constructor-glue Event-B coverage"@en .
+
+xquery31:Behavior-computed-pi-constructor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.5" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:ComputedProcessingInstructionConstructor ;
+    ebcov:rodinComponent "ComputedPi.buc" ;
+    ebcov:rodinElement "Constructor" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedProcessingInstructionConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xquery#ComputedProcessingInstructionConstructor; class: Transition; claim: carrier set of the constructor. The constructor stays distinct from xdm:Node."@en ;
+    rdfs:label "computed-pi-constructor Event-B coverage"@en .
+
+xquery31:Behavior-computed-pi-node a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.5" ;
+    ebcov:status "context" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ComputedPi.buc" ;
+    ebcov:rodinElement "Node" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedProcessingInstructionConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: carrier set of the built node. One Node set. The machine does not split xdm:Node by node kind."@en ;
+    rdfs:label "computed-pi-node Event-B coverage"@en .
+
+xquery31:Behavior-computed-pi-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ComputedPi.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedProcessingInstructionConstructor; carrier: none; class: Transition; claim: phase pending, built, or failed. Phase is machine state."@en ;
+    rdfs:label "computed-pi-phase Event-B coverage"@en .
+
+xquery31:Behavior-computed-pi-construct a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.5" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:ComputedProcessingInstructionConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ComputedPiBuild.bum" ;
+    ebcov:rodinElement "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:action "phase:∈{built,failed}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedProcessingInstructionConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the computed processing-instruction constructor yields a node or fails. The step is enabled while pending and ends built or failed."@en ;
+    rdfs:label "computed-pi-construct Event-B coverage"@en .
+
+xquery31:Behavior-computed-pi-ok a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:ComputedProcessingInstructionConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ComputedPiBuild_flag.bum" ;
+    ebcov:rodinElement "construct_ok" ;
+    ebcov:refines "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:guard "node∈Node" ;
+    ebcov:action "phase ≔ built" ;
+    ebcov:action "failedFlag ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedProcessingInstructionConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the computed processing-instruction constructor yields a node or fails, yielding a node. The node parameter is xdm:Node. It is not identified with the constructor."@en ;
+    rdfs:label "computed-pi-ok Event-B coverage"@en .
+
+xquery31:Behavior-computed-pi-fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:ComputedProcessingInstructionConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ComputedPiBuild_flag.bum" ;
+    ebcov:rodinElement "construct_fail" ;
+    ebcov:refines "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "failedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedProcessingInstructionConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the computed processing-instruction constructor yields a node or fails, failing. Failure sets the flag and does not take a node parameter."@en ;
+    rdfs:label "computed-pi-fail Event-B coverage"@en .
+
+xquery31:Behavior-computed-pi-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:ComputedProcessingInstructionConstructor ;
+    ebcov:rodinComponent "ComputedPiBuild_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedProcessingInstructionConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: phase=failed exactly when failedFlag is TRUE. The gluing invariant links the retained phase to the new flag."@en ;
+    rdfs:label "computed-pi-glue Event-B coverage"@en .
+
+xquery31:Behavior-computed-comment-constructor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.6" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:ComputedCommentConstructor ;
+    ebcov:rodinComponent "ComputedComment.buc" ;
+    ebcov:rodinElement "Constructor" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedCommentConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xquery#ComputedCommentConstructor; class: Transition; claim: carrier set of the constructor. The constructor stays distinct from xdm:Node."@en ;
+    rdfs:label "computed-comment-constructor Event-B coverage"@en .
+
+xquery31:Behavior-computed-comment-node a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.6" ;
+    ebcov:status "context" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ComputedComment.buc" ;
+    ebcov:rodinElement "Node" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedCommentConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: carrier set of the built node. One Node set. The machine does not split xdm:Node by node kind."@en ;
+    rdfs:label "computed-comment-node Event-B coverage"@en .
+
+xquery31:Behavior-computed-comment-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.6" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ComputedComment.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedCommentConstructor; carrier: none; class: Transition; claim: phase pending, built, or failed. Phase is machine state."@en ;
+    rdfs:label "computed-comment-phase Event-B coverage"@en .
+
+xquery31:Behavior-computed-comment-construct a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.6" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:ComputedCommentConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ComputedCommentBuild.bum" ;
+    ebcov:rodinElement "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:action "phase:∈{built,failed}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedCommentConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the computed comment constructor yields a node or fails. The step is enabled while pending and ends built or failed."@en ;
+    rdfs:label "computed-comment-construct Event-B coverage"@en .
+
+xquery31:Behavior-computed-comment-ok a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:ComputedCommentConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ComputedCommentBuild_flag.bum" ;
+    ebcov:rodinElement "construct_ok" ;
+    ebcov:refines "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:guard "node∈Node" ;
+    ebcov:action "phase ≔ built" ;
+    ebcov:action "failedFlag ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedCommentConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the computed comment constructor yields a node or fails, yielding a node. The node parameter is xdm:Node. It is not identified with the constructor."@en ;
+    rdfs:label "computed-comment-ok Event-B coverage"@en .
+
+xquery31:Behavior-computed-comment-fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:ComputedCommentConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ComputedCommentBuild_flag.bum" ;
+    ebcov:rodinElement "construct_fail" ;
+    ebcov:refines "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "failedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedCommentConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the computed comment constructor yields a node or fails, failing. Failure sets the flag and does not take a node parameter."@en ;
+    rdfs:label "computed-comment-fail Event-B coverage"@en .
+
+xquery31:Behavior-computed-comment-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.6" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:ComputedCommentConstructor ;
+    ebcov:rodinComponent "ComputedCommentBuild_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedCommentConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: phase=failed exactly when failedFlag is TRUE. The gluing invariant links the retained phase to the new flag."@en ;
+    rdfs:label "computed-comment-glue Event-B coverage"@en .
+
+xquery31:Behavior-computed-namespace-constructor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.7" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:ComputedNamespaceConstructor ;
+    ebcov:rodinComponent "ComputedNamespace.buc" ;
+    ebcov:rodinElement "Constructor" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedNamespaceConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xquery#ComputedNamespaceConstructor; class: Transition; claim: carrier set of the constructor. The constructor stays distinct from xdm:Node."@en ;
+    rdfs:label "computed-namespace-constructor Event-B coverage"@en .
+
+xquery31:Behavior-computed-namespace-node a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.7" ;
+    ebcov:status "context" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ComputedNamespace.buc" ;
+    ebcov:rodinElement "Node" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedNamespaceConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: carrier set of the built node. One Node set. The machine does not split xdm:Node by node kind."@en ;
+    rdfs:label "computed-namespace-node Event-B coverage"@en .
+
+xquery31:Behavior-computed-namespace-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.7" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ComputedNamespace.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedNamespaceConstructor; carrier: none; class: Transition; claim: phase pending, built, or failed. Phase is machine state."@en ;
+    rdfs:label "computed-namespace-phase Event-B coverage"@en .
+
+xquery31:Behavior-computed-namespace-construct a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.7" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:ComputedNamespaceConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ComputedNamespaceBuild.bum" ;
+    ebcov:rodinElement "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:action "phase:∈{built,failed}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedNamespaceConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the computed namespace constructor yields a node or fails. The step is enabled while pending and ends built or failed."@en ;
+    rdfs:label "computed-namespace-construct Event-B coverage"@en .
+
+xquery31:Behavior-computed-namespace-ok a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:ComputedNamespaceConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ComputedNamespaceBuild_flag.bum" ;
+    ebcov:rodinElement "construct_ok" ;
+    ebcov:refines "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:guard "node∈Node" ;
+    ebcov:action "phase ≔ built" ;
+    ebcov:action "failedFlag ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedNamespaceConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the computed namespace constructor yields a node or fails, yielding a node. The node parameter is xdm:Node. It is not identified with the constructor."@en ;
+    rdfs:label "computed-namespace-ok Event-B coverage"@en .
+
+xquery31:Behavior-computed-namespace-fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:ComputedNamespaceConstructor ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ComputedNamespaceBuild_flag.bum" ;
+    ebcov:rodinElement "construct_fail" ;
+    ebcov:refines "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "failedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedNamespaceConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the computed namespace constructor yields a node or fails, failing. Failure sets the flag and does not take a node parameter."@en ;
+    rdfs:label "computed-namespace-fail Event-B coverage"@en .
+
+xquery31:Behavior-computed-namespace-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.7" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:ComputedNamespaceConstructor ;
+    ebcov:rodinComponent "ComputedNamespaceBuild_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedNamespaceConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: phase=failed exactly when failedFlag is TRUE. The gluing invariant links the retained phase to the new flag."@en ;
+    rdfs:label "computed-namespace-glue Event-B coverage"@en .
+
+xquery31:Behavior-validate-expr-constructor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.21" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:ValidateExpression ;
+    ebcov:rodinComponent "ValidateExpr.buc" ;
+    ebcov:rodinElement "Constructor" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ValidateExpression; carrier: https://hiltonroscoe.com/ns/gufo/xquery#ValidateExpression; class: Transition; claim: carrier set of the constructor. The constructor stays distinct from xdm:Node."@en ;
+    rdfs:label "validate-expr-constructor Event-B coverage"@en .
+
+xquery31:Behavior-validate-expr-node a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.21" ;
+    ebcov:status "context" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ValidateExpr.buc" ;
+    ebcov:rodinElement "Node" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ValidateExpression; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: carrier set of the built node. One Node set. The machine does not split xdm:Node by node kind."@en ;
+    rdfs:label "validate-expr-node Event-B coverage"@en .
+
+xquery31:Behavior-validate-expr-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.21" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ValidateExpr.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ValidateExpression; carrier: none; class: Transition; claim: phase pending, built, or failed. Phase is machine state."@en ;
+    rdfs:label "validate-expr-phase Event-B coverage"@en .
+
+xquery31:Behavior-validate-expr-validate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.21" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:ValidateExpression ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ValidateExprApply.bum" ;
+    ebcov:rodinElement "validate" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:action "phase:∈{built,failed}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ValidateExpression; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the validate expression yields a node or fails. The step is enabled while pending and ends built or failed."@en ;
+    rdfs:label "validate-expr-validate Event-B coverage"@en .
+
+xquery31:Behavior-validate-expr-ok a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.21" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:ValidateExpression ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ValidateExprApply_flag.bum" ;
+    ebcov:rodinElement "validate_ok" ;
+    ebcov:refines "validate" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:guard "node∈Node" ;
+    ebcov:action "phase ≔ built" ;
+    ebcov:action "failedFlag ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ValidateExpression; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the validate expression yields a node or fails, yielding a node. The node parameter is xdm:Node. It is not identified with the constructor."@en ;
+    rdfs:label "validate-expr-ok Event-B coverage"@en .
+
+xquery31:Behavior-validate-expr-fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.21" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:ValidateExpression ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "ValidateExprApply_flag.bum" ;
+    ebcov:rodinElement "validate_fail" ;
+    ebcov:refines "validate" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "ctor∈Constructor" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "failedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ValidateExpression; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the validate expression yields a node or fails, failing. Failure sets the flag and does not take a node parameter."@en ;
+    rdfs:label "validate-expr-fail Event-B coverage"@en .
+
+xquery31:Behavior-validate-expr-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.21" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:ValidateExpression ;
+    ebcov:rodinComponent "ValidateExprApply_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ValidateExpression; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: phase=failed exactly when failedFlag is TRUE. The gluing invariant links the retained phase to the new flag."@en ;
+    rdfs:label "validate-expr-glue Event-B coverage"@en .
+
+xquery31:Behavior-element-namespace-declaration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:DefaultNamespaceDeclaration ;
+    ebcov:rodinComponent "ElementNamespace.buc" ;
+    ebcov:rodinElement "Declaration" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; class: Transition; claim: carrier set of the declaration. The declaration stays distinct from the default element namespace."@en ;
+    rdfs:label "element-namespace-declaration Event-B coverage"@en .
+
+xquery31:Behavior-element-namespace-uri a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ElementNamespace.buc" ;
+    ebcov:rodinElement "Uri" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: none; class: Transition; claim: URI machine state. Uri is not an OWL enumeration. none is one element, not a closed list of URIs."@en ;
+    rdfs:label "element-namespace-uri Event-B coverage"@en .
+
+xquery31:Behavior-element-namespace-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ElementNamespace.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: none; class: Transition; claim: phase pending or chosen. Phase is machine state."@en ;
+    rdfs:label "element-namespace-phase Event-B coverage"@en .
+
+xquery31:Behavior-element-namespace-apply a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:DefaultNamespaceDeclaration ;
+    ebcov:rodinComponent "ElementNamespaceApply.bum" ;
+    ebcov:rodinElement "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:guard "uri∈Uri" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "ns ≔ uri" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: none; class: Transition; claim: the default element namespace becomes the declared URI. The declaration assigns the default element namespace URI."@en ;
+    rdfs:label "element-namespace-apply Event-B coverage"@en .
+
+xquery31:Behavior-element-namespace-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:DefaultNamespaceDeclaration ;
+    ebcov:rodinComponent "ElementNamespaceApply_flag.bum" ;
+    ebcov:rodinElement "apply_flag" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:guard "uri∈Uri" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "ns ≔ uri" ;
+    ebcov:action "applied ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: none; class: Transition; claim: the default element namespace becomes the declared URI. The concrete event adds the applied flag and keeps the URI assignment."@en ;
+    rdfs:label "element-namespace-flag Event-B coverage"@en .
+
+xquery31:Behavior-element-namespace-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:DefaultNamespaceDeclaration ;
+    ebcov:rodinComponent "ElementNamespaceApply_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: none; class: Transition; claim: phase=chosen exactly when applied is TRUE. The gluing invariant links the retained phase to the new flag."@en ;
+    rdfs:label "element-namespace-glue Event-B coverage"@en .
+
+xquery31:Behavior-element-namespace-absent-declaration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:DefaultNamespaceDeclaration ;
+    ebcov:rodinComponent "ElementNamespaceAbsent.buc" ;
+    ebcov:rodinElement "Declaration" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; class: Transition; claim: carrier set of the declaration. The declaration stays distinct from the default element namespace."@en ;
+    rdfs:label "element-namespace-absent-declaration Event-B coverage"@en .
+
+xquery31:Behavior-element-namespace-absent-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ElementNamespaceAbsent.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: none; class: Transition; claim: phase pending or absent. Phase is machine state. There is no OWL enumeration of namespace URIs."@en ;
+    rdfs:label "element-namespace-absent-phase Event-B coverage"@en .
+
+xquery31:Behavior-element-namespace-absent-apply a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:DefaultNamespaceDeclaration ;
+    ebcov:rodinComponent "ElementNamespaceAbsentApply.bum" ;
+    ebcov:rodinElement "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ absent" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: none; class: Transition; claim: the default element namespace becomes absent. A zero-length default element namespace declaration ends with the component absent."@en ;
+    rdfs:label "element-namespace-absent-apply Event-B coverage"@en .
+
+xquery31:Behavior-element-namespace-absent-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:DefaultNamespaceDeclaration ;
+    ebcov:rodinComponent "ElementNamespaceAbsentApply_flag.bum" ;
+    ebcov:rodinElement "apply_flag" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ absent" ;
+    ebcov:action "cleared ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: none; class: Transition; claim: the default element namespace becomes absent. The concrete event adds the cleared flag."@en ;
+    rdfs:label "element-namespace-absent-flag Event-B coverage"@en .
+
+xquery31:Behavior-element-namespace-absent-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:DefaultNamespaceDeclaration ;
+    ebcov:rodinComponent "ElementNamespaceAbsentApply_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: none; class: Transition; claim: phase=absent exactly when cleared is TRUE. The gluing invariant links the retained phase to the new flag."@en ;
+    rdfs:label "element-namespace-absent-glue Event-B coverage"@en .
+
+xquery31:Behavior-function-namespace-declaration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:DefaultNamespaceDeclaration ;
+    ebcov:rodinComponent "FunctionNamespace.buc" ;
+    ebcov:rodinElement "Declaration" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; class: Transition; claim: carrier set of the declaration. The declaration stays distinct from the default function namespace."@en ;
+    rdfs:label "function-namespace-declaration Event-B coverage"@en .
+
+xquery31:Behavior-function-namespace-uri a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "FunctionNamespace.buc" ;
+    ebcov:rodinElement "Uri" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: none; class: Transition; claim: URI machine state. Uri is not an OWL enumeration. none is one element, not a closed list of URIs."@en ;
+    rdfs:label "function-namespace-uri Event-B coverage"@en .
+
+xquery31:Behavior-function-namespace-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "FunctionNamespace.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: none; class: Transition; claim: phase pending or chosen. Phase is machine state."@en ;
+    rdfs:label "function-namespace-phase Event-B coverage"@en .
+
+xquery31:Behavior-function-namespace-apply a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:DefaultNamespaceDeclaration ;
+    ebcov:rodinComponent "FunctionNamespaceApply.bum" ;
+    ebcov:rodinElement "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:guard "uri∈Uri" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "ns ≔ uri" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: none; class: Transition; claim: the default function namespace becomes the declared URI. The declaration assigns the default function namespace URI."@en ;
+    rdfs:label "function-namespace-apply Event-B coverage"@en .
+
+xquery31:Behavior-function-namespace-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:DefaultNamespaceDeclaration ;
+    ebcov:rodinComponent "FunctionNamespaceApply_flag.bum" ;
+    ebcov:rodinElement "apply_flag" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:guard "uri∈Uri" ;
+    ebcov:action "phase ≔ chosen" ;
+    ebcov:action "ns ≔ uri" ;
+    ebcov:action "applied ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: none; class: Transition; claim: the default function namespace becomes the declared URI. The concrete event adds the applied flag and keeps the URI assignment."@en ;
+    rdfs:label "function-namespace-flag Event-B coverage"@en .
+
+xquery31:Behavior-function-namespace-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:DefaultNamespaceDeclaration ;
+    ebcov:rodinComponent "FunctionNamespaceApply_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: none; class: Transition; claim: phase=chosen exactly when applied is TRUE. The gluing invariant links the retained phase to the new flag."@en ;
+    rdfs:label "function-namespace-glue Event-B coverage"@en .
+
+xquery31:Behavior-function-namespace-absent-declaration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "context" ;
+    ebcov:subject xquery31:DefaultNamespaceDeclaration ;
+    ebcov:rodinComponent "FunctionNamespaceAbsent.buc" ;
+    ebcov:rodinElement "Declaration" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; class: Transition; claim: carrier set of the declaration. The declaration stays distinct from the default function namespace."@en ;
+    rdfs:label "function-namespace-absent-declaration Event-B coverage"@en .
+
+xquery31:Behavior-function-namespace-absent-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "FunctionNamespaceAbsent.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: none; class: Transition; claim: phase pending or absent. Phase is machine state. There is no OWL enumeration of namespace URIs."@en ;
+    rdfs:label "function-namespace-absent-phase Event-B coverage"@en .
+
+xquery31:Behavior-function-namespace-absent-apply a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "machine" ;
+    ebcov:subject xquery31:DefaultNamespaceDeclaration ;
+    ebcov:rodinComponent "FunctionNamespaceAbsentApply.bum" ;
+    ebcov:rodinElement "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ absent" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: none; class: Transition; claim: the default function namespace becomes absent. A zero-length default function namespace declaration ends with the component absent."@en ;
+    rdfs:label "function-namespace-absent-apply Event-B coverage"@en .
+
+xquery31:Behavior-function-namespace-absent-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:DefaultNamespaceDeclaration ;
+    ebcov:rodinComponent "FunctionNamespaceAbsentApply_flag.bum" ;
+    ebcov:rodinElement "apply_flag" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "decl∈Declaration" ;
+    ebcov:action "phase ≔ absent" ;
+    ebcov:action "cleared ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: none; class: Transition; claim: the default function namespace becomes absent. The concrete event adds the cleared flag."@en ;
+    rdfs:label "function-namespace-absent-flag Event-B coverage"@en .
+
+xquery31:Behavior-function-namespace-absent-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xquery31:DefaultNamespaceDeclaration ;
+    ebcov:rodinComponent "FunctionNamespaceAbsentApply_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: none; class: Transition; claim: phase=absent exactly when cleared is TRUE. The gluing invariant links the retained phase to the new flag."@en ;
+    rdfs:label "function-namespace-absent-glue Event-B coverage"@en .
+
+xquery31:Behavior-reject-boundary-card a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:BoundarySpaceDeclaration ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#BoundarySpaceDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#BoundarySpacePolicy; class: Transition; claim: a second boundary-space declaration. EventBText rejects it: not Event-B text at '>' in card(decls)>1. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-boundary-card Event-B coverage"@en .
+
+xquery31:Behavior-reject-collation-card a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:DefaultCollationDeclaration ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultCollationDeclaration; carrier: none; class: Transition; claim: a second default collation declaration. EventBText rejects it: not Event-B text at '>' in card(decls)>1. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-collation-card Event-B coverage"@en .
+
+xquery31:Behavior-reject-collation-resolve a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:DefaultCollationDeclaration ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultCollationDeclaration; carrier: none; class: Transition; claim: the collation URI after resolution. EventBText rejects collation ≔ resolve(literal): has unknown operator resolve. The sentence is recorded. It is not a flag and it is not an action of a machine. Relative URI resolution stays the XPath 3.1 machine and is not restated."@en ;
+    rdfs:label "reject-collation-resolve Event-B coverage"@en .
+
+xquery31:Behavior-reject-base-card a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:BaseUriDeclaration ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#BaseUriDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xpath31#StaticBaseUri; class: Transition; claim: a second base URI declaration. EventBText rejects it: not Event-B text at '>' in card(decls)>1. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-base-card Event-B coverage"@en .
+
+xquery31:Behavior-reject-base-resolve a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:BaseUriDeclaration ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#BaseUriDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xpath31#StaticBaseUri; class: Transition; claim: an absolute static base URI after resolution. EventBText rejects base ≔ resolve(literal): has unknown operator resolve. The sentence is recorded. It is not a flag and it is not an action of a machine. Relative URI resolution stays the XPath 3.1 machine and is not restated."@en ;
+    rdfs:label "reject-base-resolve Event-B coverage"@en .
+
+xquery31:Behavior-reject-base-unresolved a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.5" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:BaseUriDeclaration ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#BaseUriDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xpath31#StaticBaseUri; class: Undetermined; claim: unresolved. A relative or absent base URI may differ between analysis and evaluation, and the default is implementation-defined, so the clause names no single after-state."@en ;
+    rdfs:label "reject-base-unresolved Event-B coverage"@en .
+
+xquery31:Behavior-reject-construction-card a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.6" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:ConstructionDeclaration ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ConstructionDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#ConstructionMode; class: Transition; claim: a second construction declaration. EventBText rejects it: not Event-B text at '>' in card(decls)>1. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-construction-card Event-B coverage"@en .
+
+xquery31:Behavior-reject-ordering-card a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:OrderingModeDeclaration ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OrderingModeDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#OrderingMode; class: Transition; claim: a second ordering-mode declaration. EventBText rejects it: not Event-B text at '>' in card(decls)>1. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-ordering-card Event-B coverage"@en .
+
+xquery31:Behavior-reject-empty-card a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.8" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:EmptyOrderDeclaration ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#EmptyOrderDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#EmptyOrderMode; class: Transition; claim: a second empty-order declaration. EventBText rejects it: not Event-B text at '>' in card(decls)>1. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-empty-card Event-B coverage"@en .
+
+xquery31:Behavior-reject-copy-card a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.9" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:CopyNamespacesDeclaration ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#CopyNamespacesDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xquery#CopyNamespacesMode; class: Transition; claim: a second copy-namespaces declaration. EventBText rejects it: not Event-B text at '>' in card(decls)>1. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-copy-card Event-B coverage"@en .
+
+xquery31:Behavior-reject-decimal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.10" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:DecimalFormatDeclaration ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DecimalFormatDeclaration; carrier: none; class: Transition; claim: the decimal-format pictures. EventBText rejects decimal ≔ picture(literal): has unknown operator picture. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-decimal Event-B coverage"@en .
+
+xquery31:Behavior-reject-decimal-card a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.10" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:DecimalFormatDeclaration ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DecimalFormatDeclaration; carrier: none; class: Transition; claim: a second decimal format of the same name. EventBText rejects it: not Event-B text at '>' in card(decls)>1. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-decimal-card Event-B coverage"@en .
+
+xquery31:Behavior-reject-namespace-card a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:DefaultNamespaceDeclaration ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: none; class: Transition; claim: a second default namespace declaration of one kind. EventBText rejects it: not Event-B text at '>' in card(decls)>1. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-namespace-card Event-B coverage"@en .
+
+xquery31:Behavior-reject-namespace-xml a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.14" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:DefaultNamespaceDeclaration ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DefaultNamespaceDeclaration; carrier: none; class: Transition; claim: the namespace URI is the xml or xmlns URI. EventBText rejects it: not Event-B text at '¬' in ¬(uri=xmlNs). The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-namespace-xml Event-B coverage"@en .
+
+xquery31:Behavior-reject-context-card a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.17" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:ContextItemDeclaration ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ContextItemDeclaration; carrier: none; class: Transition; claim: a second context-item declaration. EventBText rejects it: not Event-B text at '>' in card(decls)>1. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-context-card Event-B coverage"@en .
+
+xquery31:Behavior-reject-context-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.17" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:ContextItemDeclaration ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ContextItemDeclaration; carrier: none; class: Transition; claim: the initial context item is the value of the initializing expression. EventBText rejects focus ≔ value(expr): has unknown operator value. The sentence is recorded. It is not a flag and it is not an action of a machine. The XPath context-item yield is not restated."@en ;
+    rdfs:label "reject-context-value Event-B coverage"@en .
+
+xquery31:Behavior-reject-variable-env a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.16" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:VariableDeclaration ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#VariableDeclaration; carrier: none; class: Transition; claim: the in-scope variables gain a binding. EventBText rejects it: not Event-B text at '∪' in env ≔ env ∪ {binding}. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-variable-env Event-B coverage"@en .
+
+xquery31:Behavior-reject-module-names a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:ModuleDeclaration ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ModuleDeclaration; carrier: none; class: Transition; claim: the statically known namespaces gain the module prefix. EventBText rejects it: not Event-B text at '∪' in names ≔ names ∪ {qname}. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-module-names Event-B coverage"@en .
+
+xquery31:Behavior-reject-prefix-names a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.13" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:NamespaceDeclaration ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#NamespaceDeclaration; carrier: none; class: Transition; claim: the statically known namespaces gain the prefix. EventBText rejects it: not Event-B text at '∪' in names ≔ names ∪ {qname}. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-prefix-names Event-B coverage"@en .
+
+xquery31:Behavior-reject-import-card a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.12.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:ModuleImport ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ModuleImport; carrier: none; class: Transition; claim: the same target namespace is imported twice. EventBText rejects it: not Event-B text at '>' in card(decls)>1. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-import-card Event-B coverage"@en .
+
+xquery31:Behavior-reject-import-once a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.12.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: each library module is imported once. EventBText rejects it: not Event-B text at '∪' in imported ≔ imported ∪ {module}. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-import-once Event-B coverage"@en .
+
+xquery31:Behavior-reject-for-each a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:ForClause ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ForClause; carrier: none; class: Transition; claim: each item of the binding sequence. EventBText rejects it: not Event-B text at '∀' in ∀item·item∈seq⇒bound(item). The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-for-each Event-B coverage"@en .
+
+xquery31:Behavior-reject-for-stream a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:ForClause ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ForClause; carrier: none; class: Transition; claim: the tuple stream after a for clause. EventBText rejects it: not Event-B text at '⌢' in stream ≔ left ⌢ right. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-for-stream Event-B coverage"@en .
+
+xquery31:Behavior-reject-for-empty a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:ForClause ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ForClause; carrier: none; class: Transition; claim: an empty binding sequence contributes no tuple. EventBText rejects it: not Event-B text at '0' in length=0. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-for-empty Event-B coverage"@en .
+
+xquery31:Behavior-reject-let-stream a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:LetClause ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#LetClause; carrier: none; class: Transition; claim: the tuple stream after a let clause. EventBText rejects it: not Event-B text at '⌢' in stream ≔ left ⌢ right. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-let-stream Event-B coverage"@en .
+
+xquery31:Behavior-reject-window-stream a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.4.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:WindowClause ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#WindowClause; carrier: none; class: Transition; claim: the tuple stream after a window clause. EventBText rejects it: not Event-B text at '⌢' in stream ≔ left ⌢ right. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-window-stream Event-B coverage"@en .
+
+xquery31:Behavior-reject-where a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.5" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:WhereClause ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#WhereClause; carrier: none; class: Transition; claim: the tuples that satisfy the condition. EventBText rejects it: not Event-B text at '|' in kept ≔ {item | truth(item)=TRUE}. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-where Event-B coverage"@en .
+
+xquery31:Behavior-reject-count a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.6" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:CountClause ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#CountClause; carrier: none; class: Transition; claim: the position of the next tuple. EventBText rejects it: not Event-B text at '+' in n ≔ n+1. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-count Event-B coverage"@en .
+
+xquery31:Behavior-reject-group a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.7" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:GroupByClause ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#GroupByClause; carrier: none; class: Transition; claim: the groups gain a key. EventBText rejects it: not Event-B text at '∪' in groups ≔ groups ∪ {key}. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-group Event-B coverage"@en .
+
+xquery31:Behavior-reject-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.8" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:OrderByClause ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#OrderByClause; carrier: none; class: Transition; claim: the tuple stream in order-by order. EventBText rejects stream ≔ reorder(stream): has unknown operator reorder. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-order Event-B coverage"@en .
+
+xquery31:Behavior-reject-return a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.9" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:ReturnClause ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ReturnClause; carrier: none; class: Transition; claim: the concatenated return sequence. EventBText rejects it: not Event-B text at '⌢' in result ≔ left ⌢ right. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-return Event-B coverage"@en .
+
+xquery31:Behavior-reject-string-concat a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:StringConstructor ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#StringConstructor; carrier: none; class: Transition; claim: the interpolated string after concatenation. EventBText rejects it: not Event-B text at '⌢' in result ≔ left ⌢ right. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-string-concat Event-B coverage"@en .
+
+xquery31:Behavior-reject-string-join a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:StringConstructor ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#StringConstructor; carrier: none; class: Transition; claim: the interpolated string after string-join. EventBText rejects it: not Event-B text at '-' in result ≔ string-join(parts). The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-string-join Event-B coverage"@en .
+
+xquery31:Behavior-reject-switch-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.15" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:SwitchExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#SwitchExpression; carrier: none; class: Transition; claim: the value of the effective case. EventBText rejects result ≔ value(effective): has unknown operator value. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-switch-value Event-B coverage"@en .
+
+xquery31:Behavior-reject-switch-length a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.15" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:SwitchExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#SwitchExpression; carrier: none; class: Transition; claim: the atomized operand has one item. EventBText rejects it: not Event-B text at '>' in length>1. The sentence is recorded. It is not a flag and it is not an action of a machine. The XPath type error stays in that ontology and is not restated."@en ;
+    rdfs:label "reject-switch-length Event-B coverage"@en .
+
+xquery31:Behavior-reject-typeswitch-env a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.18.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:TypeswitchExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#TypeswitchExpression; carrier: none; class: Transition; claim: the case variable is bound. EventBText rejects it: not Event-B text at '∪' in env ≔ env ∪ {binding}. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-typeswitch-env Event-B coverage"@en .
+
+xquery31:Behavior-reject-attrs a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.1.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:DirectElementConstructor ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DirectElementConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the constructed element gains an attribute. EventBText rejects it: not Event-B text at '∪' in attrs ≔ attrs ∪ {attr}. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-attrs Event-B coverage"@en .
+
+xquery31:Behavior-reject-ns-attr a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.1.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:DirectElementConstructor ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DirectElementConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the constructed element gains a namespace binding. EventBText rejects it: not Event-B text at '∪' in ns ≔ ns ∪ {binding}. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-ns-attr Event-B coverage"@en .
+
+xquery31:Behavior-reject-content a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.1.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:DirectElementConstructor ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DirectElementConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: constructor content after concatenation. EventBText rejects it: not Event-B text at '⌢' in content ≔ left ⌢ right. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-content Event-B coverage"@en .
+
+xquery31:Behavior-reject-enclosed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.1.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:DirectElementConstructor ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DirectElementConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: enclosed content after the literal content. EventBText rejects it: not Event-B text at '⌢' in content ≔ enclosed ⌢ literal. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-enclosed Event-B coverage"@en .
+
+xquery31:Behavior-reject-expand a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.1.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:DirectElementConstructor ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DirectElementConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the expanded QName becomes the node name. EventBText rejects name ≔ expand(qname): has unknown operator expand. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-expand Event-B coverage"@en .
+
+xquery31:Behavior-reject-strip a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.1.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:DirectElementConstructor ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DirectElementConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xquery#BoundarySpacePolicy; class: Transition; claim: boundary whitespace is deleted. EventBText rejects text ≔ strip(text): has unknown operator strip. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-strip Event-B coverage"@en .
+
+xquery31:Behavior-reject-computed-expand a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:ComputedElementConstructor ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedElementConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the expanded QName becomes the element name. EventBText rejects name ≔ expand(qname): has unknown operator expand. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-computed-expand Event-B coverage"@en .
+
+xquery31:Behavior-reject-computed-content a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:ComputedElementConstructor ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedElementConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: computed element content after concatenation. EventBText rejects it: not Event-B text at '⌢' in content ≔ left ⌢ right. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-computed-content Event-B coverage"@en .
+
+xquery31:Behavior-reject-attribute-expand a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:ComputedAttributeConstructor ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ComputedAttributeConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the expanded QName becomes the attribute name. EventBText rejects name ≔ expand(qname): has unknown operator expand. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-attribute-expand Event-B coverage"@en .
+
+xquery31:Behavior-reject-document-content a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:DocumentNodeConstructor ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#DocumentNodeConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: document content after concatenation. EventBText rejects it: not Event-B text at '⌢' in content ≔ left ⌢ right. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-document-content Event-B coverage"@en .
+
+xquery31:Behavior-reject-text-join a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.3.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:TextNodeConstructor ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#TextNodeConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the text node string value. EventBText rejects it: not Event-B text at '-' in result ≔ string-join(parts). The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-text-join Event-B coverage"@en .
+
+xquery31:Behavior-reject-inscope-ns a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the in-scope namespaces gain a binding. EventBText rejects it: not Event-B text at '∪' in ns ≔ ns ∪ {binding}. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-inscope-ns Event-B coverage"@en .
+
+xquery31:Behavior-reject-query-result a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:QueryRun ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#QueryRun; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: Transition; claim: the query result after concatenation. EventBText rejects it: not Event-B text at '⌢' in result ≔ left ⌢ right. The sentence is recorded. It is not a flag and it is not an action of a machine. hasQueryResult stays the functional link. The run event stays the query-processing machine."@en ;
+    rdfs:label "reject-query-result Event-B coverage"@en .
+
+xquery31:Behavior-reject-validate-length a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.21" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:ValidateExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ValidateExpression; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: the operand is exactly one element or document node. EventBText rejects it: not Event-B text at '1' in length=1. The sentence is recorded. It is not a flag and it is not an action of a machine."@en ;
+    rdfs:label "reject-validate-length Event-B coverage"@en .
+
+xquery31:Behavior-unresolved-unordered a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:UnorderedExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#UnorderedExpression; carrier: https://hiltonroscoe.com/ns/gufo/xquery#OrderingMode; class: Undetermined; claim: unresolved. When unordered mode is in effect, the order of a node sequence is implementation-dependent, so that passage names no single after-state. The mode assignment itself is eventb/unordered-expr/."@en ;
+    rdfs:label "unresolved-unordered Event-B coverage"@en .
+
+xquery31:Behavior-unresolved-switch-errors a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.15" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:SwitchExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#SwitchExpression; carrier: none; class: Undetermined; claim: unresolved. An error in a case before the effective case may be raised and is not required, so the passage names no single after-state. The first matching case stays an order of co-existing clauses."@en ;
+    rdfs:label "unresolved-switch-errors Event-B coverage"@en .
+
+xquery31:Behavior-unresolved-typeswitch-errors a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.18.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:TypeswitchExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#TypeswitchExpression; carrier: none; class: Undetermined; claim: unresolved. An error before the effective case may be raised and is not required, so the passage names no single after-state. Sequence-type matching stays the XPath 3.1 sentence and is not restated."@en ;
+    rdfs:label "unresolved-typeswitch-errors Event-B coverage"@en .
+
+xquery31:Behavior-unresolved-version a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:VersionDeclaration ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#VersionDeclaration; carrier: none; class: Undetermined; claim: unresolved. A processor may accept or reject a version other than the modeled XQuery 3.1, so the clause names no single after-state."@en ;
+    rdfs:label "unresolved-version Event-B coverage"@en .
+
+xquery31:Behavior-unresolved-extension a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.22" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:ExtensionExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ExtensionExpression; carrier: none; class: Undetermined; claim: unresolved. Recognized pragma namespaces are implementation-defined, so the expression names no single after-state."@en ;
+    rdfs:label "unresolved-extension Event-B coverage"@en .
+
+xquery31:Behavior-unresolved-modules a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.12.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:ModuleImport ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ModuleImport; carrier: none; class: Undetermined; claim: unresolved. The set of library modules available at a target namespace is implementation-defined, so the import names no single after-state."@en ;
+    rdfs:label "unresolved-modules Event-B coverage"@en .
+
+xquery31:Behavior-unresolved-location a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.12.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A location hint is implementation-dependent, so the hint names no single module."@en ;
+    rdfs:label "unresolved-location Event-B coverage"@en .
+
+xquery31:Behavior-unresolved-schema-edition a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The schema edition used to build an instance is implementation-defined between the cited structures editions, so the clause names no single after-state."@en ;
+    rdfs:label "unresolved-schema-edition Event-B coverage"@en .
+
+xquery31:Behavior-unresolved-optimizer a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. An optimizer may raise a dynamic error early or leave it unraised when the value is not needed, so the clause names no single after-state."@en ;
+    rdfs:label "unresolved-optimizer Event-B coverage"@en .
+
+xquery31:Behavior-unresolved-external-fn a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.18" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:FunctionDeclaration ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#FunctionDeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xdm#FunctionItem; class: Undetermined; claim: unresolved. An external function implementation is implementation-defined, so the declaration names no single function body."@en ;
+    rdfs:label "unresolved-external-fn Event-B coverage"@en .
+
+xquery31:Behavior-unresolved-appendix-d a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "D" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Each implementation-defined item in the appendix is a choice the recommendation does not decide."@en ;
+    rdfs:label "unresolved-appendix-d Event-B coverage"@en .
+
+xquery31:Behavior-unresolved-xml-edition a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.2.3.1" ;
+    ebcov:clauseNumber "A.2.3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. End-of-line handling follows an implementation-defined XML edition, so the clause names no single after-state."@en ;
+    rdfs:label "unresolved-xml-edition Event-B coverage"@en .
+
+xquery31:Behavior-unresolved-for-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:ForClause ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#ForClause; carrier: none; class: Undetermined; claim: unresolved. In unordered mode the order of tuples from a for clause is implementation-dependent, so that passage names no single order. Ordered mode preserving the binding order is the rejected stream formula."@en ;
+    rdfs:label "unresolved-for-order Event-B coverage"@en .
+
+xquery31:Behavior-not-imported-schema a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.11" ;
+    ebcov:clauseNumber "3.21" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:SchemaImport ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#SchemaImport; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsd11-structures#. In-scope schema definitions and the type annotations of a validated node are schema classes. https://hiltonroscoe.com/ns/gufo/xsd11-structures# is not imported, and this repository does not add that import."@en ;
+    rdfs:label "not-imported-schema Event-B coverage"@en .
+
+xquery31:Behavior-not-imported-schema-edition a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsd11-structures#. No schema type is declared in this namespace. https://hiltonroscoe.com/ns/gufo/xsd11-structures# is not imported."@en ;
+    rdfs:label "not-imported-schema-edition Event-B coverage"@en .
+
+xquery31:Behavior-not-imported-serialization a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.4" ;
+    ebcov:clauseNumber "5.2.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/serialization#. Serialization parameters, output methods, and a serialization error are not imported. This repository does not restate them and does not add that import."@en ;
+    rdfs:label "not-imported-serialization Event-B coverage"@en .
+
+xquery31:Behavior-not-imported-functions-switch a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.15" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xquery31:SwitchExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xquery#SwitchExpression; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath-functions#. Case comparison by deep-equal is a function of https://hiltonroscoe.com/ns/gufo/xpath-functions#, which is not imported."@en ;
+    rdfs:label "not-imported-functions-switch Event-B coverage"@en .
+
+xquery31:Behavior-not-imported-functions-ebv a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4.3" ;
+    ebcov:clauseNumber "3.14" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath-functions#. The effective boolean value is a procedure of https://hiltonroscoe.com/ns/gufo/xpath-functions#, which is not imported."@en ;
+    rdfs:label "not-imported-functions-ebv Event-B coverage"@en .
+
+xquery31:Behavior-not-imported-functions-ctors a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.18.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath-functions#. Constructor functions stay with https://hiltonroscoe.com/ns/gufo/xpath-functions#, which is not imported. A call stays xpath31:FunctionCall and is not restated."@en ;
+    rdfs:label "not-imported-functions-ctors Event-B coverage"@en .
+
+xquery31:Behavior-not-imported-functions-ops a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "B.1" ;
+    ebcov:clauseNumber "B.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath-functions#. Type promotion and operator tables stay with https://hiltonroscoe.com/ns/gufo/xpath-functions#, which is not imported."@en ;
+    rdfs:label "not-imported-functions-ops Event-B coverage"@en .
+
+xquery31:Behavior-not-imported-unordered-fn a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath-functions#. fn:unordered stays with https://hiltonroscoe.com/ns/gufo/xpath-functions#, which is not imported. The ordered and unordered expressions are the machines in this repository."@en ;
+    rdfs:label "not-imported-unordered-fn Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-infoset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:InfosetConstruction ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xdm#InfosetConstruction; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: not restated. Construction of an instance is the XDM infoset-construction machine. This repository does not restate it."@en ;
+    rdfs:label "not-restated-infoset Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-typeswitch-match a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.18.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:SequenceType ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#SequenceType; carrier: none; class: Transition; claim: not restated. Sequence-type matching is the XPath 3.1 sentence, including the rejected item-by-item formula in that repository. This repository does not restate it."@en ;
+    rdfs:label "not-restated-typeswitch-match Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-document-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Shape; claim: order of nodes in document order. Document order of co-existing nodes stays a shape. The XDM precedes relation is not restated."@en ;
+    rdfs:label "not-restated-document-order Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-0 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:Atomization ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#Atomization; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:Atomization. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-0 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4.5" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:UriLiteral ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#UriLiteral; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:UriLiteral. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-1 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4.6" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:RelativeUriResolution ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#RelativeUriResolution; carrier: https://hiltonroscoe.com/ns/gufo/xpath31#StaticBaseUri; class: Transition; claim: not restated. The clause is addressed by xpath31:RelativeUriResolution, xpath31:StaticBaseUri. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-2 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:SequenceType ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#SequenceType; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:SequenceType. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-3 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:Literal ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#Literal; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:Literal. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-4 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:VariableReference ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#VariableReference; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:VariableReference. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-5 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:ContextItemExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#ContextItemExpression; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:ContextItemExpression. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-6 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-7 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.5.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:FunctionCall ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#FunctionCall; carrier: https://hiltonroscoe.com/ns/gufo/xpath31#DynamicFunctionCall; class: Transition; claim: not restated. The clause is addressed by xpath31:FunctionCall, xpath31:DynamicFunctionCall. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-7 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-8 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.6" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:NamedFunctionReference ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#NamedFunctionReference; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:NamedFunctionReference. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-8 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-9 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.7" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:InlineFunctionExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#InlineFunctionExpression; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:InlineFunctionExpression. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-9 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-10 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1.8" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:EnclosedExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#EnclosedExpression; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:EnclosedExpression. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-10 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-11 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.1.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:MapConstructor ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#MapConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#MapItem; class: Transition; claim: not restated. The clause is addressed by xpath31:MapConstructor, xdm:MapItem. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-11 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-12 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.2.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:ArrayConstructor ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#ArrayConstructor; carrier: https://hiltonroscoe.com/ns/gufo/xdm#ArrayItem; class: Transition; claim: not restated. The clause is addressed by xpath31:ArrayConstructor, xdm:ArrayItem. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-12 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-13 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11.3.1" ;
+    ebcov:clauseNumber "3.11.3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:LookupExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#LookupExpression; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:LookupExpression. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-13 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-14 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.16" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:QuantifiedExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#QuantifiedExpression; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:QuantifiedExpression. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-14 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-15 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.18.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:InstanceOfExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#InstanceOfExpression; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:InstanceOfExpression. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-15 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-16 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.18.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:CastExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#CastExpression; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:CastExpression. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-16 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-17 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.18.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:CastableExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#CastableExpression; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:CastableExpression. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-17 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-18 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.18.6" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:TreatExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#TreatExpression; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:TreatExpression. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-18 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-19 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.19" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:SimpleMapExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#SimpleMapExpression; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:SimpleMapExpression. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-19 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-20 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:FilterExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#FilterExpression; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:FilterExpression. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-20 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-21 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:DynamicFunctionCall ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#DynamicFunctionCall; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:DynamicFunctionCall. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-21 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-22 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.20" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:ArrowExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#ArrowExpression; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:ArrowExpression. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-22 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-23 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.1.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:PathExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#PathExpression; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:PathExpression. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-23 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-24 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.2.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:Axis ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#Axis; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:Axis. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-24 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-25 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.2.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:NodeTest ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#NodeTest; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:NodeTest. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-25 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-26 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:Predicate ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#Predicate; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:Predicate. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-26 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-27 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:SequenceExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#SequenceExpression; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: Transition; claim: not restated. The clause is addressed by xpath31:SequenceExpression, xdm:Sequence. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-27 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-28 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:NodeCombination ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#NodeCombination; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:NodeCombination. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-28 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-29 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.5" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:ArithmeticExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#ArithmeticExpression; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:ArithmeticExpression. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-29 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-30 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.6" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:StringConcatenationExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#StringConcatenationExpression; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:StringConcatenationExpression. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-30 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-31 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:ValueComparison ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#ValueComparison; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:ValueComparison. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-31 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-32 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:GeneralComparison ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#GeneralComparison; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:GeneralComparison. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-32 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-33 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:NodeComparison ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#NodeComparison; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:NodeComparison. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-33 Event-B coverage"@en .
+
+xquery31:Behavior-not-restated-34 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.8" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath31:LogicalExpression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath31#LogicalExpression; carrier: none; class: Transition; claim: not restated. The clause is addressed by xpath31:LogicalExpression. The machine or the recorded rejection stays in that repository. XPath 3.1 main is 7c2b479e04bf8927ba017f2eb94a06944399ba9c. This repository does not restate it."@en ;
+    rdfs:label "not-restated-34 Event-B coverage"@en .

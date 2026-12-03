@@ -1,0 +1,14 @@
+context FunctionNamespaceAbsent /* A zero-length default function namespace declaration. The declaration stays distinct from the component. */
+
+sets
+  Declaration /* Individuals of xquery31:DefaultNamespaceDeclaration. */
+  Phase /* Machine state pending or absent. Not an OWL enumeration. */
+
+constants
+  pending
+  absent
+
+axioms
+  @phases partition(Phase,{pending},{absent}) /* The two phases are distinct and exhaust Phase. */
+
+end

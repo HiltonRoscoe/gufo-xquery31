@@ -30,7 +30,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Optional-feature guards refine query processing. Try/catch is its own
- * development. Every other manifest leaf is left in OWL.
+ * development. Obligation rows stay classifications. Later transitions are
+ * checked by {@link EventBClauseTest}.
  */
 class EventBBehaviorTest {
 

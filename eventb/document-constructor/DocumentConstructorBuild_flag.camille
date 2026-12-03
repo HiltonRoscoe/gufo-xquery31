@@ -1,0 +1,46 @@
+machine DocumentConstructorBuild_flag /* Concrete flag refinement. failedFlag is true exactly when phase is failed. The built node is a parameter, not the constructor. */
+
+refines DocumentConstructorBuild
+
+sees DocumentConstructor
+
+variables
+  phase /* Retained from the abstract machine. */
+  failedFlag /* Flag for a step that failed. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_failed failedFlag∈BOOL
+  @glue phase=failed⇔failedFlag=TRUE /* Failure is exactly the failed phase. */
+
+events
+  event INITIALISATION /* Pending, and not failed. */
+  then
+  @init_phase phase ≔ pending
+  @init_failed failedFlag ≔ FALSE
+  end
+
+  event construct_ok /* The step yields a node. */
+  refines construct
+  any ctor node
+  where
+  @grd_phase phase=pending
+  @grd_ctor ctor∈Constructor
+  @grd_node node∈Node
+  then
+  @act_phase phase ≔ built
+  @act_failed failedFlag ≔ FALSE
+  end
+
+  event construct_fail /* The step fails and yields no node. */
+  refines construct
+  any ctor
+  where
+  @grd_phase phase=pending
+  @grd_ctor ctor∈Constructor
+  then
+  @act_phase phase ≔ failed
+  @act_failed failedFlag ≔ TRUE
+  end
+
+end

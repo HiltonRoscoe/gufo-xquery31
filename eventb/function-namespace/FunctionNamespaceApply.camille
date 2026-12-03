@@ -1,0 +1,31 @@
+machine FunctionNamespaceApply /* The declaration sets the default function namespace to the given URI. */
+
+sees FunctionNamespace
+
+variables
+  phase /* pending before the declaration, chosen after it. */
+  ns /* The default function namespace URI. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_ns ns∈Uri
+
+events
+  event INITIALISATION /* No declaration has set the component. */
+  then
+  @init_phase phase ≔ pending
+  @init_ns ns ≔ none
+  end
+
+  event apply /* The default function namespace becomes the declared URI. */
+  any decl uri
+  where
+  @grd_phase phase=pending
+  @grd_decl decl∈Declaration
+  @grd_uri uri∈Uri
+  then
+  @act_phase phase ≔ chosen
+  @act_ns ns ≔ uri
+  end
+
+end

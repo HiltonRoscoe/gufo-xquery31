@@ -1,0 +1,30 @@
+machine EmptyOrderApply /* An empty-order declaration selects greatest or least. */
+
+sees EmptyOrder
+
+variables
+  phase /* pending before the declaration, chosen after it. */
+  policy /* The context component the declaration sets. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_policy policy∈Policy
+
+events
+  event INITIALISATION /* The component starts pending. The initial policy is one enumerated individual. */
+  then
+  @init_phase phase ≔ pending
+  @init_policy policy ≔ emptyGreatest
+  end
+
+  event apply /* Enabled while the choice is still pending. */
+  any decl
+  where
+  @grd_phase phase=pending
+  @grd_decl decl∈Declaration
+  then
+  @act_phase phase ≔ chosen
+  @act_policy policy:∈{emptyGreatest,emptyLeast}
+  end
+
+end

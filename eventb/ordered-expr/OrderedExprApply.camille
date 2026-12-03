@@ -1,0 +1,30 @@
+machine OrderedExprApply /* An ordered expression sets the ordering mode to ordered. */
+
+sees OrderedExpr
+
+variables
+  phase /* pending before the expression, set after it. */
+  mode /* The ordering mode in force for the content. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_mode mode∈Mode
+
+events
+  event INITIALISATION /* The expression has not yet set the mode. */
+  then
+  @init_phase phase ≔ pending
+  @init_mode mode ≔ unorderedOrdering
+  end
+
+  event apply /* Enabled while the expression has not yet set the mode. */
+  any expr
+  where
+  @grd_phase phase=pending
+  @grd_expr expr∈Expression
+  then
+  @act_phase phase ≔ ordered
+  @act_mode mode ≔ orderedOrdering
+  end
+
+end

@@ -1,0 +1,30 @@
+machine OrderingDeclarationApply /* An ordering-mode declaration selects ordered or unordered. */
+
+sees OrderingDeclaration
+
+variables
+  phase /* pending before the declaration, chosen after it. */
+  policy /* The context component the declaration sets. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_policy policy∈Policy
+
+events
+  event INITIALISATION /* The component starts pending. The initial policy is one enumerated individual. */
+  then
+  @init_phase phase ≔ pending
+  @init_policy policy ≔ orderedOrdering
+  end
+
+  event apply /* Enabled while the choice is still pending. */
+  any decl
+  where
+  @grd_phase phase=pending
+  @grd_decl decl∈Declaration
+  then
+  @act_phase phase ≔ chosen
+  @act_policy policy:∈{orderedOrdering,unorderedOrdering}
+  end
+
+end
