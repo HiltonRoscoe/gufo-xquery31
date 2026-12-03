@@ -1,0 +1,50 @@
+machine OrderingDeclarationApply_flag /* Concrete flag refinement. applied is true exactly when phase is chosen. */
+
+refines OrderingDeclarationApply
+
+sees OrderingDeclaration
+
+variables
+  phase /* Retained from the abstract machine. */
+  policy /* Retained from the abstract machine. */
+  applied /* Flag for a declaration that has selected a policy. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_policy policy∈Policy
+  @typing_applied applied∈BOOL
+  @glue phase=chosen⇔applied=TRUE /* A chosen policy is exactly an applied declaration. */
+
+events
+  event INITIALISATION /* Same initial phase and policy, with the flag clear. */
+  then
+  @init_phase phase ≔ pending
+  @init_policy policy ≔ orderedOrdering
+  @init_applied applied ≔ FALSE
+  end
+
+  event apply_orderedOrdering /* The declaration selects orderedOrdering. */
+  refines apply
+  any decl
+  where
+  @grd_phase phase=pending
+  @grd_decl decl∈Declaration
+  then
+  @act_phase phase ≔ chosen
+  @act_policy policy ≔ orderedOrdering
+  @act_applied applied ≔ TRUE
+  end
+
+  event apply_unorderedOrdering /* The declaration selects unorderedOrdering. */
+  refines apply
+  any decl
+  where
+  @grd_phase phase=pending
+  @grd_decl decl∈Declaration
+  then
+  @act_phase phase ≔ chosen
+  @act_policy policy ≔ unorderedOrdering
+  @act_applied applied ≔ TRUE
+  end
+
+end

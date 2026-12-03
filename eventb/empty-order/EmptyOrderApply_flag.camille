@@ -1,0 +1,50 @@
+machine EmptyOrderApply_flag /* Concrete flag refinement. applied is true exactly when phase is chosen. */
+
+refines EmptyOrderApply
+
+sees EmptyOrder
+
+variables
+  phase /* Retained from the abstract machine. */
+  policy /* Retained from the abstract machine. */
+  applied /* Flag for a declaration that has selected a policy. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_policy policy∈Policy
+  @typing_applied applied∈BOOL
+  @glue phase=chosen⇔applied=TRUE /* A chosen policy is exactly an applied declaration. */
+
+events
+  event INITIALISATION /* Same initial phase and policy, with the flag clear. */
+  then
+  @init_phase phase ≔ pending
+  @init_policy policy ≔ emptyGreatest
+  @init_applied applied ≔ FALSE
+  end
+
+  event apply_emptyGreatest /* The declaration selects emptyGreatest. */
+  refines apply
+  any decl
+  where
+  @grd_phase phase=pending
+  @grd_decl decl∈Declaration
+  then
+  @act_phase phase ≔ chosen
+  @act_policy policy ≔ emptyGreatest
+  @act_applied applied ≔ TRUE
+  end
+
+  event apply_emptyLeast /* The declaration selects emptyLeast. */
+  refines apply
+  any decl
+  where
+  @grd_phase phase=pending
+  @grd_decl decl∈Declaration
+  then
+  @act_phase phase ≔ chosen
+  @act_policy policy ≔ emptyLeast
+  @act_applied applied ≔ TRUE
+  end
+
+end

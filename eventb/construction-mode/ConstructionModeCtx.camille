@@ -1,0 +1,18 @@
+context ConstructionModeCtx /* Construction declaration. The declaration and the mode stay distinct. */
+
+sets
+  Declaration /* Individuals of xquery31:ConstructionDeclaration. Distinct from the component the declaration sets. */
+  Policy /* Individuals of xquery31:ConstructionMode. The closed enumeration, copied with no member added or dropped. */
+  Phase /* Machine state pending or chosen. Not an OWL enumeration. */
+
+constants
+  pending
+  chosen
+  stripConstruction
+  preserveConstruction
+
+axioms
+  @phases partition(Phase,{pending},{chosen}) /* pending and chosen are distinct and exhaust Phase. */
+  @policies partition(Policy,{stripConstruction},{preserveConstruction}) /* The policy individuals are distinct and exhaust Policy. */
+
+end

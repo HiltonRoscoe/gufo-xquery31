@@ -1,0 +1,18 @@
+context OrderingDeclaration /* Ordering-mode declaration. The declaration and the mode stay distinct. */
+
+sets
+  Declaration /* Individuals of xquery31:OrderingModeDeclaration. Distinct from the component the declaration sets. */
+  Policy /* Individuals of xquery31:OrderingMode. The closed enumeration, copied with no member added or dropped. */
+  Phase /* Machine state pending or chosen. Not an OWL enumeration. */
+
+constants
+  pending
+  chosen
+  orderedOrdering
+  unorderedOrdering
+
+axioms
+  @phases partition(Phase,{pending},{chosen}) /* pending and chosen are distinct and exhaust Phase. */
+  @policies partition(Policy,{orderedOrdering},{unorderedOrdering}) /* The policy individuals are distinct and exhaust Policy. */
+
+end

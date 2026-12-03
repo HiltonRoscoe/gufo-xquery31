@@ -1,0 +1,74 @@
+machine CopyNamespacesApply_flag /* Concrete flag refinement. applied is true exactly when phase is chosen. */
+
+refines CopyNamespacesApply
+
+sees CopyNamespaces
+
+variables
+  phase /* Retained from the abstract machine. */
+  policy /* Retained from the abstract machine. */
+  applied /* Flag for a declaration that has selected a policy. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_policy policy∈Policy
+  @typing_applied applied∈BOOL
+  @glue phase=chosen⇔applied=TRUE /* A chosen policy is exactly an applied declaration. */
+
+events
+  event INITIALISATION /* Same initial phase and policy, with the flag clear. */
+  then
+  @init_phase phase ≔ pending
+  @init_policy policy ≔ preserveInherit
+  @init_applied applied ≔ FALSE
+  end
+
+  event apply_preserveInherit /* The declaration selects preserveInherit. */
+  refines apply
+  any decl
+  where
+  @grd_phase phase=pending
+  @grd_decl decl∈Declaration
+  then
+  @act_phase phase ≔ chosen
+  @act_policy policy ≔ preserveInherit
+  @act_applied applied ≔ TRUE
+  end
+
+  event apply_preserveNoInherit /* The declaration selects preserveNoInherit. */
+  refines apply
+  any decl
+  where
+  @grd_phase phase=pending
+  @grd_decl decl∈Declaration
+  then
+  @act_phase phase ≔ chosen
+  @act_policy policy ≔ preserveNoInherit
+  @act_applied applied ≔ TRUE
+  end
+
+  event apply_noPreserveInherit /* The declaration selects noPreserveInherit. */
+  refines apply
+  any decl
+  where
+  @grd_phase phase=pending
+  @grd_decl decl∈Declaration
+  then
+  @act_phase phase ≔ chosen
+  @act_policy policy ≔ noPreserveInherit
+  @act_applied applied ≔ TRUE
+  end
+
+  event apply_noPreserveNoInherit /* The declaration selects noPreserveNoInherit. */
+  refines apply
+  any decl
+  where
+  @grd_phase phase=pending
+  @grd_decl decl∈Declaration
+  then
+  @act_phase phase ≔ chosen
+  @act_policy policy ≔ noPreserveNoInherit
+  @act_applied applied ≔ TRUE
+  end
+
+end

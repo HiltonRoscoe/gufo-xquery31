@@ -1,0 +1,17 @@
+context FunctionNamespace /* A default function namespace declaration that sets a URI. Uri is machine state, not an OWL class. none is one element, not an enumeration of every URI. */
+
+sets
+  Declaration /* Individuals of xquery31:DefaultNamespaceDeclaration. */
+  Uri /* Machine-state URIs. Not an OWL enumeration. */
+  Phase /* Machine state pending or chosen. Not an OWL enumeration. */
+
+constants
+  pending
+  chosen
+  none
+
+axioms
+  @phases partition(Phase,{pending},{chosen}) /* The two phases are distinct and exhaust Phase. */
+  @none none∈Uri /* none is one URI element used before a declaration. Other URI elements remain. */
+
+end

@@ -1,0 +1,39 @@
+machine FunctionNamespaceApply_flag /* Concrete flag refinement. applied is true exactly when phase is chosen. The declaration stays distinct from ns. */
+
+refines FunctionNamespaceApply
+
+sees FunctionNamespace
+
+variables
+  phase /* Retained from the abstract machine. */
+  ns /* Retained from the abstract machine. */
+  applied /* Flag for a declaration that has set the URI. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_ns ns∈Uri
+  @typing_applied applied∈BOOL
+  @glue phase=chosen⇔applied=TRUE /* The flag tracks the chosen phase. */
+
+events
+  event INITIALISATION /* Same initial state, with the flag clear. */
+  then
+  @init_phase phase ≔ pending
+  @init_ns ns ≔ none
+  @init_applied applied ≔ FALSE
+  end
+
+  event apply_flag /* Same assignment as apply, plus the flag. */
+  refines apply
+  any decl uri
+  where
+  @grd_phase phase=pending
+  @grd_decl decl∈Declaration
+  @grd_uri uri∈Uri
+  then
+  @act_phase phase ≔ chosen
+  @act_ns ns ≔ uri
+  @act_applied applied ≔ TRUE
+  end
+
+end

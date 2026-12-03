@@ -1,0 +1,34 @@
+machine ElementNamespaceAbsentApply_flag /* Concrete flag refinement. cleared is true exactly when phase is absent. */
+
+refines ElementNamespaceAbsentApply
+
+sees ElementNamespaceAbsent
+
+variables
+  phase /* Retained from the abstract machine. */
+  cleared /* Flag for an absent namespace. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_cleared cleared∈BOOL
+  @glue phase=absent⇔cleared=TRUE /* The flag tracks the absent phase. */
+
+events
+  event INITIALISATION /* Pending, and not cleared. */
+  then
+  @init_phase phase ≔ pending
+  @init_cleared cleared ≔ FALSE
+  end
+
+  event apply_flag /* Same assignment as apply, plus the flag. */
+  refines apply
+  any decl
+  where
+  @grd_phase phase=pending
+  @grd_decl decl∈Declaration
+  then
+  @act_phase phase ≔ absent
+  @act_cleared cleared ≔ TRUE
+  end
+
+end
