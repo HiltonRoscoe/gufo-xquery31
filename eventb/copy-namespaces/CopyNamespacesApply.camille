@@ -1,0 +1,30 @@
+machine CopyNamespacesApply /* A copy-namespaces declaration selects one of the four modes. */
+
+sees CopyNamespaces
+
+variables
+  phase /* pending before the declaration, chosen after it. */
+  policy /* The context component the declaration sets. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_policy policy∈Policy
+
+events
+  event INITIALISATION /* The component starts pending. The initial policy is one enumerated individual. */
+  then
+  @init_phase phase ≔ pending
+  @init_policy policy ≔ preserveInherit
+  end
+
+  event apply /* Enabled while the choice is still pending. */
+  any decl
+  where
+  @grd_phase phase=pending
+  @grd_decl decl∈Declaration
+  then
+  @act_phase phase ≔ chosen
+  @act_policy policy:∈{preserveInherit,preserveNoInherit,noPreserveInherit,noPreserveNoInherit}
+  end
+
+end

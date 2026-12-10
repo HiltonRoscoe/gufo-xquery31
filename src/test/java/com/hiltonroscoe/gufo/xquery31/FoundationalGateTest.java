@@ -95,7 +95,8 @@ class FoundationalGateTest {
                     "rdfs:subClassOf xdm:Node",
                     "rdfs:subClassOf xpath31:ForExpression",
                     "rdfs:subClassOf xpath31:LetExpression",
-                    "owl:imports <https://hiltonroscoe.com/ns/gufo/coverage#>")) {
+                    "owl:imports <https://hiltonroscoe.com/ns/gufo/coverage#>",
+                    "https://hiltonroscoe.com/ns/gufo/eventb-coverage#")) {
                 assertFalse(text.contains(banned), file + " contains " + banned);
             }
             assertFalse(LOCAL_REDECLARATION.matcher(text).find(), file + " redeclares an owned class");

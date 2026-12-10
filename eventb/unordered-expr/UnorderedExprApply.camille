@@ -1,0 +1,30 @@
+machine UnorderedExprApply /* An unordered expression sets the ordering mode to unordered. */
+
+sees UnorderedExpr
+
+variables
+  phase /* pending before the expression, set after it. */
+  mode /* The ordering mode in force for the content. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_mode mode∈Mode
+
+events
+  event INITIALISATION /* The expression has not yet set the mode. */
+  then
+  @init_phase phase ≔ pending
+  @init_mode mode ≔ orderedOrdering
+  end
+
+  event apply /* Enabled while the expression has not yet set the mode. */
+  any expr
+  where
+  @grd_phase phase=pending
+  @grd_expr expr∈Expression
+  then
+  @act_phase phase ≔ unordered
+  @act_mode mode ≔ unorderedOrdering
+  end
+
+end

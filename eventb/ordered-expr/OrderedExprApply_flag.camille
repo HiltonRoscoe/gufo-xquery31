@@ -1,0 +1,38 @@
+machine OrderedExprApply_flag /* Concrete flag refinement. applied is true exactly when the expression has set the mode. */
+
+refines OrderedExprApply
+
+sees OrderedExpr
+
+variables
+  phase /* Retained from the abstract machine. */
+  mode /* Retained from the abstract machine. */
+  applied /* Flag for an expression that has set the mode. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_mode mode∈Mode
+  @typing_applied applied∈BOOL
+  @glue phase=ordered⇔applied=TRUE /* The flag tracks the phase. */
+
+events
+  event INITIALISATION /* Same initial state, with the flag clear. */
+  then
+  @init_phase phase ≔ pending
+  @init_mode mode ≔ unorderedOrdering
+  @init_applied applied ≔ FALSE
+  end
+
+  event apply_flag /* Same assignment as apply, plus the flag. */
+  refines apply
+  any expr
+  where
+  @grd_phase phase=pending
+  @grd_expr expr∈Expression
+  then
+  @act_phase phase ≔ ordered
+  @act_mode mode ≔ orderedOrdering
+  @act_applied applied ≔ TRUE
+  end
+
+end

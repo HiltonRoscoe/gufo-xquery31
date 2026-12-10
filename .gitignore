@@ -15,3 +15,12 @@ extracted/
 Thumbs.db
 .DS_Store
 references/*.pdf
+
+# Rodin project save. Camille text is the source; CI writes these.
+eventb/**/*.buc
+eventb/**/*.bum
+eventb/**/*.bpr
+eventb/**/*.bps
+eventb/**/*.bpo
+eventb/**/*.bcm
+eventb/**/*.bcc

@@ -1,0 +1,60 @@
+machine QueryProcessing_features /* Refines QueryProcessing_errors. Successful analysis is enabled only for an allowed encounter. A schema import or a validate expression without the Schema Aware Feature, a module declaration or module import without the Module Feature, and a higher-order construct without the Higher-Order Function Feature are the other three cases. Those cases disable analyze_ok. analyze_fail still raises the static error. The five modes stay intrinsic modes in the language module. */
+
+refines QueryProcessing_errors
+
+sees XQueryProcessing
+
+variables
+  phase /* Retained from QueryProcessing_errors. */
+  staticError /* Retained. The missing-feature cases set it through analyze_fail. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_error staticError∈BOOL
+  @glue phase=failed⇔staticError=TRUE /* Same gluing invariant. No new variable, so the refinement is the guard. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  @init_error staticError ≔ FALSE
+  end
+
+  event analyze_ok /* Successful analysis. Disabled when the encounter is a missing optional feature. */
+  refines analyze_ok
+  any q p encounter
+  where
+  @grd_phase phase=idle
+  @grd_q q∈Query
+  @grd_p p∈Processor
+  @grd_encounter encounter∈FeatureCase
+  @grd_allowed encounter=allowed
+  then
+  @act_phase phase ≔ analyzed
+  @act_error staticError ≔ FALSE
+  end
+
+  event analyze_fail /* Static error, including err:XQST0009, err:XQST0075, err:XQST0016, and err:XQST0129. Enabled for every encounter, so a missing feature cannot take analyze_ok. */
+  refines analyze_fail
+  any q p encounter
+  where
+  @grd_phase phase=idle
+  @grd_q q∈Query
+  @grd_p p∈Processor
+  @grd_encounter encounter∈FeatureCase
+  then
+  @act_phase phase ≔ failed
+  @act_error staticError ≔ TRUE
+  end
+
+  event run /* Unchanged. Still enabled only from analyzed. */
+  refines run
+  any q
+  where
+  @grd_phase phase=analyzed
+  @grd_q q∈Query
+  then
+  @act_phase phase ≔ done
+  end
+
+end

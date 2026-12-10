@@ -1,0 +1,26 @@
+machine ElementNamespaceAbsentApply /* A zero-length literal makes the default element namespace absent. */
+
+sees ElementNamespaceAbsent
+
+variables
+  phase /* pending before the declaration, absent after it. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION /* The declaration has not run. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event apply /* The default element namespace becomes absent. */
+  any decl
+  where
+  @grd_phase phase=pending
+  @grd_decl decl∈Declaration
+  then
+  @act_phase phase ≔ absent
+  end
+
+end

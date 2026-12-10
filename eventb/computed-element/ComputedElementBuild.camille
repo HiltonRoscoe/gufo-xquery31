@@ -1,0 +1,26 @@
+machine ComputedElementBuild /* A computed element constructor ends built or failed. */
+
+sees ComputedElement
+
+variables
+  phase /* pending before the step, built or failed after it. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION /* The step has not run. */
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event construct /* The computed element constructor yields a node or fails. The node is not the constructor. */
+  any ctor
+  where
+  @grd_phase phase=pending
+  @grd_ctor ctor∈Constructor
+  then
+  @act_phase phase:∈{built,failed}
+  end
+
+end

@@ -1,0 +1,70 @@
+machine TryCatch_match /* Superposition refinement. phase is retained. matched is new. try_value, try_match, and try_miss all refine evaluate_try. The gluing invariant is phase = caught exactly when matched is TRUE. The catch keeps its guard, so an unlisted error leaves it disabled. */
+
+refines TryCatchEval
+
+sees XQueryTryCatch
+
+variables
+  phase /* Retained from TryCatchEval. */
+  matched /* A listed dynamic error was raised by the try operand. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_matched matched∈BOOL
+  @glue phase=caught⇔matched=TRUE /* Gluing invariant. A listed error is exactly the state in which the catch is enabled. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_matched matched ≔ FALSE
+  end
+
+  event try_value /* The try operand returns a value. No listed error. Refines evaluate_try. */
+  refines evaluate_try
+  any expr
+  where
+  @grd_phase phase=pending
+  @grd_expr expr∈TryCatch
+  then
+  @act_phase phase ≔ done
+  @act_matched matched ≔ FALSE
+  end
+
+  event try_match /* The try operand raises a listed dynamic error. Refines evaluate_try. */
+  refines evaluate_try
+  any expr err
+  where
+  @grd_phase phase=pending
+  @grd_expr expr∈TryCatch
+  @grd_err err∈DynamicError
+  then
+  @act_phase phase ≔ caught
+  @act_matched matched ≔ TRUE
+  end
+
+  event try_miss /* The try operand raises an error no catch lists. Refines evaluate_try. The catch stays disabled. */
+  refines evaluate_try
+  any expr err
+  where
+  @grd_phase phase=pending
+  @grd_expr expr∈TryCatch
+  @grd_err err∈DynamicError
+  then
+  @act_phase phase ≔ uncaught
+  @act_matched matched ≔ FALSE
+  end
+
+  event evaluate_catch /* Same guard as the abstract catch. After try_miss the guard is false. */
+  refines evaluate_catch
+  any expr err
+  where
+  @grd_phase phase=caught
+  @grd_expr expr∈TryCatch
+  @grd_err err∈DynamicError
+  then
+  @act_phase phase ≔ done
+  @act_matched matched ≔ FALSE
+  end
+
+end

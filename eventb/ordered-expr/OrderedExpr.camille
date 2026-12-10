@@ -1,0 +1,18 @@
+context OrderedExpr /* Ordered expression. The expression and the ordering mode stay distinct. */
+
+sets
+  Expression /* Individuals of xquery31:OrderedExpression. Distinct from the ordering mode. */
+  Mode /* Individuals of xquery31:OrderingMode. Both enumerated individuals, and no other. */
+  Phase /* Machine state. Not an OWL enumeration. */
+
+constants
+  pending
+  ordered
+  orderedOrdering
+  unorderedOrdering
+
+axioms
+  @phases partition(Phase,{pending},{ordered}) /* The two phases are distinct and exhaust Phase. */
+  @modes partition(Mode,{orderedOrdering},{unorderedOrdering}) /* ordered and unordered are the OrderingMode enumeration. */
+
+end

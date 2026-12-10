@@ -1,0 +1,16 @@
+context ComputedAttribute /* computed attribute constructor. The constructor stays distinct from xdm:Node. */
+
+sets
+  Constructor /* Individuals of xquery31:ComputedAttributeConstructor. Distinct from the node. */
+  Node /* Individuals of xdm:Node. One carrier for every node kind. */
+  Phase /* Machine state pending, built, or failed. Not an OWL enumeration. */
+
+constants
+  pending
+  built
+  failed
+
+axioms
+  @phases partition(Phase,{pending},{built},{failed}) /* The three phases are distinct and exhaust Phase. */
+
+end
